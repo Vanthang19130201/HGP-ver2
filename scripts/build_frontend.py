@@ -1,9 +1,20 @@
 """Build portable static customer pages. No application server or build step on hosting."""
 from pathlib import Path
-import html, json, re, unicodedata, hashlib
+import html, json, re, unicodedata, hashlib, os, tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
+def write_generated(path, content):
+    """Keep a complete old/new file visible to browsers and concurrent Git snapshots."""
+    path.parent.mkdir(parents=True,exist_ok=True)
+    data=content.encode('utf-8')
+    if path.exists() and path.read_bytes()==data:return
+    with tempfile.NamedTemporaryFile(dir=path.parent,prefix='.hgp-build-',delete=False) as temp:
+        temp.write(data)
+        temporary=Path(temp.name)
+    try:os.replace(temporary,path)
+    finally:
+        if temporary.exists():temporary.unlink()
 records = json.loads((SITE/'assets/data/design21.json').read_text(encoding='utf-8'))
 by = {r['code']: r for r in records}
 esc = html.escape
@@ -44,7 +55,7 @@ css='\n'.join(css_parts)
 css=re.sub(r'/\*(?!\!)[\s\S]*?\*/','',css)
 css=re.sub(r'\s+',' ',css)
 css=re.sub(r'\s*([{}:;,])\s*',r'\1',css)
-(SITE/'assets/css/frontend.min.css').write_text(css,encoding='utf-8')
+write_generated(SITE/'assets/css/frontend.min.css',css)
 template=(ROOT/'templates/home.html').read_text(encoding='utf-8')
 old_data={'featured':['living','kitchen','bedroom']}
 old_data['samples']=[dict(id=r['id'],code=r['code'],url=r['url'],name=r['title'],image='design21/'+r['photos'][0]+'.webp',width=1200,height=800,category=by[next(t for t in r['terms'] if t.startswith('room'))]['title'],categoryId={'room0':'living','room1':'kitchen','room2':'bedroom'}[next(t for t in r['terms'] if t.startswith('room'))],material=by[next(t for t in r['terms'] if t.startswith('wood'))]['title']) for r in group('product')]
@@ -122,7 +133,7 @@ def emit(url, title, body, page='content'):
         version=hashlib.sha256((SITE/asset).read_bytes()).hexdigest()[:12]
         s=re.sub(re.escape(asset)+r'(?:\?v=[^"\s]+)?',asset+'?v='+version,s)
     s=re.sub(r'>\s+<','><',s)
-    p=SITE/(url+'index.html' if not url.endswith('.html') else url);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s,encoding='utf-8')
+    p=SITE/(url+'index.html' if not url.endswith('.html') else url);write_generated(p,s)
     manifest.append({'url':url,'title':title,'page':page,'file':str(p.relative_to(SITE)).replace('\\','/')})
 
 emit('', 'Trang chủ','', 'home')
@@ -187,5 +198,5 @@ contact=contact.replace(summary+'<form', '<div class="consult-layout"><aside>'+s
 emit('tu-van/','Yêu cầu tư vấn',contact,'contact')
 emit('tu-van/gui/','Nội dung tư vấn trên thiết bị',contact,'contact')
 emit('404.html','Trang này không có sẵn',intro('Trang này không có sẵn','Đường dẫn có thể đã thay đổi. Hãy bắt đầu từ bộ sưu tập hoặc tìm một ý tưởng mới.', '404 / HOÀNG GIA PHÁT')+'<div class="actions">'+link('Về trang chủ','./',True)+link('Khám phá mẫu','mau-noi-that/')+link('Tìm kiếm','tim-kiem/')+'</div>','404')
-(ROOT/'docs/frontend-routes.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
+write_generated(ROOT/'docs/frontend-routes.json',json.dumps(manifest,ensure_ascii=False,indent=2))
 print(f'Built {len(manifest)} static pages from shared templates and Design 2.1 data.')

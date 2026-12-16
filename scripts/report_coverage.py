@@ -43,7 +43,9 @@ for s in states:
  assert all((root/r['screenshot']).is_file() for r in [d,m])
  refs=f"{s['title']}<br>{s['referenceDesktop']} / {s['referenceMobile']}"
  shots=f"[D](../{d['screenshot']}) / [M](../{m['screenshot']})"
- lines.append(f"| {s['key']} | {s['desktop']} | {s['mobile']} | {refs} | `{d['url']}` | {s['component']} | {s['baseline']}; independent page/state or complete journey absent | {implemented(s['key'])} | Verified | {shots}; [recorded checks](../tests/phase3/coverage-results.json) |")
+ gap='No independent customer page/state' if s['baseline']=='Missing' else 'Homepage/modal approximation; dedicated route or complete journey pending'
+ if s['key'] in ['home','slide2','slide3','menu']:gap='Existing premium homepage/disclosure; full customer-route integration and regression pending'
+ lines.append(f"| {s['key']} | {s['desktop']} | {s['mobile']} | {refs} | `{d['url']}` | {s['component']} | {s['baseline']}; {gap} | {implemented(s['key'])} | Verified | {shots}; [recorded checks](../tests/phase3/coverage-results.json) |")
 lines+=['','## Explicit limits outside the 134 rendered states','',
  '- **Deferred:** routing a first direct HTTP request for an arbitrary missing URL to `404.html`. It requires a host/server error-document setting; hosting changes are not authorized. The branded page itself is verified.',
  '- **Deferred:** backend submission, business-approved prices/policies/social URLs, production publishing and administration. They are intentionally excluded.',
