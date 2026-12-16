@@ -1,5 +1,7 @@
 # Frontend Quality Report — Design 2.1
 
+This report records Phase 3. Current visual changes and new measurements are documented in [the Phase 5 master report](PHASE5-MASTER-UI-REPORT.md); historical scores below are not substituted for the latest run.
+
 ## Phạm vi và đầu vào
 
 Bắt đầu từ `4858d1c89030972d0453d8274de7978736be3416` trên main; local và origin/main được kiểm tra cùng commit trước khi làm và trước khi chuẩn bị commit. Có checkpoint `checkpoint/before-phase3`.

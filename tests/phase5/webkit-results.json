@@ -1,0 +1,58 @@
+{
+  "engine": "Playwright WebKit on Windows; iPhone 13 emulation, not physical Safari/iOS",
+  "checks": [
+    {
+      "name": "WebKit all 43 routes at 390",
+      "passed": true
+    },
+    {
+      "name": "WebKit all 43 routes at 1280",
+      "passed": true
+    },
+    {
+      "name": "WebKit mobile menu internal tap stays open",
+      "passed": true
+    },
+    {
+      "name": "WebKit drawer closes on navigation",
+      "passed": true
+    },
+    {
+      "name": "WebKit preselected area is checked",
+      "passed": true
+    },
+    {
+      "name": "WebKit REG-VP retains office and both areas",
+      "passed": true
+    },
+    {
+      "name": "WebKit native viewer opens",
+      "passed": true
+    },
+    {
+      "name": "WebKit album next",
+      "passed": true
+    },
+    {
+      "name": "WebKit zoom transform",
+      "passed": true
+    },
+    {
+      "name": "WebKit truthful local ending",
+      "passed": true
+    },
+    {
+      "name": "WebKit no contact storage",
+      "passed": true
+    },
+    {
+      "name": "WebKit refresh clears personal fields",
+      "passed": true
+    },
+    {
+      "name": "WebKit no JS or HTTP errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

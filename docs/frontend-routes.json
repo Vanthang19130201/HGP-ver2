@@ -176,13 +176,13 @@
   {
     "url": "vat-lieu/",
     "title": "Chọn vật liệu",
-    "page": "content",
+    "page": "materials",
     "file": "vat-lieu/index.html"
   },
   {
     "url": "quy-trinh/",
     "title": "Quy trình làm việc",
-    "page": "content",
+    "page": "process",
     "file": "quy-trinh/index.html"
   },
   {

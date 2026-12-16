@@ -1,0 +1,303 @@
+{
+  "startingCommit": "b18e072467e1966cf66321b39a922e5695fc24f3",
+  "generatedAt": "2026-12-16T16:07:03.091163+00:00",
+  "scope": "Static customer frontend only; no design approval or production deployment implied.",
+  "audit": {
+    "pages": 43,
+    "one_h1_unique_ids": true,
+    "all_local_links_assets": true,
+    "noindex": true,
+    "samples": 12
+  },
+  "regressionSuites": [
+    {
+      "suite": "refinement_check.cjs",
+      "passed": true,
+      "elapsedMs": 244614
+    },
+    {
+      "suite": "header_check.cjs",
+      "passed": true,
+      "elapsedMs": 5168
+    },
+    {
+      "suite": "keyboard_check.cjs",
+      "passed": true,
+      "elapsedMs": 6292
+    },
+    {
+      "suite": "premium_check.cjs",
+      "passed": true,
+      "elapsedMs": 71181
+    },
+    {
+      "suite": "phase3_extra.cjs",
+      "passed": true,
+      "elapsedMs": 8676
+    },
+    {
+      "suite": "phase4_stability.cjs",
+      "passed": true,
+      "elapsedMs": 3621
+    }
+  ],
+  "checksBySuite": {
+    "functional-results.json": 56,
+    "header-results.json": 16,
+    "keyboard-results.json": 8,
+    "stability-results.json": 10,
+    "interaction-results.json": 56,
+    "webkit-results.json": 13,
+    "history-results.json": 22,
+    "viewer-failure-results.json": 2
+  },
+  "finalServiceLayoutChecks": 30,
+  "interactiveReviewChecks": [
+    "all 43 route previews",
+    "family/device/stage controls and paired mobile images",
+    "full-page capture links"
+  ],
+  "matrix": {
+    "engines": [
+      "Chrome",
+      "WebKit on Windows"
+    ],
+    "routeConfigurationChecks": 1548,
+    "unexpectedErrors": [],
+    "limits": "Windows engines. CSS viewport zoom equivalents; browser toolbar zoom, physical device and virtual keyboard were not operated."
+  },
+  "visual": {
+    "routes": 43,
+    "pairedCustomerStates": 67,
+    "stateCaptures": 134,
+    "beforeRouteCaptures": 86,
+    "round1RouteCaptures": 86,
+    "afterRouteCaptures": 86,
+    "fullPageFinalCaptures": 86,
+    "review": "review/index.html",
+    "customerApproval": "pending"
+  },
+  "buildIdempotent": true,
+  "assetHashes": {
+    "assets/css/frontend.min.css": "d3f0f3a5286cc23551b8a757b3d49101b67b0e73ae6fd8341b67e4b92b944bb5",
+    "assets/js/main.js": "1d3f113ba3ca7bfc8e92f65d1af8077e3ac1ec5f8f12cdb639419bcd43a2d38a",
+    "assets/js/pages.js": "7954c4d4d5c20464bac89de53e6fba3c0e9237baf396c4c286d2cd6f0a9d67d6"
+  },
+  "lighthouse": {
+    "runs": [
+      {
+        "page": "home",
+        "run": 1,
+        "performance": 92,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2633.6545,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/home-1.json"
+      },
+      {
+        "page": "home",
+        "run": 2,
+        "performance": 94,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2641.1108750000003,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/home-2.json"
+      },
+      {
+        "page": "catalog",
+        "run": 1,
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 1962.24975,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/catalog-1.json"
+      },
+      {
+        "page": "catalog",
+        "run": 2,
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2113.86353552904,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/catalog-2.json"
+      },
+      {
+        "page": "product",
+        "run": 1,
+        "performance": 96,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2265.559,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/product-1.json"
+      },
+      {
+        "page": "product",
+        "run": 2,
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2112.658375,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/product-2.json"
+      },
+      {
+        "page": "service",
+        "run": 1,
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2113.878375,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/service-1.json"
+      },
+      {
+        "page": "service",
+        "run": 2,
+        "performance": 98,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2050.578625,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/service-2.json"
+      },
+      {
+        "page": "project",
+        "run": 1,
+        "performance": 91,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2127.976125,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/project-1.json"
+      },
+      {
+        "page": "project",
+        "run": 2,
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2111.12325,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/project-2.json"
+      },
+      {
+        "page": "consult",
+        "run": 1,
+        "performance": 98,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 1662.41985,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/consult-1.json"
+      },
+      {
+        "page": "consult",
+        "run": 2,
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 1664.63625,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/consult-2.json"
+      },
+      {
+        "page": "article",
+        "run": 1,
+        "performance": 90,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 1977.8233500000001,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/article-1.json"
+      },
+      {
+        "page": "article",
+        "run": 2,
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 1961.9827500000001,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/article-2.json"
+      },
+      {
+        "page": "materials",
+        "run": 1,
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2344.97595,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/materials-1.json"
+      },
+      {
+        "page": "materials",
+        "run": 2,
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2412.83505,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/materials-2.json"
+      }
+    ],
+    "allPerformanceAtLeast90": true,
+    "allAccessibilityAtLeast95": true,
+    "allBestPracticesAtLeast95": true,
+    "allCLSAtMostPoint1": true,
+    "allLCPAtMost2500ms": false,
+    "lcpOverTarget": [
+      {
+        "page": "home",
+        "run": 1,
+        "performance": 92,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2633.6545,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/home-1.json"
+      },
+      {
+        "page": "home",
+        "run": 2,
+        "performance": 94,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcp": 2641.1108750000003,
+        "cls": 0,
+        "report": "tests/phase5/lighthouse/home-2.json"
+      }
+    ]
+  },
+  "expectedFailureTests": "Image requests deliberately aborted and retried; one deliberately missing client route returns HTTP 404 and renders branded recovery. See edge-results.json.",
+  "limits": [
+    "Windows emulation, not physical Safari/iOS or virtual keyboard testing",
+    "CSS viewport zoom equivalents, not browser-toolbar zoom",
+    "Firefox not locally installed",
+    "Homepage LCP exceeds 2.5 seconds in both lab runs",
+    "First direct unknown-route fallback still requires host configuration; unchanged"
+  ]
+}

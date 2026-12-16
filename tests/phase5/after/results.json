@@ -1,0 +1,607 @@
+{
+  "results": [
+    {
+      "route": "",
+      "device": "desktop",
+      "title": "Nội thất Hoàng Gia Phát — Thiết kế, sản xuất và thi công nội thất",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/",
+      "device": "desktop",
+      "title": "Dịch vụ nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/thiet-ke-noi-that/",
+      "device": "desktop",
+      "title": "Thiết kế nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/san-xuat-noi-that/",
+      "device": "desktop",
+      "title": "Sản xuất nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/thi-cong-va-lap-dat/",
+      "device": "desktop",
+      "title": "Thi công và lắp đặt — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/noi-that-tron-goi/",
+      "device": "desktop",
+      "title": "Nội thất trọn gói — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/noi-that-theo-yeu-cau/",
+      "device": "desktop",
+      "title": "Nội thất theo yêu cầu — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "du-an/",
+      "device": "desktop",
+      "title": "Cảm hứng không gian — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "du-an/nha-o-phong-khach-va-bep/",
+      "device": "desktop",
+      "title": "Nhà ở · Phòng khách và bếp — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "du-an/can-ho-bep-va-phong-ngu/",
+      "device": "desktop",
+      "title": "Căn hộ · Bếp và phòng ngủ — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "kien-thuc/",
+      "device": "desktop",
+      "title": "Kiến thức nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "kien-thuc/do-bep-truoc-khi-dat-tu/",
+      "device": "desktop",
+      "title": "Đo bếp trước khi đặt tủ — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "kien-thuc/chon-tu-cho-phong-ngu/",
+      "device": "desktop",
+      "title": "Chọn tủ cho phòng ngủ — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/",
+      "device": "desktop",
+      "title": "Mẫu nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-trang-tri-lien-vach/",
+      "device": "desktop",
+      "title": "Tủ trang trí liền vách — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/bep-dao-van-go-doc/",
+      "device": "desktop",
+      "title": "Bếp đảo vân gỗ dọc — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/phong-ngu-go-oc-cho/",
+      "device": "desktop",
+      "title": "Phòng ngủ gỗ óc chó — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/phong-khach-go-soi/",
+      "device": "desktop",
+      "title": "Phòng khách gỗ sồi — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-bep-go-soi-sang-mau/",
+      "device": "desktop",
+      "title": "Tủ bếp gỗ sồi sáng màu — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-ao-kich-tran/",
+      "device": "desktop",
+      "title": "Tủ áo kịch trần — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/phong-khach-nau-am/",
+      "device": "desktop",
+      "title": "Phòng khách nâu ấm — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-bep-lien-phong-an/",
+      "device": "desktop",
+      "title": "Tủ bếp liền phòng ăn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/ban-tra-va-ke-tivi-thap/",
+      "device": "desktop",
+      "title": "Bàn trà và kệ tivi thấp — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/vach-tivi-ket-hop-ke-mo/",
+      "device": "desktop",
+      "title": "Vách tivi kết hợp kệ mở — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-bep-canh-vuon/",
+      "device": "desktop",
+      "title": "Tủ bếp cạnh vườn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/sofa-tay-go-bo-cong/",
+      "device": "desktop",
+      "title": "Sofa tay gỗ bo cong — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "da-luu/",
+      "device": "desktop",
+      "title": "Mẫu đã lưu — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "tim-kiem/",
+      "device": "desktop",
+      "title": "Tìm kiếm — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "gioi-thieu/",
+      "device": "desktop",
+      "title": "Về Hoàng Gia Phát — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "vat-lieu/",
+      "device": "desktop",
+      "title": "Chọn vật liệu — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "quy-trinh/",
+      "device": "desktop",
+      "title": "Quy trình làm việc — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dieu-khoan/",
+      "device": "desktop",
+      "title": "Điều khoản sử dụng — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "bao-mat/",
+      "device": "desktop",
+      "title": "Chính sách bảo mật — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "bao-hanh/",
+      "device": "desktop",
+      "title": "Chính sách bảo hành — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "cau-hoi/",
+      "device": "desktop",
+      "title": "Câu hỏi thường gặp — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "nhu-cau/",
+      "device": "desktop",
+      "title": "Nhu cầu của bạn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "nhu-cau/hang-muc/",
+      "device": "desktop",
+      "title": "Chọn hạng mục — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "nhu-cau/tom-tat/",
+      "device": "desktop",
+      "title": "Bản tóm tắt nhu cầu — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "nhu-cau/tai/",
+      "device": "desktop",
+      "title": "Xem trước bản tóm tắt — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "du-toan/",
+      "device": "desktop",
+      "title": "Dự toán nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "tu-van/",
+      "device": "desktop",
+      "title": "Yêu cầu tư vấn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "tu-van/gui/",
+      "device": "desktop",
+      "title": "Nội dung tư vấn trên thiết bị — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "404.html",
+      "device": "desktop",
+      "title": "Trang này không có sẵn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "",
+      "device": "mobile",
+      "title": "Nội thất Hoàng Gia Phát — Thiết kế, sản xuất và thi công nội thất",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/",
+      "device": "mobile",
+      "title": "Dịch vụ nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/thiet-ke-noi-that/",
+      "device": "mobile",
+      "title": "Thiết kế nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/san-xuat-noi-that/",
+      "device": "mobile",
+      "title": "Sản xuất nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/thi-cong-va-lap-dat/",
+      "device": "mobile",
+      "title": "Thi công và lắp đặt — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/noi-that-tron-goi/",
+      "device": "mobile",
+      "title": "Nội thất trọn gói — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/noi-that-theo-yeu-cau/",
+      "device": "mobile",
+      "title": "Nội thất theo yêu cầu — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "du-an/",
+      "device": "mobile",
+      "title": "Cảm hứng không gian — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "du-an/nha-o-phong-khach-va-bep/",
+      "device": "mobile",
+      "title": "Nhà ở · Phòng khách và bếp — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "du-an/can-ho-bep-va-phong-ngu/",
+      "device": "mobile",
+      "title": "Căn hộ · Bếp và phòng ngủ — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "kien-thuc/",
+      "device": "mobile",
+      "title": "Kiến thức nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "kien-thuc/do-bep-truoc-khi-dat-tu/",
+      "device": "mobile",
+      "title": "Đo bếp trước khi đặt tủ — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "kien-thuc/chon-tu-cho-phong-ngu/",
+      "device": "mobile",
+      "title": "Chọn tủ cho phòng ngủ — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/",
+      "device": "mobile",
+      "title": "Mẫu nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-trang-tri-lien-vach/",
+      "device": "mobile",
+      "title": "Tủ trang trí liền vách — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/bep-dao-van-go-doc/",
+      "device": "mobile",
+      "title": "Bếp đảo vân gỗ dọc — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/phong-ngu-go-oc-cho/",
+      "device": "mobile",
+      "title": "Phòng ngủ gỗ óc chó — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/phong-khach-go-soi/",
+      "device": "mobile",
+      "title": "Phòng khách gỗ sồi — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-bep-go-soi-sang-mau/",
+      "device": "mobile",
+      "title": "Tủ bếp gỗ sồi sáng màu — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-ao-kich-tran/",
+      "device": "mobile",
+      "title": "Tủ áo kịch trần — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/phong-khach-nau-am/",
+      "device": "mobile",
+      "title": "Phòng khách nâu ấm — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-bep-lien-phong-an/",
+      "device": "mobile",
+      "title": "Tủ bếp liền phòng ăn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/ban-tra-va-ke-tivi-thap/",
+      "device": "mobile",
+      "title": "Bàn trà và kệ tivi thấp — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/vach-tivi-ket-hop-ke-mo/",
+      "device": "mobile",
+      "title": "Vách tivi kết hợp kệ mở — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-bep-canh-vuon/",
+      "device": "mobile",
+      "title": "Tủ bếp cạnh vườn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/sofa-tay-go-bo-cong/",
+      "device": "mobile",
+      "title": "Sofa tay gỗ bo cong — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "da-luu/",
+      "device": "mobile",
+      "title": "Mẫu đã lưu — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "tim-kiem/",
+      "device": "mobile",
+      "title": "Tìm kiếm — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "gioi-thieu/",
+      "device": "mobile",
+      "title": "Về Hoàng Gia Phát — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "vat-lieu/",
+      "device": "mobile",
+      "title": "Chọn vật liệu — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "quy-trinh/",
+      "device": "mobile",
+      "title": "Quy trình làm việc — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dieu-khoan/",
+      "device": "mobile",
+      "title": "Điều khoản sử dụng — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "bao-mat/",
+      "device": "mobile",
+      "title": "Chính sách bảo mật — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "bao-hanh/",
+      "device": "mobile",
+      "title": "Chính sách bảo hành — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "cau-hoi/",
+      "device": "mobile",
+      "title": "Câu hỏi thường gặp — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "nhu-cau/",
+      "device": "mobile",
+      "title": "Nhu cầu của bạn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "nhu-cau/hang-muc/",
+      "device": "mobile",
+      "title": "Chọn hạng mục — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "nhu-cau/tom-tat/",
+      "device": "mobile",
+      "title": "Bản tóm tắt nhu cầu — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "nhu-cau/tai/",
+      "device": "mobile",
+      "title": "Xem trước bản tóm tắt — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "du-toan/",
+      "device": "mobile",
+      "title": "Dự toán nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "tu-van/",
+      "device": "mobile",
+      "title": "Yêu cầu tư vấn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "tu-van/gui/",
+      "device": "mobile",
+      "title": "Nội dung tư vấn trên thiết bị — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "404.html",
+      "device": "mobile",
+      "title": "Trang này không có sẵn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    }
+  ],
+  "errors": []
+}

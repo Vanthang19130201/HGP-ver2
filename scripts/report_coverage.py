@@ -1,10 +1,12 @@
 """Compile per-frame coverage only from recorded browser results and screenshots."""
 from pathlib import Path
-import json
+import json,sys
 root=Path(__file__).resolve().parents[1]
 states=json.loads((root/'docs/design21-states.json').read_text(encoding='utf-8'))
-qa=json.loads((root/'tests/phase3/coverage-results.json').read_text(encoding='utf-8'))
-functional=json.loads((root/'tests/phase3/functional-results.json').read_text(encoding='utf-8'))
+phase='phase5' if '--phase5' in sys.argv else 'phase3'
+evidence='tests/'+phase
+qa=json.loads((root/evidence/'coverage-results.json').read_text(encoding='utf-8'))
+functional=json.loads((root/evidence/'functional-results.json').read_text(encoding='utf-8'))
 assert not qa['errors'] and not functional['errors']
 assert all(c['passed'] for c in functional['checks'])
 results={(r['state'],r['device']):r for r in qa['results']}
@@ -14,7 +16,7 @@ def implemented(k):
  if k=='menu':return 'Shared desktop disclosure / mobile accordion; internal pointer focus fix retained'
  if k=='404':return 'Branded static 404 page with real recovery links; direct server fallback deferred'
  if k in ['services'] or k.startswith('s') and k[1:].isdigit():return 'Shared static service listing/detail, source copy/image, contextual needs and consultation'
- if k=='catalog':return '12 samples, room/material filters, counts, clear/empty, save and detail links'
+ if k=='catalog':return '12 samples, combined keyword/room/material filters, counts, clear/empty, save and detail links'
  if k=='saved':return 'All 12 save IDs, legacy bookmarks retained, empty/remove/clear and storage fallback'
  if k.startswith('item'):return 'Shared static detail; material/category/body/tip; save, contextual consultation and related samples'
  if k.startswith('photo'):return 'Native modal viewer; real zoom/pan, close/Escape/focus return'
@@ -45,11 +47,12 @@ for s in states:
  shots=f"[D](../{d['screenshot']}) / [M](../{m['screenshot']})"
  gap='No independent customer page/state' if s['baseline']=='Missing' else 'Homepage/modal approximation; dedicated route or complete journey pending'
  if s['key'] in ['home','slide2','slide3','menu']:gap='Existing premium homepage/disclosure; full customer-route integration and regression pending'
- lines.append(f"| {s['key']} | {s['desktop']} | {s['mobile']} | {refs} | `{d['url']}` | {s['component']} | {s['baseline']}; {gap} | {implemented(s['key'])} | Verified | {shots}; [recorded checks](../tests/phase3/coverage-results.json) |")
+ lines.append(f"| {s['key']} | {s['desktop']} | {s['mobile']} | {refs} | `{d['url']}` | {s['component']} | {s['baseline']}; {gap} | {implemented(s['key'])} | Verified | {shots}; [recorded checks](../{evidence}/coverage-results.json) |")
 lines+=['','## Explicit limits outside the 134 rendered states','',
  '- **Deferred:** routing a first direct HTTP request for an arbitrary missing URL to `404.html`. It requires a host/server error-document setting; hosting changes are not authorized. The branded page itself is verified.',
  '- **Deferred:** backend submission, business-approved prices/policies/social URLs, production publishing and administration. They are intentionally excluded.',
  '- **Partial:** zoom uses 125%/150% equivalent CSS viewports and device scale; actual browser-toolbar zoom and physical-device/screen-reader testing are not claimed.',
- '- Full functional and responsive results: [functional-results.json](../tests/phase3/functional-results.json). Captures are viewport frames matching the handover, not full-page pixel-diff certification.']
+ f'- Full functional and responsive results: [functional-results.json](../{evidence}/functional-results.json). Captures are viewport frames matching the handover, not full-page pixel-diff certification.']
+if phase=='phase5':lines[2:2]=['Latest evidence: fresh Phase 5 regression on the current frontend, starting from `b18e072`. See [Phase 5 master report](PHASE5-MASTER-UI-REPORT.md) for visual changes, browser matrix and measurement limits.','']
 (root/'docs/FRONTEND-COVERAGE.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 print('Coverage: 67 paired states / 134 browser captures, each backed by recorded checks.')

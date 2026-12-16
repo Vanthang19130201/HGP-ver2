@@ -1,0 +1,178 @@
+[
+  {
+    "page": "home",
+    "run": 1,
+    "performance": 92,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2633.6545,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/home-1.json"
+  },
+  {
+    "page": "home",
+    "run": 2,
+    "performance": 94,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2641.1108750000003,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/home-2.json"
+  },
+  {
+    "page": "catalog",
+    "run": 1,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 1962.24975,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/catalog-1.json"
+  },
+  {
+    "page": "catalog",
+    "run": 2,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2113.86353552904,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/catalog-2.json"
+  },
+  {
+    "page": "product",
+    "run": 1,
+    "performance": 96,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2265.559,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/product-1.json"
+  },
+  {
+    "page": "product",
+    "run": 2,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2112.658375,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/product-2.json"
+  },
+  {
+    "page": "service",
+    "run": 1,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2113.878375,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/service-1.json"
+  },
+  {
+    "page": "service",
+    "run": 2,
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2050.578625,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/service-2.json"
+  },
+  {
+    "page": "project",
+    "run": 1,
+    "performance": 91,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2127.976125,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/project-1.json"
+  },
+  {
+    "page": "project",
+    "run": 2,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2111.12325,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/project-2.json"
+  },
+  {
+    "page": "consult",
+    "run": 1,
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 1662.41985,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/consult-1.json"
+  },
+  {
+    "page": "consult",
+    "run": 2,
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 1664.63625,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/consult-2.json"
+  },
+  {
+    "page": "article",
+    "run": 1,
+    "performance": 90,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 1977.8233500000001,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/article-1.json"
+  },
+  {
+    "page": "article",
+    "run": 2,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 1961.9827500000001,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/article-2.json"
+  },
+  {
+    "page": "materials",
+    "run": 1,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2344.97595,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/materials-1.json"
+  },
+  {
+    "page": "materials",
+    "run": 2,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2412.83505,
+    "cls": 0,
+    "report": "tests/phase5/lighthouse/materials-2.json"
+  }
+]

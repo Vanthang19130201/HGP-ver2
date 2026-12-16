@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "all 43 route previews",
+    "family/device/stage controls and paired mobile images",
+    "full-page capture links"
+  ],
+  "errors": []
+}

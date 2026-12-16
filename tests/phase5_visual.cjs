@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path');const {pathToFileURL}=require('node:url');
+(async()=>{const b=await require('./cdp.cjs')();try{
+ const stage=process.argv[2]||'before',routes=JSON.parse(fs.readFileSync(path.join(b.root,'docs/frontend-routes.json'))),dir=path.join(b.root,'tests/phase5',stage);fs.mkdirSync(dir,{recursive:true});
+ const selected=routes,results=[];
+ for(const [device,width,height] of [['desktop',1280,800],['mobile',390,844]]){
+  const shots=[];
+  for(const r of selected){await b.viewport(width,height);await b.load('http://localhost:8080/'+r.url);const name=r.url.replaceAll('/','_').replace('.html','')||'home';const result=await b.evaluate("({title:document.title,overflow:document.documentElement.scrollWidth>innerWidth,broken:[...document.images].filter(i=>i.hasAttribute('src')&&i.getClientRects().length&&!i.naturalWidth).length})");if(result.overflow||result.broken)throw Error(JSON.stringify({route:r.url,...result}));const p=await b.call('Page.captureScreenshot',{format:'jpeg',quality:83});const file=`${device}-${name}.jpg`;fs.writeFileSync(path.join(dir,file),Buffer.from(p.data,'base64'));shots.push({name,file});results.push({route:r.url,device,...result});
+   if(stage==='after'||['','mau-noi-that/','dich-vu/','du-an/','kien-thuc/','tu-van/'].includes(r.url)){const m=await b.call('Page.getLayoutMetrics'),s=await b.call('Page.captureScreenshot',{format:'jpeg',quality:78,captureBeyondViewport:true,clip:{x:0,y:0,width,height:m.cssContentSize.height,scale:1}});fs.writeFileSync(path.join(dir,`full-${file}`),Buffer.from(s.data,'base64'));}
+  }
+  for(let i=0;i<shots.length;i+=12){const set=shots.slice(i,i+12),w=device==='desktop'?320:195,h=device==='desktop'?200:422;const html=`<!doctype html><style>body{margin:0;display:grid;grid-template-columns:repeat(4,${w}px);font:12px Arial}figure{margin:0}figcaption{height:24px;overflow:hidden}img{display:block}</style>`+set.map(s=>`<figure><figcaption>${s.name}</figcaption><img width="${w}" height="${h}" src="${s.file}"></figure>`).join('');const f=path.join(dir,`sheet-${device}-${i/12+1}.html`);fs.writeFileSync(f,html);await b.viewport(w*4,(h+24)*Math.ceil(set.length/4));await b.load(pathToFileURL(f).href);const s=await b.call('Page.captureScreenshot',{format:'jpeg',quality:88});fs.writeFileSync(f.replace('.html','.jpg'),Buffer.from(s.data,'base64'));}
+ }
+ fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify({results,errors:b.errors},null,2));console.log(stage+': '+results.length+' page views captured');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

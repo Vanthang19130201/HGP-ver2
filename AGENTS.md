@@ -1,5 +1,11 @@
 # Hoàng Gia Phát project rules
 
+## Current refinement — Phase 5
+- Follow docs/PHASE5-BRIEF.md. Keep the static customer-only scope and verified palette/local fonts. Phase 5 supersedes Phase 4's visual-refinement instructions.
+- Current audit/report and new evidence are in docs/PHASE5-VISUAL-AUDIT.md, docs/PHASE5-MASTER-UI-REPORT.md and tests/phase5/. Preserve baseline evidence; do not present it as a fresh run.
+- Shared typography/component conventions are in docs/DESIGN-SYSTEM.md. The builder reads actual WebP dimensions for srcset and intrinsic sizing.
+- More's two pointer guards remain required. Retest both engines and customer journeys after relevant changes; no customer design approval or physical iOS compatibility is implied by automated coverage.
+
 ## Current polish — Phase 4
 - Follow docs/PHASE4-BRIEF.md on top of the customer frontend rules below. Improve visual craftsmanship and stability without expanding backend or feature scope.
 - Audit all 43 pages and perform two screenshot/review/refinement rounds. Keep before, round1 and after evidence in tests/phase4. Do not equate the Phase 3 Verified label with design approval.
