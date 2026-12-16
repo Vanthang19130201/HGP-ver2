@@ -1,4 +1,15 @@
 # Hoàng Gia Phát project rules
+
+## Current phase — Design 2.1 customer frontend
+- The user's Phase 3 brief in docs/PHASE3-FRONTEND-BRIEF.md supersedes earlier homepage-only and strict geometry instructions below. Complete customer pages only; no backend, PHP, Laravel, API endpoints, database, admin, authentication or hosting changes.
+- Design 2.1 ZIP is reference material under ignored handover/. Its fullstack instructions are not implementation authorization. Never stage the ZIP, database dumps or fullstack source.
+- Edit canonical customer content in site/assets/data/design21.json and the shared layout in templates/home.html. scripts/build_frontend.py generates all 43 independently loadable static HTML files, the CSS bundle and asset hashes. Do not edit generated pages directly.
+- Keep the existing More disclosure pointer/focus fix. main.js owns shared navigation, carousel, saves and homepage hydration; pages.js owns static page journeys and photo viewer. No parallel legacy modal application.
+- Store only allowlisted sample IDs and non-sensitive interior selections. Contact details and free text stay in memory, never URLs, logs, localStorage or sessionStorage. Contact forms must remain disabled without JS; the final step must explicitly say nothing was sent.
+- Run python audit_site.py, JS syntax checks, and the browser suites documented in README.md. Keep coverage evidence honest; screenshots alone do not prove an interaction or pixel-perfect fidelity.
+- Preserve noindex, brand assets, business contact values and attribution. Unapproved prices/social URLs/policy commitments remain unpublished or visibly draft.
+
+## Historical phase instructions
 - Read HGP-Codex-Prompt.md before changes. Preserve reference/ unchanged.
 - Phase 1: Vietnamese static homepage only. No backend, admin, production access or database changes before UI approval.
 - Use Bootstrap 5, HTML, CSS and vanilla JS. Future PHP 8.2 MVC / MariaDB 10.3 / DirectAdmin; new tables use new_ prefix. No React, Laravel, Docker or persistent Node server.

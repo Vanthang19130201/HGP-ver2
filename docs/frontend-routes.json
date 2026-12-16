@@ -1,0 +1,260 @@
+[
+  {
+    "url": "",
+    "title": "Trang chủ",
+    "page": "home",
+    "file": "index.html"
+  },
+  {
+    "url": "dich-vu/",
+    "title": "Dịch vụ nội thất",
+    "page": "listing",
+    "file": "dich-vu/index.html"
+  },
+  {
+    "url": "dich-vu/thiet-ke-noi-that/",
+    "title": "Thiết kế nội thất",
+    "page": "service",
+    "file": "dich-vu/thiet-ke-noi-that/index.html"
+  },
+  {
+    "url": "dich-vu/san-xuat-noi-that/",
+    "title": "Sản xuất nội thất",
+    "page": "service",
+    "file": "dich-vu/san-xuat-noi-that/index.html"
+  },
+  {
+    "url": "dich-vu/thi-cong-va-lap-dat/",
+    "title": "Thi công và lắp đặt",
+    "page": "service",
+    "file": "dich-vu/thi-cong-va-lap-dat/index.html"
+  },
+  {
+    "url": "dich-vu/noi-that-tron-goi/",
+    "title": "Nội thất trọn gói",
+    "page": "service",
+    "file": "dich-vu/noi-that-tron-goi/index.html"
+  },
+  {
+    "url": "dich-vu/noi-that-theo-yeu-cau/",
+    "title": "Nội thất theo yêu cầu",
+    "page": "service",
+    "file": "dich-vu/noi-that-theo-yeu-cau/index.html"
+  },
+  {
+    "url": "du-an/",
+    "title": "Cảm hứng không gian",
+    "page": "listing",
+    "file": "du-an/index.html"
+  },
+  {
+    "url": "du-an/nha-o-phong-khach-va-bep/",
+    "title": "Nhà ở · Phòng khách và bếp",
+    "page": "project",
+    "file": "du-an/nha-o-phong-khach-va-bep/index.html"
+  },
+  {
+    "url": "du-an/can-ho-bep-va-phong-ngu/",
+    "title": "Căn hộ · Bếp và phòng ngủ",
+    "page": "project",
+    "file": "du-an/can-ho-bep-va-phong-ngu/index.html"
+  },
+  {
+    "url": "kien-thuc/",
+    "title": "Kiến thức nội thất",
+    "page": "listing",
+    "file": "kien-thuc/index.html"
+  },
+  {
+    "url": "kien-thuc/do-bep-truoc-khi-dat-tu/",
+    "title": "Đo bếp trước khi đặt tủ",
+    "page": "article",
+    "file": "kien-thuc/do-bep-truoc-khi-dat-tu/index.html"
+  },
+  {
+    "url": "kien-thuc/chon-tu-cho-phong-ngu/",
+    "title": "Chọn tủ cho phòng ngủ",
+    "page": "article",
+    "file": "kien-thuc/chon-tu-cho-phong-ngu/index.html"
+  },
+  {
+    "url": "mau-noi-that/",
+    "title": "Mẫu nội thất",
+    "page": "catalog",
+    "file": "mau-noi-that/index.html"
+  },
+  {
+    "url": "mau-noi-that/tu-trang-tri-lien-vach/",
+    "title": "Tủ trang trí liền vách",
+    "page": "product",
+    "file": "mau-noi-that/tu-trang-tri-lien-vach/index.html"
+  },
+  {
+    "url": "mau-noi-that/bep-dao-van-go-doc/",
+    "title": "Bếp đảo vân gỗ dọc",
+    "page": "product",
+    "file": "mau-noi-that/bep-dao-van-go-doc/index.html"
+  },
+  {
+    "url": "mau-noi-that/phong-ngu-go-oc-cho/",
+    "title": "Phòng ngủ gỗ óc chó",
+    "page": "product",
+    "file": "mau-noi-that/phong-ngu-go-oc-cho/index.html"
+  },
+  {
+    "url": "mau-noi-that/phong-khach-go-soi/",
+    "title": "Phòng khách gỗ sồi",
+    "page": "product",
+    "file": "mau-noi-that/phong-khach-go-soi/index.html"
+  },
+  {
+    "url": "mau-noi-that/tu-bep-go-soi-sang-mau/",
+    "title": "Tủ bếp gỗ sồi sáng màu",
+    "page": "product",
+    "file": "mau-noi-that/tu-bep-go-soi-sang-mau/index.html"
+  },
+  {
+    "url": "mau-noi-that/tu-ao-kich-tran/",
+    "title": "Tủ áo kịch trần",
+    "page": "product",
+    "file": "mau-noi-that/tu-ao-kich-tran/index.html"
+  },
+  {
+    "url": "mau-noi-that/phong-khach-nau-am/",
+    "title": "Phòng khách nâu ấm",
+    "page": "product",
+    "file": "mau-noi-that/phong-khach-nau-am/index.html"
+  },
+  {
+    "url": "mau-noi-that/tu-bep-lien-phong-an/",
+    "title": "Tủ bếp liền phòng ăn",
+    "page": "product",
+    "file": "mau-noi-that/tu-bep-lien-phong-an/index.html"
+  },
+  {
+    "url": "mau-noi-that/ban-tra-va-ke-tivi-thap/",
+    "title": "Bàn trà và kệ tivi thấp",
+    "page": "product",
+    "file": "mau-noi-that/ban-tra-va-ke-tivi-thap/index.html"
+  },
+  {
+    "url": "mau-noi-that/vach-tivi-ket-hop-ke-mo/",
+    "title": "Vách tivi kết hợp kệ mở",
+    "page": "product",
+    "file": "mau-noi-that/vach-tivi-ket-hop-ke-mo/index.html"
+  },
+  {
+    "url": "mau-noi-that/tu-bep-canh-vuon/",
+    "title": "Tủ bếp cạnh vườn",
+    "page": "product",
+    "file": "mau-noi-that/tu-bep-canh-vuon/index.html"
+  },
+  {
+    "url": "mau-noi-that/sofa-tay-go-bo-cong/",
+    "title": "Sofa tay gỗ bo cong",
+    "page": "product",
+    "file": "mau-noi-that/sofa-tay-go-bo-cong/index.html"
+  },
+  {
+    "url": "da-luu/",
+    "title": "Mẫu đã lưu",
+    "page": "saved",
+    "file": "da-luu/index.html"
+  },
+  {
+    "url": "tim-kiem/",
+    "title": "Tìm kiếm",
+    "page": "search",
+    "file": "tim-kiem/index.html"
+  },
+  {
+    "url": "gioi-thieu/",
+    "title": "Về Hoàng Gia Phát",
+    "page": "content",
+    "file": "gioi-thieu/index.html"
+  },
+  {
+    "url": "vat-lieu/",
+    "title": "Chọn vật liệu",
+    "page": "content",
+    "file": "vat-lieu/index.html"
+  },
+  {
+    "url": "quy-trinh/",
+    "title": "Quy trình làm việc",
+    "page": "content",
+    "file": "quy-trinh/index.html"
+  },
+  {
+    "url": "dieu-khoan/",
+    "title": "Điều khoản sử dụng",
+    "page": "content",
+    "file": "dieu-khoan/index.html"
+  },
+  {
+    "url": "bao-mat/",
+    "title": "Chính sách bảo mật",
+    "page": "content",
+    "file": "bao-mat/index.html"
+  },
+  {
+    "url": "bao-hanh/",
+    "title": "Chính sách bảo hành",
+    "page": "content",
+    "file": "bao-hanh/index.html"
+  },
+  {
+    "url": "cau-hoi/",
+    "title": "Câu hỏi thường gặp",
+    "page": "faq",
+    "file": "cau-hoi/index.html"
+  },
+  {
+    "url": "nhu-cau/",
+    "title": "Nhu cầu của bạn",
+    "page": "scope",
+    "file": "nhu-cau/index.html"
+  },
+  {
+    "url": "nhu-cau/hang-muc/",
+    "title": "Chọn hạng mục",
+    "page": "plan",
+    "file": "nhu-cau/hang-muc/index.html"
+  },
+  {
+    "url": "nhu-cau/tom-tat/",
+    "title": "Bản tóm tắt nhu cầu",
+    "page": "review",
+    "file": "nhu-cau/tom-tat/index.html"
+  },
+  {
+    "url": "nhu-cau/tai/",
+    "title": "Xem trước bản tóm tắt",
+    "page": "download",
+    "file": "nhu-cau/tai/index.html"
+  },
+  {
+    "url": "du-toan/",
+    "title": "Dự toán nội thất",
+    "page": "estimate",
+    "file": "du-toan/index.html"
+  },
+  {
+    "url": "tu-van/",
+    "title": "Yêu cầu tư vấn",
+    "page": "contact",
+    "file": "tu-van/index.html"
+  },
+  {
+    "url": "tu-van/gui/",
+    "title": "Nội dung tư vấn trên thiết bị",
+    "page": "contact",
+    "file": "tu-van/gui/index.html"
+  },
+  {
+    "url": "404.html",
+    "title": "Trang này không có sẵn",
+    "page": "404",
+    "file": "404.html"
+  }
+]

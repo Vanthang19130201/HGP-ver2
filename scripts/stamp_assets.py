@@ -1,8 +1,4 @@
-﻿from pathlib import Path
-import hashlib,re
-p=Path('site/index.html');s=p.read_text(encoding='utf-8')
-for asset in ['assets/css/hgp.css','assets/js/main.js']:
- version=hashlib.sha256((Path('site')/asset).read_bytes()).hexdigest()[:12]
- s=re.sub(re.escape(asset)+r'(?:\?v=[^"\s]+)?',asset+'?v='+version,s)
-p.write_text(s,encoding='utf-8')
-print('CSS/JS content versions updated.')
+﻿"""Compatibility command: rebuild all shared static frontend pages."""
+import runpy
+from pathlib import Path
+runpy.run_path(str(Path(__file__).with_name('build_frontend.py')),run_name='__main__')

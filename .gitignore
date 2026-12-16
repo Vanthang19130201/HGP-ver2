@@ -23,3 +23,5 @@ Thumbs.db
 .idea/
 
 /figma-local/document.json
+/handover/
+/tests/phase3/review/*.html

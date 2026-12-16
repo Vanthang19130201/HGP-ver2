@@ -1,44 +1,39 @@
+"""Validate all portable static customer pages and their local references."""
 from pathlib import Path
 from html.parser import HTMLParser
+from urllib.parse import urlsplit,unquote
 import re,json
+root=Path('site')
 class Audit(HTMLParser):
- def __init__(self):super().__init__();self.ids=[];self.refs=[];self.h1=0;self.img=0
+ def __init__(self):super().__init__();self.ids=[];self.refs=[];self.h1=0;self.noindex=False
  def handle_starttag(self,t,a):
   d=dict(a)
   if 'id' in d:self.ids.append(d['id'])
   if t=='h1':self.h1+=1
+  if t=='meta' and d.get('name')=='robots':self.noindex='noindex' in d.get('content','')
   if t=='img':
-   self.img+=1
-   assert d.get('alt'),'Missing alt'
-  for k in ['src','href']:
+   assert 'alt' in d,'Missing alt attribute'
+   if d.get('src'):assert d['alt'],'Missing image description'
+  for k in ([] if t=='base' else ['src','href']):
    if k in d:self.refs.append(d[k])
-a=Audit();a.feed(Path('site/index.html').read_text(encoding='utf-8'))
-assert a.h1==1 and len(a.ids)==len(set(a.ids))
-for r in a.refs:
- if r.startswith('#'):assert r[1:] in a.ids,r
- elif not r.startswith(('https:', 'http:', 'tel:', 'mailto:')):assert (Path('site')/r.split('?')[0]).is_file(),r
-for f in Path('site/assets/css').glob('hgp.css'):
- for u in re.findall(r'url\([\'"]?([^\)\'\"]+)',f.read_text(encoding='utf-8')):assert (f.parent/u).exists(),u
-print(json.dumps({'local_links_and_assets':'pass','one_h1':'pass','unique_ids':'pass','image_alt_text':'pass','images':a.img,'references':len(a.refs)},indent=2))
-
-# Runtime cards are generated from a single embedded dataset.
-page=Path('site/index.html').read_text(encoding='utf-8')
-payload=json.loads(re.search(r'<script id="hgp-data" type="application/json">(.*?)</script>',page,re.S)[1])
-for group in ['samples','projects','articles']:
- ids=[item['id'] for item in payload[group]]
- assert len(ids)==len(set(ids)),group
- for item in payload[group]:
-  assert (Path('site/assets/images')/item['image']).is_file(),item['image']
-  assert item['width']>0 and item['height']>0
-assert len(payload['samples'])==3 and len(payload['projects'])==2
-print('Central dataset: IDs, local photos and intrinsic dimensions pass.')
-
-# Generated HTML must stay synchronized with the canonical dataset.
-import html
-for group,grid,field in [('samples','sample-grid','name'),('projects','project-grid','title'),('articles','article-grid','title')]:
- block=re.search(r'<!-- generated:'+grid+r':start -->(.*?)<!-- generated:'+grid+r':end -->',page,re.S)
- assert block,grid
- for item in payload[group]:
-  assert html.escape(item[field]) in block[1],item['id']
-  assert item['image'] in block[1],item['image']
-print('Static HTML and canonical content are synchronized.')
+pages=json.loads(Path('docs/frontend-routes.json').read_text(encoding='utf-8'))
+for page in pages:
+ p=root/page['file'];s=p.read_text(encoding='utf-8');a=Audit();a.feed(s)
+ assert a.h1==1 and len(a.ids)==len(set(a.ids)),p
+ assert a.noindex,p
+ for ref in a.refs:
+  parsed=urlsplit(ref)
+  if parsed.scheme or parsed.netloc:continue
+  if ref.startswith('#'):assert parsed.fragment in a.ids,(p,ref)
+  else:
+   target=root/unquote(parsed.path)
+   assert target.is_file() or (target/'index.html').is_file(),(p,ref)
+ for group in ['hgp-data','design21-data']:
+  json.loads(re.search(r'<script id="'+group+r'" type="application/json">(.*?)</script>',s,re.S)[1])
+for p in (root/'assets/css').glob('*.css'):
+ if p.name not in ['hgp.css','pages.css','fonts.css','frontend.min.css']:continue
+ for ref in re.findall(r'url\([\'\"]?([^\)\'\"]+)',p.read_text(encoding='utf-8')):
+  if not ref.startswith(('data:','http')):assert (p.parent/ref).is_file(),(p,ref)
+data=json.loads(re.search(r'<script id="hgp-data" type="application/json">(.*?)</script>',(root/'index.html').read_text(encoding='utf-8'),re.S)[1])
+assert len(data['samples'])==12 and len({r['id'] for r in data['samples']})==12
+print(json.dumps({'pages':len(pages),'one_h1_unique_ids':True,'all_local_links_assets':True,'noindex':True,'samples':12},indent=2))

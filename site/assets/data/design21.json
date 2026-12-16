@@ -1,0 +1,594 @@
+[
+  {
+    "kind": "category",
+    "code": "room0",
+    "title": "Phòng khách",
+    "body": "",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "category",
+    "code": "room1",
+    "title": "Phòng bếp",
+    "body": "",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "category",
+    "code": "room2",
+    "title": "Phòng ngủ",
+    "body": "",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "wood",
+    "code": "wood0",
+    "title": "Gỗ óc chó",
+    "body": "Vân nổi và tông nâu sâu hợp với các mảng tủ lớn. Xem mẫu dưới ánh sáng thực tế trước khi chốt màu.",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "wood",
+    "code": "wood1",
+    "title": "Gỗ sồi",
+    "body": "Màu sáng, dễ kết hợp với đá và tường trung tính.",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "wood",
+    "code": "wood2",
+    "title": "Gỗ công nghiệp",
+    "body": "Đối chiếu loại cốt, lớp phủ và cách xử lý cạnh với vị trí sử dụng.",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "area0",
+    "title": "Phòng ngủ",
+    "body": "Giường, tủ áo",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "area1",
+    "title": "Phòng bếp",
+    "body": "Tủ bếp, đảo bếp",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "area2",
+    "title": "Phòng khách",
+    "body": "Kệ tivi, tủ trang trí",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "area3",
+    "title": "Phòng tắm",
+    "body": "Tủ gương, tủ lavabo",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "area4",
+    "title": "Vách ngăn",
+    "body": "Chia không gian",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "area5",
+    "title": "Văn phòng",
+    "body": "Bàn, tủ hồ sơ",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "area6",
+    "title": "Phòng trà",
+    "body": "Bàn trà, kệ trưng bày",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "piece0",
+    "title": "Hệ tủ phòng khách",
+    "body": "",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "piece1",
+    "title": "Tủ bếp",
+    "body": "",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "piece2",
+    "title": "Tủ quần áo",
+    "body": "",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "piece3",
+    "title": "Giường và tủ đầu giường",
+    "body": "",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "item",
+    "code": "piece4",
+    "title": "Đồ gỗ đặt riêng",
+    "body": "",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "product",
+    "code": "item0",
+    "title": "Tủ trang trí liền vách",
+    "body": "Mảng tủ thấp kéo dài từ cửa sổ đến lối vào phòng ăn. Khoang tủ cao gom những món ít dùng về một phía, để khoảng tường phía trên bàn thoáng và sáng.",
+    "photos": [
+      "tu-trang-tri"
+    ],
+    "fields": {
+      "tip": "Đo chiều dài bức tường và khoảng trống cần chừa cho lối đi. Chọn vị trí các đợt mở theo chiều cao của bình hoa và đồ trang trí."
+    },
+    "terms": [
+      "room0",
+      "wood0",
+      "piece0"
+    ]
+  },
+  {
+    "kind": "product",
+    "code": "item1",
+    "title": "Bếp đảo vân gỗ dọc",
+    "body": "Đảo bếp tạo thêm chỗ sơ chế và chia nhẹ khu nấu với bàn ăn. Vân gỗ chạy dọc mặt cánh giúp khối tủ lớn trông gọn hơn.",
+    "photos": [
+      "bep-dao"
+    ],
+    "fields": {
+      "tip": "Xác định vị trí tủ lạnh, chậu rửa và bếp nấu. Chừa đủ lối đi khi đồng thời mở ngăn kéo ở đảo bếp và tủ sát tường."
+    },
+    "terms": [
+      "room1",
+      "wood0",
+      "piece1"
+    ]
+  },
+  {
+    "kind": "product",
+    "code": "item2",
+    "title": "Phòng ngủ gỗ óc chó",
+    "body": "Tủ áo cao sát trần kết hợp kệ mở bên giường. Ánh đèn hắt nhẹ vào các đợt gỗ, tạo một góc nhỏ để sách và những vật dụng thường dùng.",
+    "photos": [
+      "ngu-oc-cho"
+    ],
+    "fields": {
+      "tip": "Đo khoảng cách từ mép giường đến tủ trước khi chọn cánh mở hoặc cánh trượt. Dự kiến số khoang treo dài và ngăn gấp đồ."
+    },
+    "terms": [
+      "room2",
+      "wood0",
+      "piece3"
+    ]
+  },
+  {
+    "kind": "product",
+    "code": "item3",
+    "title": "Phòng khách gỗ sồi",
+    "body": "Hệ tủ tivi sáng màu nối liền kệ sách và tủ thấp. Phần kệ mở gần cửa ban công đón ánh sáng tự nhiên, phù hợp phòng khách có diện tích vừa phải.",
+    "photos": [
+      "sanh"
+    ],
+    "fields": {
+      "tip": "Chốt kích thước tivi và vị trí ổ cắm. Tách khoang để thiết bị điện khỏi các ngăn chứa sách, chừa đường luồn dây phía sau."
+    },
+    "terms": [
+      "room0",
+      "wood1",
+      "piece0"
+    ]
+  },
+  {
+    "kind": "product",
+    "code": "item4",
+    "title": "Tủ bếp gỗ sồi sáng màu",
+    "body": "Dãy tủ sát tường đặt bồn rửa và bếp nấu gần nhau, đối diện là khoảng bàn rộng để soạn món. Cánh phẳng và tay nắm âm giữ bề mặt liền mạch.",
+    "photos": [
+      "bep-soi"
+    ],
+    "fields": {
+      "tip": "Ghi lại vị trí đường nước và ổ điện để bố trí chậu rửa, bếp nấu và lò nướng. Dành một khoảng bàn trống giữa bếp và chậu để sơ chế thức ăn."
+    },
+    "terms": [
+      "room1",
+      "wood1",
+      "piece1"
+    ]
+  },
+  {
+    "kind": "product",
+    "code": "item5",
+    "title": "Tủ áo kịch trần",
+    "body": "Cánh tủ lớn che gọn khu treo áo. Hàng tủ trên cao dành cho chăn, vali và đồ theo mùa, phần dưới chia thành các ngăn kéo vừa tầm tay.",
+    "photos": [
+      "tu-kich-tran"
+    ],
+    "fields": {
+      "tip": "Đo chiều cao trần ở hai đầu tủ và vị trí phào trần nếu có. Chọn số lượng ngăn kéo theo thói quen sắp xếp quần áo."
+    },
+    "terms": [
+      "room2",
+      "wood2",
+      "piece2"
+    ]
+  },
+  {
+    "kind": "product",
+    "code": "item6",
+    "title": "Phòng khách nâu ấm",
+    "body": "Sofa khung gỗ bo cong và bàn trà thấp cùng tông với tủ tivi. Nệm màu kem và khoảng tường sáng giúp cân bằng sắc nâu đậm của gỗ.",
+    "photos": [
+      "can-ho"
+    ],
+    "fields": {
+      "tip": "Đo khoảng cách từ sofa đến tivi, vị trí cửa ban công và chiều rộng lối đi quanh bàn trà. Có thể đặt riêng hệ tủ hoặc kết hợp cả bộ bàn ghế."
+    },
+    "terms": [
+      "room0",
+      "wood0",
+      "piece0"
+    ]
+  },
+  {
+    "kind": "product",
+    "code": "item7",
+    "title": "Tủ bếp liền phòng ăn",
+    "body": "Dãy tủ cao dành cho thiết bị và đồ khô nằm sát tường. Đảo bếp có chỗ ngồi hướng về khu nấu để gia đình dùng bữa sáng cùng nhau.",
+    "photos": [
+      "bep-lien-phong"
+    ],
+    "fields": {
+      "tip": "Chuẩn bị số đo thiết bị âm tủ và số chỗ ngồi dự kiến. Chọn mặt cánh dễ lau ở khu vực thường xuyên nấu nướng."
+    },
+    "terms": [
+      "room1",
+      "wood2",
+      "piece1"
+    ]
+  },
+  {
+    "kind": "product",
+    "code": "item8",
+    "title": "Bàn trà và kệ tivi thấp",
+    "body": "Bàn trà hình hộp đặt song song với kệ tivi thấp. Mặt gỗ phẳng và các cánh tủ không tay nắm giúp góc xem phim gọn gàng, phù hợp phòng khách nhỏ.",
+    "photos": [
+      "ban-tra"
+    ],
+    "fields": {
+      "tip": "So sánh chiều cao bàn với mặt đệm sofa. Đo phần tường dưới tivi và xác định vị trí các thiết bị cần đặt trong kệ để bố trí đường dây."
+    },
+    "terms": [
+      "room0",
+      "wood2",
+      "piece0"
+    ]
+  },
+  {
+    "kind": "product",
+    "code": "item9",
+    "title": "Vách tivi kết hợp kệ mở",
+    "body": "Các ô trưng bày và dải sáng hai bên tạo chiều sâu cho vách tivi. Ngăn kín phía dưới cất gọn điều khiển, dây và phụ kiện.",
+    "photos": [
+      "vach-tivi"
+    ],
+    "fields": {
+      "tip": "Cho biết kích thước màn hình, thiết bị đi kèm và những đồ vật muốn trưng bày để chia chiều cao từng ô kệ."
+    },
+    "terms": [
+      "room0",
+      "wood2",
+      "piece0"
+    ]
+  },
+  {
+    "kind": "product",
+    "code": "item10",
+    "title": "Tủ bếp cạnh vườn",
+    "body": "Dãy tủ thấp bên cửa kính tận dụng ánh sáng khi sơ chế thức ăn. Tủ cao ở cuối phòng dành cho lò nướng và đồ khô, giúp giữ mặt bếp gọn gàng.",
+    "photos": [
+      "bep-chu-u"
+    ],
+    "fields": {
+      "tip": "Đo bề rộng lối giữa hai dãy tủ và hướng mở tủ lạnh. Ưu tiên ngăn kéo đựng dụng cụ gần vị trí sử dụng."
+    },
+    "terms": [
+      "room1",
+      "wood0",
+      "piece1"
+    ]
+  },
+  {
+    "kind": "product",
+    "code": "item11",
+    "title": "Sofa tay gỗ bo cong",
+    "body": "Khung gỗ bo tròn ôm lấy phần đệm nâu. Phần tựa lưng thấp và tay vịn liền khối tạo góc ngồi ấm cúng bên cửa sổ.",
+    "photos": [
+      "sofa"
+    ],
+    "fields": {
+      "tip": "Ghi lại số chỗ ngồi mong muốn, chiều dài mảng tường và kích thước cửa ra vào, thang máy để tính cách vận chuyển."
+    },
+    "terms": [
+      "room0",
+      "wood0",
+      "piece0"
+    ]
+  },
+  {
+    "kind": "service",
+    "code": "s0",
+    "title": "Thiết kế nội thất",
+    "body": "Từ thói quen sinh hoạt đến bản vẽ bố trí. Chuẩn bị mặt bằng, ảnh hiện trạng và những món đồ bạn muốn giữ lại.",
+    "photos": [
+      "tu-trang-tri"
+    ],
+    "fields": {
+      "label": "Thiết kế"
+    },
+    "terms": []
+  },
+  {
+    "kind": "service",
+    "code": "s1",
+    "title": "Sản xuất nội thất",
+    "body": "Đặt làm tủ, bàn hoặc cả hệ nội thất theo kích thước. Thống nhất bản vẽ, mẫu gỗ, bề mặt và phụ kiện trước khi gia công.",
+    "photos": [
+      "xuong"
+    ],
+    "fields": {
+      "label": "Sản xuất"
+    },
+    "terms": []
+  },
+  {
+    "kind": "service",
+    "code": "s2",
+    "title": "Thi công và lắp đặt",
+    "body": "Đo lại hiện trạng, kiểm tra lối vận chuyển và vị trí điện nước. Lắp đặt, căn chỉnh và nghiệm thu từng hạng mục.",
+    "photos": [
+      "bep-lien-phong"
+    ],
+    "fields": {
+      "label": "Thi công và lắp đặt"
+    },
+    "terms": []
+  },
+  {
+    "kind": "service",
+    "code": "s3",
+    "title": "Nội thất trọn gói",
+    "body": "Một kế hoạch chung từ bố trí mặt bằng, chọn vật liệu đến sản xuất và bàn giao. Có thể bắt đầu với nhà ở, nhà phố hoặc căn hộ.",
+    "photos": [
+      "can-ho"
+    ],
+    "fields": {
+      "label": "Thiết kế, sản xuất và thi công"
+    },
+    "terms": []
+  },
+  {
+    "kind": "service",
+    "code": "s4",
+    "title": "Nội thất theo yêu cầu",
+    "body": "Chọn một món đồ hoặc hệ tủ phù hợp với không gian riêng. Hãy chuẩn bị kích thước và ảnh mẫu để trao đổi với đội ngũ.",
+    "photos": [
+      "ban-tra"
+    ],
+    "fields": {
+      "label": "Sản xuất theo yêu cầu"
+    },
+    "terms": []
+  },
+  {
+    "kind": "article",
+    "code": "post0",
+    "title": "Đo bếp trước khi đặt tủ",
+    "body": "Bắt đầu từ tường bếp\nĐo chiều dài ở sát sàn và ngang mặt bếp. Nếu hai số khác nhau, ghi cả hai. Đo thêm chiều cao đến trần và đánh dấu cửa sổ.\nVẽ sơ đồ thiết bị\nGhi chiều rộng tủ lạnh, bếp, chậu rửa. Chụp vị trí ổ cắm và đường nước. Đo khoảng mở cánh để ngăn kéo không vướng đảo bếp.",
+    "photos": [
+      "bep-lien-phong"
+    ],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "article",
+    "code": "post1",
+    "title": "Chọn tủ cho phòng ngủ",
+    "body": "Đo cả khoảng mở cánh\nNgoài chiều dài bức tường, hãy đo từ mép giường đến mặt tủ và thử đứng tại chỗ mở cánh.\nSắp xếp theo tần suất sử dụng\nĐặt vật dùng hằng ngày vừa tầm tay. Tách khoang treo áo dài khỏi ngăn gấp và dành ngăn trên cho đồ ít dùng.",
+    "photos": [
+      "ngu-oc-cho"
+    ],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "page",
+    "code": "about",
+    "title": "Về Hoàng Gia Phát",
+    "body": "Từ chiếc tủ bếp đến cả ngôi nhà\nHoàng Gia Phát thiết kế, sản xuất và thi công nội thất nhà ở, căn hộ và văn phòng tại TP.HCM và miền Nam. Bạn có thể đặt từng món, làm theo bản vẽ hoặc chọn phương án trọn gói.\nTại xưởng, bản vẽ và mẫu vật liệu là căn cứ để gia công. Trước khi lắp đặt, hai bên đối chiếu kích thước với hiện trạng công trình.",
+    "photos": [
+      "xuong"
+    ],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "page",
+    "code": "process",
+    "title": "Quy trình làm việc",
+    "body": "01   Trao đổi và khảo sát\nGửi nhu cầu, kích thước dự kiến và hình tham khảo. Hai bên thống nhất phạm vi cần đo đạc tại công trình.\n02   Duyệt phương án và chi phí\nĐối chiếu bản vẽ, vật liệu, phụ kiện và từng khoản chi. Xác nhận thay đổi trước khi thực hiện.\n03   Gia công và lắp đặt\nKiểm tra kích thước, bề mặt và độ khớp khi lắp.\n04   Nghiệm thu và bàn giao\nKiểm tra từng hạng mục và ghi nhận nội dung cần điều chỉnh.",
+    "photos": [
+      "xuong"
+    ],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "policy",
+    "code": "terms",
+    "title": "Điều khoản sử dụng",
+    "body": "Phạm vi bản trải nghiệm\nHình ảnh, dự án và mức dự toán chỉ để tham khảo. Các thao tác trên bản này không tạo đơn hàng hoặc hợp đồng.\nĐiều khoản thanh toán, thay đổi, nghiệm thu và quyền sử dụng hình ảnh cần được phê duyệt trước khi công bố.",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "policy",
+    "code": "privacy",
+    "title": "Chính sách bảo mật",
+    "body": "Dữ liệu trong bản trải nghiệm\nMẫu đã lưu và ghi chú được giữ cục bộ khi trình duyệt cho phép. Bạn có thể bỏ từng mẫu hoặc xóa ghi chú. Thao tác gửi tư vấn chỉ tạo bản ghi minh họa trên máy.\nChưa thu thập dữ liệu thật. Chính sách vận hành, thời gian lưu và kênh yêu cầu xóa dữ liệu đang chờ duyệt.",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "policy",
+    "code": "warranty",
+    "title": "Chính sách bảo hành",
+    "body": "Khi cần hỗ trợ\nChuẩn bị tên hạng mục, ngày bàn giao và ảnh vị trí cần kiểm tra. Đối chiếu với hồ sơ bàn giao trước khi liên hệ.\nThời hạn, phạm vi, ngoại lệ, chi phí và đầu mối tiếp nhận đang chờ doanh nghiệp xác nhận.",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "page",
+    "code": "materials",
+    "title": "Chọn vật liệu",
+    "body": "",
+    "photos": [
+      "bep-soi"
+    ],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "faq",
+    "code": "faq0",
+    "title": "Có thể chỉ đặt một chiếc tủ bếp?",
+    "body": "Có. Chọn Sản xuất, chọn Từng hạng mục và thêm Tủ bếp. Ghi lại kích thước dự kiến nếu có.",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "faq",
+    "code": "faq1",
+    "title": "Đã có bản vẽ thì bắt đầu ở đâu?",
+    "body": "Chọn sản xuất hoặc thi công. Hãy chuẩn bị bản vẽ và ghi chú vật liệu cần dùng.",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "faq",
+    "code": "faq2",
+    "title": "Giá trên web có cố định không?",
+    "body": "Không. Giá tham khảo có thể thay đổi theo nhà cung cấp. Hoàng Gia Phát sẽ báo giá trực tiếp.",
+    "photos": [],
+    "fields": {},
+    "terms": []
+  },
+  {
+    "kind": "project",
+    "code": "project0",
+    "title": "Nhà ở · Phòng khách và bếp",
+    "body": "Xem từng góc phòng để cân nhắc vật liệu và cách bố trí. Bạn có thể điều chỉnh danh sách hạng mục trước khi liên hệ.",
+    "photos": [
+      "can-ho",
+      "bep-dao",
+      "tu-trang-tri"
+    ],
+    "fields": {
+      "tip": "Tủ liền vách và bếp đảo"
+    },
+    "terms": [
+      "piece0",
+      "piece1"
+    ]
+  },
+  {
+    "kind": "project",
+    "code": "project1",
+    "title": "Căn hộ · Bếp và phòng ngủ",
+    "body": "Xem từng góc phòng để cân nhắc vật liệu và cách bố trí. Bạn có thể điều chỉnh danh sách hạng mục trước khi liên hệ.",
+    "photos": [
+      "bep-soi",
+      "ngu-oc-cho",
+      "tu-kich-tran"
+    ],
+    "fields": {
+      "tip": "Tủ bếp và tủ quần áo"
+    },
+    "terms": [
+      "piece1",
+      "piece2"
+    ]
+  },
+  {
+    "kind": "company",
+    "code": "company",
+    "title": "Nội thất Hoàng Gia Phát",
+    "body": "Thiết kế, sản xuất và thi công nội thất từng hạng mục hoặc trọn gói.",
+    "photos": [],
+    "fields": {
+      "phone": "0977 931 899",
+      "email": "congtytnhhnoithathoanggiaphat@gmail.com",
+      "address": "7/30 Quốc Lộ 13, Khu phố Bình Đức, Phường Bình Hòa, TP.HCM",
+      "web": "https://noithathoanggiaphat.com/",
+      "facebook": "https://www.facebook.com/profile.php?id=61592412150726&locale=vi_VN",
+      "zalo": "https://zalo.me/0977931899"
+    },
+    "terms": []
+  }
+]

@@ -1,0 +1,2685 @@
+{
+  "results": [
+    {
+      "state": "home",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-home.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "slide2",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-slide2.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "slide3",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-slide3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "menu",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-menu.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "404",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/404.html",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-404.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "services",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/dich-vu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-services.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "s0",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/dich-vu/thiet-ke-noi-that/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-s0.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "s1",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/dich-vu/san-xuat-noi-that/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-s1.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "s2",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/dich-vu/thi-cong-va-lap-dat/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-s2.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "s3",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/dich-vu/noi-that-tron-goi/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-s3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "s4",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/dich-vu/noi-that-theo-yeu-cau/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-s4.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "catalog",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-catalog.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "saved",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/da-luu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-saved.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item0",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/tu-trang-tri-lien-vach/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item0.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item1",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/bep-dao-van-go-doc/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item1.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item2",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/phong-ngu-go-oc-cho/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item2.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item3",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/phong-khach-go-soi/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item4",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/tu-bep-go-soi-sang-mau/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item4.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item5",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/tu-ao-kich-tran/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item5.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item6",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/phong-khach-nau-am/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item6.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item7",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/tu-bep-lien-phong-an/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item7.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item8",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/ban-tra-va-ke-tivi-thap/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item8.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item9",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/vach-tivi-ket-hop-ke-mo/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item9.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item10",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/tu-bep-canh-vuon/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item10.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item11",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/sofa-tay-go-bo-cong/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-item11.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo0",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/tu-trang-tri-lien-vach/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo0.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo1",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/bep-dao-van-go-doc/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo1.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo2",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/phong-ngu-go-oc-cho/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo2.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo3",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/phong-khach-go-soi/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo4",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/tu-bep-go-soi-sang-mau/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo4.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo5",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/tu-ao-kich-tran/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo5.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo6",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/phong-khach-nau-am/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo6.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo7",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/tu-bep-lien-phong-an/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo7.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo8",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/ban-tra-va-ke-tivi-thap/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo8.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo9",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/vach-tivi-ket-hop-ke-mo/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo9.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo10",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/tu-bep-canh-vuon/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo10.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo11",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/mau-noi-that/sofa-tay-go-bo-cong/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-photo11.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "search",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/tim-kiem/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-search.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "result",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/tim-kiem/?q=go%20soi",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-result.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "about",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/gioi-thieu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-about.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "materials",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/vat-lieu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-materials.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "process",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/quy-trinh/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-process.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "faq",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/cau-hoi/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-faq.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "terms",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/dieu-khoan/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-terms.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "privacy",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/bao-mat/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-privacy.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "warranty",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/bao-hanh/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-warranty.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "blog",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/kien-thuc/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-blog.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "post0",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/kien-thuc/do-bep-truoc-khi-dat-tu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-post0.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "post1",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/kien-thuc/chon-tu-cho-phong-ngu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-post1.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projects",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/du-an/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-projects.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "project0",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/du-an/nha-o-phong-khach-va-bep/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-project0.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "project1",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/du-an/can-ho-bep-va-phong-ngu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-project1.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projZoom",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/du-an/nha-o-phong-khach-va-bep/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-projZoom.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projNext",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/du-an/nha-o-phong-khach-va-bep/?photo=1",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-projNext.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projA3",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/du-an/nha-o-phong-khach-va-bep/?photo=2",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-projA3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projB",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/du-an/can-ho-bep-va-phong-ngu/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-projB.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projB2",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/du-an/can-ho-bep-va-phong-ngu/?photo=1",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-projB2.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projB3",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/du-an/can-ho-bep-va-phong-ngu/?photo=2",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-projB3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "scope",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/nhu-cau/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-scope.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "plan",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/nhu-cau/hang-muc/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-plan.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "review",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/nhu-cau/tom-tat/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-review.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "download",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/nhu-cau/tai/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-download.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "estimate",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/du-toan/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-estimate.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "cost",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/du-toan/?result=1",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-cost.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "contact",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/tu-van/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-contact.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "confirm",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/tu-van/?step=confirm",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-confirm.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "sent",
+      "device": "desktop",
+      "width": 1280,
+      "height": 800,
+      "url": "/tu-van/gui/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/desktop-sent.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "home",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-home.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "slide2",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-slide2.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "slide3",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-slide3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "menu",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-menu.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "404",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/404.html",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-404.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "services",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/dich-vu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-services.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "s0",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/dich-vu/thiet-ke-noi-that/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-s0.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "s1",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/dich-vu/san-xuat-noi-that/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-s1.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "s2",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/dich-vu/thi-cong-va-lap-dat/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-s2.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "s3",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/dich-vu/noi-that-tron-goi/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-s3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "s4",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/dich-vu/noi-that-theo-yeu-cau/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-s4.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "catalog",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-catalog.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "saved",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/da-luu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-saved.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item0",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/tu-trang-tri-lien-vach/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item0.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item1",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/bep-dao-van-go-doc/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item1.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item2",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/phong-ngu-go-oc-cho/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item2.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item3",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/phong-khach-go-soi/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item4",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/tu-bep-go-soi-sang-mau/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item4.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item5",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/tu-ao-kich-tran/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item5.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item6",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/phong-khach-nau-am/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item6.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item7",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/tu-bep-lien-phong-an/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item7.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item8",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/ban-tra-va-ke-tivi-thap/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item8.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item9",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/vach-tivi-ket-hop-ke-mo/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item9.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item10",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/tu-bep-canh-vuon/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item10.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "item11",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/sofa-tay-go-bo-cong/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-item11.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo0",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/tu-trang-tri-lien-vach/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo0.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo1",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/bep-dao-van-go-doc/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo1.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo2",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/phong-ngu-go-oc-cho/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo2.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo3",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/phong-khach-go-soi/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo4",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/tu-bep-go-soi-sang-mau/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo4.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo5",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/tu-ao-kich-tran/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo5.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo6",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/phong-khach-nau-am/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo6.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo7",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/tu-bep-lien-phong-an/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo7.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo8",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/ban-tra-va-ke-tivi-thap/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo8.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo9",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/vach-tivi-ket-hop-ke-mo/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo9.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo10",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/tu-bep-canh-vuon/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo10.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "photo11",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/mau-noi-that/sofa-tay-go-bo-cong/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-photo11.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "search",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/tim-kiem/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-search.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "result",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/tim-kiem/?q=go%20soi",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-result.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "about",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/gioi-thieu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-about.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "materials",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/vat-lieu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-materials.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "process",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/quy-trinh/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-process.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "faq",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/cau-hoi/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-faq.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "terms",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/dieu-khoan/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-terms.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "privacy",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/bao-mat/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-privacy.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "warranty",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/bao-hanh/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-warranty.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "blog",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/kien-thuc/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-blog.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "post0",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/kien-thuc/do-bep-truoc-khi-dat-tu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-post0.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "post1",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/kien-thuc/chon-tu-cho-phong-ngu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-post1.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projects",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/du-an/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-projects.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "project0",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/du-an/nha-o-phong-khach-va-bep/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-project0.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "project1",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/du-an/can-ho-bep-va-phong-ngu/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-project1.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projZoom",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/du-an/nha-o-phong-khach-va-bep/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-projZoom.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projNext",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/du-an/nha-o-phong-khach-va-bep/?photo=1",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-projNext.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projA3",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/du-an/nha-o-phong-khach-va-bep/?photo=2",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-projA3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projB",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/du-an/can-ho-bep-va-phong-ngu/?photo=0",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-projB.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projB2",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/du-an/can-ho-bep-va-phong-ngu/?photo=1",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-projB2.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "projB3",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/du-an/can-ho-bep-va-phong-ngu/?photo=2",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-projB3.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "scope",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/nhu-cau/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-scope.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "plan",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/nhu-cau/hang-muc/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-plan.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "review",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/nhu-cau/tom-tat/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-review.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "download",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/nhu-cau/tai/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-download.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "estimate",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/du-toan/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-estimate.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "cost",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/du-toan/?result=1",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-cost.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "contact",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/tu-van/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-contact.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "confirm",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/tu-van/?step=confirm",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-confirm.jpg",
+      "status": "Verified"
+    },
+    {
+      "state": "sent",
+      "device": "mobile",
+      "width": 390,
+      "height": 844,
+      "url": "/tu-van/gui/",
+      "checks": {
+        "heading": true,
+        "overflow": false,
+        "broken": 0,
+        "menu": true,
+        "viewer": true,
+        "confirm": true,
+        "sent": true,
+        "cost": true,
+        "slide": true
+      },
+      "screenshot": "tests/phase3/mobile-sent.jpg",
+      "status": "Verified"
+    }
+  ],
+  "errors": []
+}
