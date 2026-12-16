@@ -1,0 +1,145 @@
+{
+  "checks": [
+    {
+      "name": "disclosure responsive 320",
+      "passed": true
+    },
+    {
+      "name": "toggle closed 320",
+      "passed": true
+    },
+    {
+      "name": "disclosure responsive 375",
+      "passed": true
+    },
+    {
+      "name": "toggle closed 375",
+      "passed": true
+    },
+    {
+      "name": "disclosure responsive 390",
+      "passed": true
+    },
+    {
+      "name": "toggle closed 390",
+      "passed": true
+    },
+    {
+      "name": "disclosure responsive 768",
+      "passed": true
+    },
+    {
+      "name": "toggle closed 768",
+      "passed": true
+    },
+    {
+      "name": "disclosure responsive 1024",
+      "passed": true
+    },
+    {
+      "name": "toggle closed 1024",
+      "passed": true
+    },
+    {
+      "name": "disclosure responsive 1280",
+      "passed": true
+    },
+    {
+      "name": "toggle closed 1280",
+      "passed": true
+    },
+    {
+      "name": "disclosure responsive 1440",
+      "passed": true
+    },
+    {
+      "name": "toggle closed 1440",
+      "passed": true
+    },
+    {
+      "name": "outside dismissal",
+      "passed": true
+    },
+    {
+      "name": "ArrowDown enters panel",
+      "passed": true
+    },
+    {
+      "name": "End reaches contact row",
+      "passed": true
+    },
+    {
+      "name": "Home reaches first row",
+      "passed": true
+    },
+    {
+      "name": "Escape restores trigger",
+      "passed": true
+    },
+    {
+      "name": "Tab/focus leaving closes",
+      "passed": true
+    },
+    {
+      "name": "search remains functional and closes menu",
+      "passed": true
+    },
+    {
+      "name": "saved remains functional and closes menu",
+      "passed": true
+    },
+    {
+      "name": "contact remains functional and closes menu",
+      "passed": true
+    },
+    {
+      "name": "estimate remains functional and closes menu",
+      "passed": true
+    },
+    {
+      "name": "faq dropdown action",
+      "passed": true
+    },
+    {
+      "name": "faq focus return",
+      "passed": true
+    },
+    {
+      "name": "warranty dropdown action",
+      "passed": true
+    },
+    {
+      "name": "warranty focus return",
+      "passed": true
+    },
+    {
+      "name": "hash navigation and sticky offset",
+      "passed": true
+    },
+    {
+      "name": "desktop to mobile reset",
+      "passed": true
+    },
+    {
+      "name": "mobile Escape collapses without closing drawer",
+      "passed": true
+    },
+    {
+      "name": "mobile link closes panel and drawer",
+      "passed": true
+    },
+    {
+      "name": "opening drawer closes more",
+      "passed": true
+    },
+    {
+      "name": "reduced motion",
+      "passed": true
+    },
+    {
+      "name": "no JavaScript errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

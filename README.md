@@ -53,3 +53,8 @@ Local Git checkpoint: `checkpoint/before-ui-refinement` points to `a3c6ae6` befo
 PHP 8.2 MVC/backend submission, CSRF, admin, CMS data and MariaDB `new_` tables remain future work. Contact values are retained pending business verification. No guessed Facebook/Zalo URLs are published. Support/article detail copy needs business editorial approval. Inter and Lora currently load from Google Fonts with system fallbacks.
 
 The older `docs/FIGMA-FIDELITY.md` and layer reference captures document the prior exact-frame implementation; they are historical evidence, not an accuracy claim for this newly authorized refinement. HTML Codex/ThemeWagon attribution remains in the footer.
+
+## Header dropdown update
+The desktop Thêm disclosure now has a 320px floating paper panel with inline SVG icons, item descriptions, a separated contact row and a rotating chevron. On mobile it becomes an inline accordion inside the existing drawer. Existing palette, typography, logo, homepage sections and data remain unchanged.
+
+Run `node tests/header_check.cjs` for targeted responsive/keyboard/dialog regression checks. All seven requested widths passed: 320, 375, 390, 768, 1024, 1280 and 1440px. See `tests/header/results.json`; desktop/mobile captures are `tests/header/open-1440.png` and `tests/header/open-320.png`. The test uses the existing local preview server and Chrome helper. Physical-device/screen-reader checks remain unperformed.

@@ -27,16 +27,93 @@
 <a href="#dich-vu">Dịch vụ</a>
 <a href="#du-an">Dự án</a>
 <button data-info="estimate">Dự toán</button>
-<details class="more-menu">
-<summary>Thêm <span aria-hidden="true">⌄</span>
-</summary>
-<div>
-<a href="#gioi-thieu">Về chúng tôi</a>
-<a href="#kien-thuc">Kiến thức nội thất</a>
-<a href="#bat-dau">Hỗ trợ</a>
-<a href="#lien-he">Liên hệ</a>
+<div class="more-menu" data-more-menu>
+<button class="more-trigger" id="more-trigger-desktop" type="button" aria-expanded="false" aria-controls="more-panel-desktop">Thêm<svg class="icon more-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m6 9 6 6 6-6"/>
+</svg>
+</button>
+<div class="more-panel" id="more-panel-desktop" role="region" aria-labelledby="more-trigger-desktop" aria-hidden="true" inert>
+<div class="more-panel-inner">
+<p class="more-label">KHÁM PHÁ HOÀNG GIA PHÁT</p>
+<div class="more-items">
+<a class="more-item" href="#gioi-thieu">
+<span class="more-item-icon">
+<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 21V7l8-4 8 4v14M2 21h20M9 21v-5h6v5M8 8h1m6 0h1M8 12h1m6 0h1"/>
+</svg>
+</span>
+<span class="more-item-copy">
+<span class="more-item-title">Về chúng tôi</span>
+<span class="more-item-description">Câu chuyện và năng lực doanh nghiệp</span>
+</span>
+<svg class="icon more-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 5 7 7-7 7"/>
+</svg>
+</a>
+<a class="more-item" href="#kien-thuc">
+<span class="more-item-icon">
+<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 5v15M12 5C8 2 4 3 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3-1-6-2-10 1Z"/>
+</svg>
+</span>
+<span class="more-item-copy">
+<span class="more-item-title">Kiến thức nội thất</span>
+<span class="more-item-description">Ý tưởng và kinh nghiệm thiết kế</span>
+</span>
+<svg class="icon more-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 5 7 7-7 7"/>
+</svg>
+</a>
+<button class="more-item" data-info="faq">
+<span class="more-item-icon">
+<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12H2v7h4v-7H4Zm16 0h2v7h-4v-7h2ZM20 19c0 3-3 3-6 3"/>
+</svg>
+</span>
+<span class="more-item-copy">
+<span class="more-item-title">Hỗ trợ khách hàng</span>
+<span class="more-item-description">Giải đáp các câu hỏi thường gặp</span>
+</span>
+<svg class="icon more-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 5 7 7-7 7"/>
+</svg>
+</button>
+<button class="more-item" data-info="warranty">
+<span class="more-item-icon">
+<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m12 2 9 4v6c0 5-6 9-9 10-3-1-9-5-9-10V6l9-4Z"/>
+<path d="m8 12 3 3 5-6"/>
+</svg>
+</span>
+<span class="more-item-copy">
+<span class="more-item-title">Chính sách bảo hành</span>
+<span class="more-item-description">Thông tin và hỗ trợ sau thi công</span>
+</span>
+<svg class="icon more-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 5 7 7-7 7"/>
+</svg>
+</button>
 </div>
-</details>
+<div class="more-contact">
+<a class="more-item" href="#lien-he">
+<span class="more-item-icon">
+<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2V11.5A8.5 8.5 0 0 1 10.5 3h2a8.5 8.5 0 0 1 8.5 8.5Z"/>
+<path d="M7 9h9M7 13h6"/>
+</svg>
+</span>
+<span class="more-item-copy">
+<span class="more-item-title">Liên hệ với chúng tôi</span>
+<span class="more-item-description">Trao đổi về không gian của bạn</span>
+</span>
+<svg class="icon more-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 5 7 7-7 7"/>
+</svg>
+</a>
+</div>
+</div>
+</div>
+</div>
 </nav>
 <div class="header-tools">
 <button class="icon-button" data-info="search" aria-label="Tìm mẫu nội thất">
@@ -76,16 +153,93 @@
 <a href="#dich-vu">Dịch vụ</a>
 <a href="#du-an">Dự án</a>
 <button data-info="estimate">Dự toán</button>
-<details class="more-menu">
-<summary>Thêm <span aria-hidden="true">⌄</span>
-</summary>
-<div>
-<a href="#gioi-thieu">Về chúng tôi</a>
-<a href="#kien-thuc">Kiến thức nội thất</a>
-<a href="#bat-dau">Hỗ trợ</a>
-<a href="#lien-he">Liên hệ</a>
+<div class="more-menu" data-more-menu>
+<button class="more-trigger" id="more-trigger-mobile" type="button" aria-expanded="false" aria-controls="more-panel-mobile">Thêm<svg class="icon more-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m6 9 6 6 6-6"/>
+</svg>
+</button>
+<div class="more-panel" id="more-panel-mobile" role="region" aria-labelledby="more-trigger-mobile" aria-hidden="true" inert>
+<div class="more-panel-inner">
+<p class="more-label">KHÁM PHÁ HOÀNG GIA PHÁT</p>
+<div class="more-items">
+<a class="more-item" href="#gioi-thieu">
+<span class="more-item-icon">
+<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 21V7l8-4 8 4v14M2 21h20M9 21v-5h6v5M8 8h1m6 0h1M8 12h1m6 0h1"/>
+</svg>
+</span>
+<span class="more-item-copy">
+<span class="more-item-title">Về chúng tôi</span>
+<span class="more-item-description">Câu chuyện và năng lực doanh nghiệp</span>
+</span>
+<svg class="icon more-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 5 7 7-7 7"/>
+</svg>
+</a>
+<a class="more-item" href="#kien-thuc">
+<span class="more-item-icon">
+<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 5v15M12 5C8 2 4 3 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3-1-6-2-10 1Z"/>
+</svg>
+</span>
+<span class="more-item-copy">
+<span class="more-item-title">Kiến thức nội thất</span>
+<span class="more-item-description">Ý tưởng và kinh nghiệm thiết kế</span>
+</span>
+<svg class="icon more-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 5 7 7-7 7"/>
+</svg>
+</a>
+<button class="more-item" data-info="faq">
+<span class="more-item-icon">
+<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12H2v7h4v-7H4Zm16 0h2v7h-4v-7h2ZM20 19c0 3-3 3-6 3"/>
+</svg>
+</span>
+<span class="more-item-copy">
+<span class="more-item-title">Hỗ trợ khách hàng</span>
+<span class="more-item-description">Giải đáp các câu hỏi thường gặp</span>
+</span>
+<svg class="icon more-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 5 7 7-7 7"/>
+</svg>
+</button>
+<button class="more-item" data-info="warranty">
+<span class="more-item-icon">
+<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m12 2 9 4v6c0 5-6 9-9 10-3-1-9-5-9-10V6l9-4Z"/>
+<path d="m8 12 3 3 5-6"/>
+</svg>
+</span>
+<span class="more-item-copy">
+<span class="more-item-title">Chính sách bảo hành</span>
+<span class="more-item-description">Thông tin và hỗ trợ sau thi công</span>
+</span>
+<svg class="icon more-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 5 7 7-7 7"/>
+</svg>
+</button>
 </div>
-</details>
+<div class="more-contact">
+<a class="more-item" href="#lien-he">
+<span class="more-item-icon">
+<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2V11.5A8.5 8.5 0 0 1 10.5 3h2a8.5 8.5 0 0 1 8.5 8.5Z"/>
+<path d="M7 9h9M7 13h6"/>
+</svg>
+</span>
+<span class="more-item-copy">
+<span class="more-item-title">Liên hệ với chúng tôi</span>
+<span class="more-item-description">Trao đổi về không gian của bạn</span>
+</span>
+<svg class="icon more-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 5 7 7-7 7"/>
+</svg>
+</a>
+</div>
+</div>
+</div>
+</div>
 </nav>
 <div class="drawer-contact">
 <p>Cùng nói về không gian của bạn.</p>

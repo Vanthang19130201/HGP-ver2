@@ -91,12 +91,84 @@
     if (DialogController.current()?.type === 'saved') DialogController.render(false);
   });
 
+  // More navigation uses disclosure semantics: links/buttons retain native Tab behavior.
+  function closeMoreMenu(menu = null, restoreFocus = false) {
+    const menus = menu ? [menu] : $$('[data-more-menu].is-open');
+    menus.forEach(item => {
+      const trigger = $('.more-trigger', item), panel = $('.more-panel', item);
+      if (!trigger || !panel) return;
+      item.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      panel.setAttribute('aria-hidden', 'true');
+      panel.inert = true;
+      if (restoreFocus) safeFocus(trigger);
+    });
+  }
+  function openMoreMenu(trigger) {
+    const menu = trigger?.closest('[data-more-menu]');
+    const panel = menu && document.getElementById(trigger.getAttribute('aria-controls'));
+    if (!menu || !panel) return;
+    closeMoreMenu();
+    panel.inert = false;
+    panel.setAttribute('aria-hidden', 'false');
+    trigger.setAttribute('aria-expanded', 'true');
+    menu.classList.add('is-open');
+  }
+  function toggleMoreMenu(trigger) {
+    if (trigger.getAttribute('aria-expanded') === 'true') closeMoreMenu(trigger.closest('[data-more-menu]'));
+    else openMoreMenu(trigger);
+  }
+  function handleOutsideClick(event) {
+    $$('[data-more-menu].is-open').forEach(menu => {
+      if (!menu.contains(event.target)) closeMoreMenu(menu);
+    });
+  }
+  function handleEscClose(event) {
+    if (event.key !== 'Escape') return;
+    const menu = $('[data-more-menu].is-open');
+    if (!menu) return;
+    event.preventDefault();
+    closeMoreMenu(menu, true);
+  }
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('.more-trigger');
+    if (trigger) toggleMoreMenu(trigger);
+    const row = event.target.closest('.more-item');
+    if (row) closeMoreMenu(row.closest('[data-more-menu]'));
+    handleOutsideClick(event);
+  });
+  document.addEventListener('keydown', event => {
+    handleEscClose(event);
+    const menu = event.target.closest('[data-more-menu]');
+    if (!menu || !['ArrowDown','ArrowUp','Home','End'].includes(event.key)) return;
+    const trigger = $('.more-trigger', menu);
+    const rows = $$('.more-item', menu);
+    if (!rows.length) return;
+    if (event.target === trigger && ['ArrowDown','ArrowUp'].includes(event.key)) {
+      event.preventDefault(); openMoreMenu(trigger);
+      (event.key === 'ArrowDown' ? rows[0] : rows.at(-1)).focus();
+    } else if (menu.classList.contains('is-open') && rows.includes(event.target)) {
+      event.preventDefault();
+      const index = rows.indexOf(event.target);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? rows.length - 1
+        : (index + (event.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length;
+      rows[next].focus();
+    }
+  });
+  $$('[data-more-menu]').forEach(menu => menu.addEventListener('focusout', () => {
+    queueMicrotask(() => { if (!menu.contains(document.activeElement)) closeMoreMenu(menu); });
+  }));
+  matchMedia('(min-width:1101px)').addEventListener('change', () => {
+    const activeMenu = $('[data-more-menu].is-open');
+    closeMoreMenu(activeMenu, !!activeMenu?.contains(document.activeElement));
+  });
+
   // MobileNavigation uses a native modal drawer for focus containment and inert background.
   const MobileNavigation = {
     drawer: $('#mobile-drawer'), trigger: $('.menu-toggle'), restore: true,
     open() {
       if (!this.drawer || this.drawer.open) return;
-      $$('details.more-menu').forEach(menu => menu.open = false);
+      closeMoreMenu();
       this.restore = true;
       this.drawer.showModal(); this.trigger?.setAttribute('aria-expanded', 'true'); lockScroll();
       $('a', this.drawer)?.focus();
@@ -104,6 +176,7 @@
     close(restore = true) {
       if (!this.drawer?.open) return;
       this.restore = restore;
+      closeMoreMenu();
       this.drawer.close(); this.trigger?.setAttribute('aria-expanded', 'false'); lockScroll();
     },
     init() {
@@ -111,6 +184,7 @@
       $('[data-drawer-close]')?.addEventListener('click', () => this.close());
       this.drawer?.addEventListener('close', () => {
         if (this.drawer.open) return;
+        closeMoreMenu();
         this.trigger?.setAttribute('aria-expanded', 'false'); lockScroll();
         if (this.restore && !$('#info-dialog')?.open) safeFocus(this.trigger);
       });
@@ -142,15 +216,9 @@
     document.addEventListener('click', event => {
       const link = event.target.closest('a[href^="#"]');
       if (link) {
-        $$('details.more-menu').forEach(menu => menu.open = false);
+        closeMoreMenu();
         if (MobileNavigation.drawer?.contains(link)) { MobileNavigation.close(false); const destination = document.getElementById(link.hash.slice(1)); setTimeout(() => { if (destination) { destination.tabIndex = -1; destination.focus({preventScroll:true}); } }, 0); }
       }
-      $$('details.more-menu[open]').forEach(menu => { if (!menu.contains(event.target)) menu.open = false; });
-    });
-    document.addEventListener('keydown', event => {
-      const menu = event.target.closest('details.more-menu');
-      if (event.key === 'Escape') $$('details.more-menu[open]').forEach(open => { open.open = false; $('summary',open)?.focus(); });
-      if (menu && event.key === 'ArrowDown' && event.target.tagName === 'SUMMARY') { event.preventDefault(); menu.open = true; $('a',menu)?.focus(); }
     });
   }
   HeaderController();
@@ -251,7 +319,7 @@
         this.stack = [];
       }
       MobileNavigation.close(false);
-      $$('details.more-menu').forEach(menu => menu.open = false);
+      closeMoreMenu();
       this.stack.push({type,args});
       if (!this.root.open) this.root.showModal();
       lockScroll(); this.render();
@@ -429,7 +497,8 @@
   document.addEventListener('click',event=>{
     const button=event.target.closest('[data-info],[data-detail],[data-project],[data-article],[data-save],[data-filter],[data-need],[data-select-categories]');
     if(!button)return;
-    const open = (type, args) => DialogController.open(type, args, button);
+    const origin = $('.more-trigger', button.closest('[data-more-menu]') || button) || button;
+    const open = (type, args) => DialogController.open(type, args, origin);
     if(button.hasAttribute('data-save')){
       SavedSamples.toggle(button.dataset.save);
       if(DialogController.current()?.type==='saved'){DialogController.render(false);safeFocus($('.result-open',DialogController.body)||$('button',DialogController.body)||DialogController.title);}
