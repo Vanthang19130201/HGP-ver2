@@ -58,3 +58,16 @@ The older `docs/FIGMA-FIDELITY.md` and layer reference captures document the pri
 The desktop Thêm disclosure now has a 320px floating paper panel with inline SVG icons, item descriptions, a separated contact row and a rotating chevron. On mobile it becomes an inline accordion inside the existing drawer. Existing palette, typography, logo, homepage sections and data remain unchanged.
 
 Run `node tests/header_check.cjs` for targeted responsive/keyboard/dialog regression checks. All seven requested widths passed: 320, 375, 390, 768, 1024, 1280 and 1440px. See `tests/header/results.json`; desktop/mobile captures are `tests/header/open-1440.png` and `tests/header/open-320.png`. The test uses the existing local preview server and Chrome helper. Physical-device/screen-reader checks remain unperformed.
+
+## Premium frontend completion (after b4b6dd2)
+
+The latest delivery follows `docs/PREMIUM-FRONTEND-BRIEF.md`. See `docs/PREMIUM-FRONTEND-REPORT.md` for the verified menu root cause, design decisions, test coverage, before/after captures and limitations.
+
+- Thêm now distinguishes pointer interaction inside its panel from keyboard focus leaving it; desktop mouse and native mobile touch are verified. CSS/JS links use content hashes to avoid stale assets.
+- The photographic hero, spacing, typographic hierarchy, work categories, original-image cards, sample dialogs and footer have been refined without changing the brand palette or adding business claims.
+- Dự toán prepares a local needs summary and transfers it into consultation; it does not fabricate a price or send data.
+- Samples/projects/articles are readable in static HTML. Edit the central `hgp-data` JSON block, then run `python scripts/render_content.py` to synchronize generated card blocks. No production build or backend is required.
+- After CSS/JS changes, run `python scripts/stamp_assets.py` to refresh content-versioned URLs.
+- New browser checks: `node tests/premium_check.cjs` (plus existing regression suites). New evidence: `tests/premium/results.json`, original failure trace `menu-baseline.json`, fixed trace `menu-after.json` and before/after images.
+- Fresh tests cover all requested 320–1920px widths and equivalent 125%/150% zoom viewports. Actual toolbar zoom, physical devices and screen-reader testing remain limitations.
+- Rollback branch: `checkpoint/before-premium-completion` at `b4b6dd2`. Backend, API, database, CMS, authentication, admin and hosting configuration remain unchanged/out of scope.

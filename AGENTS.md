@@ -24,3 +24,9 @@
 - Saved sample identifiers may persist in hgp.savedSamples.v1; never persist personal consultation data. Keep local-only validation truthful until backend integration is authorized.
 - Central sample/project/article content is in the hgp-data JSON block in site/index.html. Avoid duplicating sample metadata across HTML and JavaScript.
 - Run audit_site.py, JS syntax check and targeted browser checks after relevant changes. Git checkpoint checkpoint/before-ui-refinement preserves the initial implementation.
+
+## Frontend completion phase
+- Follow docs/PREMIUM-FRONTEND-BRIEF.md for the current authorized editorial refinement; do not implement backend, API endpoints, database, admin, authentication or hosting changes.
+- Reproduce menu bugs using real pointer/touch events, not only DOM .click(). Keep focusout from making the disclosure inert during an internal pointer interaction.
+- Static card HTML is generated from hgp-data by scripts/render_content.py and hydrated by JS; regenerate after central data edits. Refresh CSS/JS content versions with scripts/stamp_assets.py.
+- Dự toán only prepares a local needs brief until approved price data exists. Never invent prices or simulate submission success.

@@ -1,0 +1,230 @@
+{
+  "checks": [
+    {
+      "name": "viewport 320",
+      "passed": true
+    },
+    {
+      "name": "layout stability 320",
+      "passed": true
+    },
+    {
+      "name": "viewport 375",
+      "passed": true
+    },
+    {
+      "name": "layout stability 375",
+      "passed": true
+    },
+    {
+      "name": "viewport 390",
+      "passed": true
+    },
+    {
+      "name": "layout stability 390",
+      "passed": true
+    },
+    {
+      "name": "viewport 430",
+      "passed": true
+    },
+    {
+      "name": "layout stability 430",
+      "passed": true
+    },
+    {
+      "name": "viewport 768",
+      "passed": true
+    },
+    {
+      "name": "layout stability 768",
+      "passed": true
+    },
+    {
+      "name": "viewport 820",
+      "passed": true
+    },
+    {
+      "name": "layout stability 820",
+      "passed": true
+    },
+    {
+      "name": "viewport 1024",
+      "passed": true
+    },
+    {
+      "name": "layout stability 1024",
+      "passed": true
+    },
+    {
+      "name": "viewport 1280",
+      "passed": true
+    },
+    {
+      "name": "layout stability 1280",
+      "passed": true
+    },
+    {
+      "name": "viewport 1440",
+      "passed": true
+    },
+    {
+      "name": "layout stability 1440",
+      "passed": true
+    },
+    {
+      "name": "viewport 1920",
+      "passed": true
+    },
+    {
+      "name": "layout stability 1920",
+      "passed": true
+    },
+    {
+      "name": "real open 0",
+      "passed": true
+    },
+    {
+      "name": "inside label retains menu 0",
+      "passed": true
+    },
+    {
+      "name": "real close 0",
+      "passed": true
+    },
+    {
+      "name": "real open 1",
+      "passed": true
+    },
+    {
+      "name": "inside label retains menu 1",
+      "passed": true
+    },
+    {
+      "name": "real close 1",
+      "passed": true
+    },
+    {
+      "name": "real open 2",
+      "passed": true
+    },
+    {
+      "name": "inside label retains menu 2",
+      "passed": true
+    },
+    {
+      "name": "real close 2",
+      "passed": true
+    },
+    {
+      "name": "real open 3",
+      "passed": true
+    },
+    {
+      "name": "inside label retains menu 3",
+      "passed": true
+    },
+    {
+      "name": "real close 3",
+      "passed": true
+    },
+    {
+      "name": "real FAQ row click",
+      "passed": true
+    },
+    {
+      "name": "FAQ accordion",
+      "passed": true
+    },
+    {
+      "name": "real focus return",
+      "passed": true
+    },
+    {
+      "name": "real warranty row click",
+      "passed": true
+    },
+    {
+      "name": "unaccented actual data search",
+      "passed": true
+    },
+    {
+      "name": "correct detail",
+      "passed": true
+    },
+    {
+      "name": "visible bookmark feedback",
+      "passed": true
+    },
+    {
+      "name": "static hydration filters without gaps",
+      "passed": true
+    },
+    {
+      "name": "project-specific information",
+      "passed": true
+    },
+    {
+      "name": "article reading view",
+      "passed": true
+    },
+    {
+      "name": "estimate preparation view",
+      "passed": true
+    },
+    {
+      "name": "estimate requires category",
+      "passed": true
+    },
+    {
+      "name": "estimate invalid area",
+      "passed": true
+    },
+    {
+      "name": "estimate summary without price",
+      "passed": true
+    },
+    {
+      "name": "estimate passes to consultation",
+      "passed": true
+    },
+    {
+      "name": "native touch mobile accordion opens",
+      "passed": true
+    },
+    {
+      "name": "touch inside accordion stays open",
+      "passed": true
+    },
+    {
+      "name": "native touch opens right dialog",
+      "passed": true
+    },
+    {
+      "name": "touch close focus return",
+      "passed": true
+    },
+    {
+      "name": "mobile Escape collapses only menu",
+      "passed": true
+    },
+    {
+      "name": "zoom equivalent 125",
+      "passed": true
+    },
+    {
+      "name": "zoom equivalent 150",
+      "passed": true
+    },
+    {
+      "name": "no-JS content available",
+      "passed": true
+    },
+    {
+      "name": "no JavaScript errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "zoom": "Equivalent CSS viewport/device scale at 125% and 150%; toolbar zoom not operated."
+}

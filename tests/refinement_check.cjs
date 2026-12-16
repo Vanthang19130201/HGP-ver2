@@ -8,7 +8,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  }
  await b.viewport(390);await b.load();await E('localStorage.clear();location.reload()');await b.delay(400);
  record('initial collection',await E("document.querySelectorAll('.sample-card').length===3"));
- record('filter count',await E("document.querySelector('[data-filter=kitchen]').click();document.querySelectorAll('.sample-card').length===1&&document.querySelector('#collection-count').textContent.includes('1 mẫu')"));
+ record('filter count',await E("document.querySelector('[data-filter=kitchen]').click();[...document.querySelectorAll('.sample-card')].filter(c=>!c.hidden).length===1&&document.querySelector('#collection-count').textContent.includes('1 mẫu')"));
  await E("document.querySelector('[data-filter=all]').click();document.querySelector('[data-save=living]').click()");
  record('saved id only',await E("localStorage.getItem('hgp.savedSamples.v1')==='[\"living\"]'&&document.querySelector('.saved-count').textContent==='1'"));
  await b.load();record('saved survives refresh',await E("document.querySelector('[data-save=living]').getAttribute('aria-pressed')==='true'&&document.querySelector('.saved-count').textContent==='1'"));

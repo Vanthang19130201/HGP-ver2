@@ -47,6 +47,13 @@
     return image;
   }
   function announce(text) { const status = $('#site-status'); if (status) status.textContent = text; }
+  let feedbackTimer;
+  function showFeedback(text) {
+    const toast = $('#save-feedback');
+    if (!toast) return;
+    clearTimeout(feedbackTimer); toast.textContent = text; toast.classList.add('visible');
+    feedbackTimer = setTimeout(() => toast.classList.remove('visible'), 2400);
+  }
   function lockScroll() { document.body.classList.toggle('scroll-locked', !!$('dialog[open]')); }
   function safeFocus(node) {
     const target = node?.isConnected && node.getClientRects().length ? node : $('.brand');
@@ -70,7 +77,9 @@
       try { localStorage.setItem(this.key, JSON.stringify([...this.ids])); this.available = true; }
       catch { this.available = false; }
       this.sync();
-      announce(this.ids.has(id) ? 'Đã lưu mẫu nội thất.' : 'Đã bỏ lưu mẫu nội thất.');
+      const message = this.ids.has(id) ? 'Đã lưu mẫu nội thất.' : 'Đã bỏ lưu mẫu nội thất.';
+      announce(message);
+      showFeedback(message);
     },
     sync() {
       $$('[data-save]').forEach(button => {
@@ -92,6 +101,7 @@
   });
 
   // More navigation uses disclosure semantics: links/buttons retain native Tab behavior.
+  let pointerMenu = null;
   function closeMoreMenu(menu = null, restoreFocus = false) {
     const menus = menu ? [menu] : $$('[data-more-menu].is-open');
     menus.forEach(item => {
@@ -136,8 +146,10 @@
     const row = event.target.closest('.more-item');
     if (row) closeMoreMenu(row.closest('[data-more-menu]'));
     handleOutsideClick(event);
+    queueMicrotask(() => { pointerMenu = null; });
   });
   document.addEventListener('keydown', event => {
+    pointerMenu = null;
     handleEscClose(event);
     const menu = event.target.closest('[data-more-menu]');
     if (!menu || !['ArrowDown','ArrowUp','Home','End'].includes(event.key)) return;
@@ -155,9 +167,24 @@
       rows[next].focus();
     }
   });
-  $$('[data-more-menu]').forEach(menu => menu.addEventListener('focusout', () => {
-    queueMicrotask(() => { if (!menu.contains(document.activeElement)) closeMoreMenu(menu); });
+  // Pointer interaction on panel labels/padding legitimately moves focus to body.
+  // Do not make the panel inert before that pointer's click can finish.
+  document.addEventListener('pointerdown', event => {
+    pointerMenu = event.target.closest('[data-more-menu]');
+    handleOutsideClick(event);
+  }, true);
+  document.addEventListener('pointercancel', () => { pointerMenu = null; }, true);
+  $$('[data-more-menu]').forEach(menu => menu.addEventListener('focusout', event => {
+    if (pointerMenu !== menu && event.relatedTarget && !menu.contains(event.relatedTarget)) closeMoreMenu(menu);
   }));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    requestAnimationFrame(() => {
+      $$('[data-more-menu].is-open').forEach(menu => {
+        if (!menu.contains(document.activeElement)) closeMoreMenu(menu);
+      });
+    });
+  });
   matchMedia('(min-width:1101px)').addEventListener('change', () => {
     const activeMenu = $('[data-more-menu].is-open');
     closeMoreMenu(activeMenu, !!activeMenu?.contains(document.activeElement));
@@ -274,17 +301,22 @@
     filter: 'all',
     render() {
       const grid = $('#sample-grid'); if (!grid) return;
-      grid.replaceChildren();
+      const existing = $$('.sample-card', grid);
       const visible = data.samples.filter(sample => this.filter === 'all' || sample.categoryId === this.filter);
-      visible.forEach(sample => {
-        const card = el('article','sample-card'); card.dataset.category = sample.categoryId;
-        const frame = el('div','sample-photo');
-        const view = action('', {'data-detail':sample.id,'aria-label':`Xem ${sample.name}`}, 'image-button'); view.append(photo(sample));
-        const save = action('', {'data-save':sample.id}, 'icon-button bookmark'); save.append(icon('bookmark'));
-        frame.append(view,save);
-        const heading = el('h3'); heading.append(action(sample.name, {'data-detail':sample.id}, ''));
-        card.append(frame,heading,el('p','',`${sample.category} · ${sample.material}`)); grid.append(card);
-      });
+      if (existing.length === data.samples.length) {
+        existing.forEach(card => { card.hidden = this.filter !== 'all' && card.dataset.category !== this.filter; });
+      } else {
+        grid.replaceChildren();
+        visible.forEach(sample => {
+          const card = el('article','sample-card'); card.dataset.category = sample.categoryId;
+          const frame = el('div','sample-photo');
+          const view = action('', {'data-detail':sample.id,'aria-label':`Xem ${sample.name}`}, 'image-button'); view.append(photo(sample));
+          const save = action('', {'data-save':sample.id}, 'icon-button bookmark'); save.append(icon('bookmark'));
+          frame.append(view,save);
+          const heading = el('h3'); heading.append(action(sample.name, {'data-detail':sample.id}, ''));
+          card.append(frame,heading,el('p','',`${sample.category} · ${sample.material}`)); grid.append(card);
+        });
+      }
       if (!visible.length) grid.append(el('p','empty-state','Chưa có mẫu thuộc nhóm này. Hãy chọn Tất cả để xem lại.'));
       $('#collection-count').textContent = `${visible.length} mẫu nội thất · Hình ảnh minh họa`;
       $$('[data-filter]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.filter===this.filter)));
@@ -293,6 +325,7 @@
   };
   SampleCollection.render();
   function renderEditorial() {
+    if ($('#project-grid article') && $('#article-grid article')) return;
     const projectGrid = $('#project-grid'), articleGrid = $('#article-grid');
     data.projects.forEach(project => {
       const card = el('article');
@@ -415,6 +448,11 @@
     function update(){
       chips.replaceChildren();
       selectedCategories.forEach(name=>{const remove=action(`${name} ×`,{'aria-label':`Bỏ chọn ${name}`},'');remove.addEventListener('click',()=>{selectedCategories.delete(name);$$('input',options).forEach(i=>i.checked=selectedCategories.has(i.value));update();$('input',options)?.focus();});chips.append(remove);});
+      $$('.work-item[data-need]').forEach(item => {
+        const selected = selectedCategories.has(item.dataset.need);
+        item.classList.toggle('is-selected', selected);
+        item.setAttribute('aria-label', `${item.dataset.need}${selected ? ' — đã chọn' : ''}`);
+      });
       summary.textContent=`Đã chọn ${selectedCategories.size} hạng mục`;next.disabled=!selectedCategories.size;
     }
     update();
@@ -427,7 +465,7 @@
       heading('Yêu cầu tư vấn'); const root=DialogController.body;
       paragraph('Chia sẻ nhu cầu để chuẩn bị cho cuộc trao đổi về không gian của bạn.');
       const form=el('form','consult-form');form.id='consult-form';form.noValidate=true;
-      const values=args.draft || {service:args.service || [...selectedCategories].join(', ')};
+      const values=args.draft || {service:args.service || [...selectedCategories].join(', '), message:args.message || ''};
       const fields=[['fullname','Họ và tên','text','name'],['phone','Số điện thoại','tel','tel'],['service','Nhu cầu tư vấn','text','off'],['message','Lời nhắn','textarea','off']];
       fields.forEach(([name,text,type,autocomplete])=>{
         const label=el('label','',`${text}${name==='message'?'':' *'}`);label.htmlFor=name;
@@ -457,6 +495,43 @@
       });
     }
   };
+  // A useful frontend preparation flow, without fabricated unit prices or totals.
+  function renderEstimate(args) {
+    heading('Chuẩn bị dự toán nội thất');
+    const root = DialogController.body;
+    paragraph('Bắt đầu từ không gian và hạng mục cần làm. Chi phí sẽ được trao đổi sau khi thống nhất kích thước, vật liệu và phạm vi thực tế.');
+    const form = el('form', 'estimate-form'); form.noValidate = true;
+    const kindLabel = el('label', '', 'Loại không gian'); kindLabel.htmlFor = 'estimate-kind';
+    const kind = el('select', 'form-control'); kind.id = 'estimate-kind';
+    ['Nhà ở', 'Nhà phố', 'Căn hộ'].forEach(value => { const option = el('option', '', value); option.value = value; kind.append(option); });
+    kind.value = args.kind || 'Nhà ở';
+    const areaLabel = el('label', '', 'Diện tích dự kiến (m², nếu có)'); areaLabel.htmlFor = 'estimate-area';
+    const area = el('input', 'form-control'); area.id = 'estimate-area'; area.type = 'number'; area.inputMode = 'decimal'; area.min = '1'; area.max = '100000'; area.step = 'any'; area.value = args.area || '';
+    const materialLabel = el('label', '', 'Vật liệu hoặc phong cách mong muốn'); materialLabel.htmlFor = 'estimate-material';
+    const material = el('input', 'form-control'); material.id = 'estimate-material'; material.maxLength = 150; material.value = args.material || '';
+    const error = el('p', 'field-error'); error.id = 'estimate-error'; error.setAttribute('role', 'alert'); area.setAttribute('aria-describedby', error.id);
+    const options = el('fieldset', 'estimate-categories'); options.append(el('legend', '', 'Hạng mục cần trao đổi'));
+    const chosen = new Set(args.categories || [...selectedCategories]);
+    data.categories.forEach((name, index) => {
+      const label = el('label', 'category-option'); const input = el('input'); input.type = 'checkbox'; input.value = name; input.checked = chosen.has(name); input.id = `estimate-category-${index}`;
+      input.addEventListener('change', () => { input.checked ? chosen.add(name) : chosen.delete(name); args.categories = [...chosen]; });
+      label.append(input, el('span', '', name)); options.append(label);
+    });
+    [kind, area, material].forEach(input => input.addEventListener('input', () => { args.kind = kind.value; args.area = area.value; args.material = material.value; }));
+    const note = el('p', 'form-note', 'Chưa có bảng đơn giá đã xác nhận. Công cụ này chỉ chuẩn bị thông tin, không tạo báo giá và không gửi dữ liệu.');
+    const submit = el('button', 'pill primary', 'Xem tóm tắt nhu cầu →'); submit.type = 'submit';
+    const summary = el('div', 'estimate-summary'); summary.setAttribute('role', 'status');
+    form.append(kindLabel, kind, areaLabel, area, materialLabel, material, options, error, note, submit, summary); root.append(form);
+    form.addEventListener('submit', event => {
+      event.preventDefault(); error.textContent = ''; area.removeAttribute('aria-invalid');
+      if (area.value && (!Number.isFinite(Number(area.value)) || Number(area.value) < 1 || Number(area.value) > 100000)) { error.textContent = 'Vui lòng nhập diện tích từ 1 đến 100.000 m².'; area.setAttribute('aria-invalid', 'true'); area.focus(); return; }
+      if (!chosen.size) { error.textContent = 'Vui lòng chọn ít nhất một hạng mục cần trao đổi.'; $('input', options)?.focus(); return; }
+      const message = [kind.value, area.value ? `Diện tích dự kiến: ${area.value} m²` : '', material.value.trim() ? `Vật liệu / phong cách: ${material.value.trim()}` : ''].filter(Boolean).join(' · ');
+      summary.replaceChildren(el('h3', '', 'Tóm tắt để trao đổi dự toán'), el('p', '', message), el('p', '', [...chosen].join(', ')));
+      const next = action('Tiếp tục tư vấn', {}, 'pill primary'); next.addEventListener('click', () => DialogController.open('contact', {service:[...chosen].join(', '), message})); summary.append(next);
+      summary.tabIndex = -1; summary.focus({preventScroll:true}); summary.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'nearest'});
+    });
+  }
   const support = {
     process:['Quy trình làm việc',['Tiếp nhận nhu cầu → Tư vấn ý tưởng → Thống nhất thiết kế và báo giá → Thi công, kiểm tra và bàn giao.','Phạm vi và tiến độ được trao đổi theo từng hạng mục.']],
     materials:['Chọn vật liệu',['Chuẩn bị hình ảnh không gian và mẫu màu bạn thích. Đối chiếu mẫu vật liệu, bề mặt hoàn thiện và điều kiện sử dụng thực tế.']],
@@ -469,8 +544,12 @@
   const renderers = {
     detail({id}) {
       const sample=samples.get(id);if(!sample)return;
-      heading(sample.name);DialogController.body.append(photo(sample,'detail-photo',false));paragraph(`${sample.category} · ${sample.material}`);paragraph(sample.description);paragraph('Ảnh minh họa. Kích thước và vật liệu sẽ được trao đổi theo nhu cầu.');
-      const actions=el('div','dialog-actions');actions.append(action('Lưu mẫu',{'data-save':id}),action('Tư vấn mẫu này',{'data-need':sample.name},'pill primary'));DialogController.body.append(actions);
+      heading(sample.name);
+      const layout = el('div', 'detail-layout'), copy = el('div', 'detail-copy');
+      copy.append(el('p', 'eyebrow', 'MẪU THAM KHẢO'), el('p', 'detail-meta', `${sample.category} · ${sample.material}`));
+      paragraph(sample.description, copy); paragraph('Ảnh minh họa. Kích thước và vật liệu sẽ được trao đổi theo nhu cầu.', copy);
+      const actions=el('div','dialog-actions');actions.append(action('Lưu mẫu',{'data-save':id}),action('Tư vấn mẫu này',{'data-need':sample.name},'pill primary'));copy.append(actions);
+      layout.append(photo(sample,'detail-photo',false),copy);DialogController.body.append(layout);
     },
     project({id}) {
       const project=data.projects.find(item=>item.id===id);if(!project)return;
@@ -485,12 +564,28 @@
     saved() {
       heading('Mẫu nội thất đã lưu');const root=DialogController.body;
       paragraph('Những gợi ý bạn muốn xem lại cho không gian của mình.');
+      root.append(el('p', 'result-count', `${SavedSamples.ids.size} mẫu đã lưu`));
       if(!SavedSamples.available)root.append(el('p','storage-note','Trình duyệt chưa cho phép lưu lâu dài. Lựa chọn hiện chỉ giữ trong phiên xem trang.'));
       const list=el('div','result-list');[...SavedSamples.ids].forEach(id=>list.append(resultRow(samples.get(id),true)));
       root.append(SavedSamples.ids.size?list:empty('Bạn chưa lưu mẫu nào. Nhấn biểu tượng đánh dấu trên ảnh để lưu một gợi ý yêu thích.'));
     },
     categories:()=>renderCategories(), contact:args=>ConsultationForm.render(args),
-    info({id}) {const entry=support[id];if(!entry)return;heading(entry[0]);const copy=el('div','reading-content');entry[1].forEach(text=>paragraph(text,copy));DialogController.body.append(copy);if(id==='estimate')DialogController.body.append(action('Chọn hạng mục tư vấn',{'data-select-categories':''},'pill primary'));}
+    info(args) {
+      const {id}=args;
+      if(id==='estimate'){renderEstimate(args);return;}
+      const entry=support[id];if(!entry)return;heading(entry[0]);
+      const copy=el('div','reading-content');
+      if (id === 'faq') {
+        entry[1].forEach(text => {
+          const boundary = text.indexOf('?'); const item = el('details', 'faq-item');
+          item.append(el('summary', '', text.slice(0, boundary + 1)), el('p', '', text.slice(boundary + 1).trim())); copy.append(item);
+        });
+      } else if (id === 'process') {
+        const steps = el('ol', 'process-steps'); entry[1][0].split('→').forEach(text => steps.append(el('li', '', text.trim()))); copy.append(steps); paragraph(entry[1][1], copy);
+      } else entry[1].forEach(text=>paragraph(text,copy));
+      DialogController.body.append(copy);
+      if (id === 'warranty') DialogController.body.append(action('Trao đổi về hạng mục của bạn', {'data-info':'contact'}, 'pill primary'));
+    }
   };
 
   // One delegated action listener; newly rendered controls require no re-binding.

@@ -1,0 +1,39 @@
+{
+  "opened": "true",
+  "after": {
+    "expanded": "false",
+    "focus": "BODY",
+    "trace": [
+      {
+        "type": "pointerdown",
+        "target": "more-trigger",
+        "expanded": "false"
+      },
+      {
+        "type": "focusin",
+        "target": "more-trigger",
+        "expanded": "false"
+      },
+      {
+        "type": "click",
+        "target": "more-trigger",
+        "expanded": "false"
+      },
+      {
+        "type": "pointerdown",
+        "target": "more-label",
+        "expanded": "true"
+      },
+      {
+        "type": "focusout",
+        "target": "more-trigger",
+        "expanded": "true"
+      },
+      {
+        "type": "click",
+        "target": "BODY",
+        "expanded": "false"
+      }
+    ]
+  }
+}

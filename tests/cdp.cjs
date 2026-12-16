@@ -1,4 +1,4 @@
-﻿const {spawn}=require('node:child_process');
+const {spawn}=require('node:child_process');
 const fs=require('node:fs');
 const path=require('node:path');
 module.exports=async function launch(){
@@ -8,10 +8,10 @@ module.exports=async function launch(){
  if(!tabs)throw Error('Chrome did not start');
  const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
  let id=0;const pending=new Map(),errors=[];
- ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){pending.get(m.id)?.(m);pending.delete(m.id);}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error'&&m.params.entry.source==='javascript')errors.push(m.params.entry.text);};
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){pending.get(m.id)?.(m);pending.delete(m.id);}else if(m.method==='Network.responseReceived'&&m.params.response.status>=400)errors.push('HTTP '+m.params.response.status+' '+m.params.response.url);else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error'&&m.params.entry.source==='javascript')errors.push(m.params.entry.text);};
  const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,m=>m.error?reject(Error(JSON.stringify(m.error))):resolve(m.result));ws.send(JSON.stringify({id:n,method,params}));});
  const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
- await call('Runtime.enable');await call('Page.enable');await call('Log.enable');
+ await call('Network.enable');await call('Network.setCacheDisabled',{cacheDisabled:true});await call('Runtime.enable');await call('Page.enable');await call('Page.addScriptToEvaluateOnNewDocument',{source:"window.__hgpCLS=0;try{new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__hgpCLS+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}"});await call('Log.enable');
  const delay=ms=>new Promise(r=>setTimeout(r,ms));
  const load=async(url='http://localhost:8080/')=>{await call('Page.navigate',{url});await delay(300);await evaluate('Promise.all([document.fonts.ready,...[...document.images].map(i=>{i.loading="eager";return i.decode().catch(()=>{})})])');};
  const viewport=async(width,height=950,scale=1)=>call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:scale,mobile:false});
