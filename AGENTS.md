@@ -1,0 +1,20 @@
+# Hoàng Gia Phát project rules
+- Read HGP-Codex-Prompt.md before changes. Preserve reference/ unchanged.
+- Phase 1: Vietnamese static homepage only. No backend, admin, production access or database changes before UI approval.
+- Use Bootstrap 5, HTML, CSS and vanilla JS. Future PHP 8.2 MVC / MariaDB 10.3 / DirectAdmin; new tables use new_ prefix. No React, Laravel, Docker or persistent Node server.
+- Prioritize largest supplied Figma JPGs and original logo. Label unverified images as inspiration. No invented statistics, reviews, projects or contact details.
+- Keep form local-only and truthful until backend integration. No transmission or storage of personal data in Phase 1.
+- Preserve HTML Codex and ThemeWagon attribution and LICENSE.txt.
+- Centralize design tokens; support keyboard, reduced motion and mobile layouts. Verify local assets, anchors, interactions and responsive widths.
+
+## Figma-first visual requirements (supersede earlier visual directions)
+- Follow docs/FIGMA-FIRST-BRIEF.md. The original Figma frame 25:26386 in file xsfG5xk48AaAANOagWBJ04 is the visual source of truth; iStudio is a technical reference only.
+- Preserve the frame's actual colors, fonts, layout, content, section order, imagery, crops and decorative elements. Do not add independently designed sections or use the previous proposed design tokens unless verified against Figma.
+- Inspect the frame context and screenshot before visual edits. If unavailable, request an exported frame screenshot from the user; do not guess the layout from the individual photographs.
+- A rollback archive of the previous implementation is at rollback/before-figma-first.zip.
+- Initial Figma access attempt failed: the connected Figma account could not access the file. Do not retry the same file key until access is granted. No original full-page Figma export was found locally; tests/*.png and desktop-preview.png show the implementation, not Figma.
+
+## Local Figma source now available
+- The user supplied C:/Users/Nhu Y/Downloads/Hoang-Gia-Phat-Final-QA-GD2.1.fig. It was decoded offline; exact target 25:26386 and mobile 25:40492 are present. Use figma-local/homepage-nodes.json and the original file as evidence.
+- Current verified tokens are Lora headings, Inter body, #FBF8F3 paper, #342117 footer; earlier Be Vietnam Pro and iStudio split hero instructions are superseded.
+- figma-local/reference-*.html and tests/reference-*.png are offline layer reconstructions, not Figma-exported screenshots. Never claim otherwise or use these page renders as runtime assets.

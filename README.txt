@@ -1,0 +1,1 @@
+Giai nen ZIP, mo thu muc trong VS Code, mo Codex va gui noi dung HGP-Codex-Prompt.md. Day la bo tai lieu dau vao, chua phai website da sua/deploy. Template iStudio nguyen ban giu LICENSE va credit. Khong bao gom backup hosting, SQL, credentials.

@@ -1,0 +1,629 @@
+[
+  {
+    "guid": {
+      "sessionID": 25,
+      "localID": 26386
+    },
+    "phase": "CREATED",
+    "parentIndex": {
+      "guid": {
+        "sessionID": 7,
+        "localID": 2
+      },
+      "position": "~~~\\"
+    },
+    "type": "FRAME",
+    "name": "Desktop / Thiết kế, sản xuất và thi công nội thất  ·  home",
+    "visible": true,
+    "opacity": 1,
+    "size": {
+      "x": 1280,
+      "y": 800
+    },
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 1384,
+      "m10": 0,
+      "m11": 1,
+      "m12": 44010
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeJoin": "MITER",
+    "fillPaints": [
+      {
+        "type": "SOLID",
+        "color": {
+          "r": 0.9843137264251709,
+          "g": 0.9725490212440491,
+          "b": 0.9529411792755127,
+          "a": 1
+        },
+        "opacity": 1,
+        "visible": true,
+        "blendMode": "NORMAL",
+        "colorVar": {
+          "value": {
+            "alias": {
+              "guid": {
+                "sessionID": 25,
+                "localID": 26162
+              }
+            }
+          },
+          "dataType": "ALIAS",
+          "resolvedDataType": "COLOR"
+        },
+        "authoredColor": {
+          "space": "DEFAULT",
+          "c0": 0.9843137264251709,
+          "c1": 0.9725490212440491,
+          "c2": 0.9529411792755127,
+          "c3": 1
+        }
+      }
+    ],
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "commandsBlob": 10,
+        "styleID": 0
+      }
+    ],
+    "prototypeStartingPoint": {
+      "name": "Desktop · Trang chủ",
+      "description": "",
+      "position": "!"
+    },
+    "pluginData": [
+      {
+        "pluginID": "1740098205520120061",
+        "value": "home",
+        "key": "auditV4"
+      },
+      {
+        "pluginID": "1740098205520120061",
+        "value": "yes",
+        "key": "completeV4"
+      }
+    ],
+    "layoutGrids": [
+      {
+        "type": "STRETCH",
+        "axis": "X",
+        "visible": false,
+        "numSections": 12,
+        "offset": 70,
+        "sectionSize": 10,
+        "gutterSize": 24,
+        "color": {
+          "r": 0.4000000059604645,
+          "g": 0.2199999988079071,
+          "b": 0.11999999731779099,
+          "a": 0.05999999865889549
+        },
+        "pattern": "STRIPES"
+      }
+    ],
+    "frameMaskDisabled": false,
+    "scrollDirection": "VERTICAL",
+    "editInfo": {
+      "userId": "1708218700067604399",
+      "lastEditedAt": 1797318185,
+      "createdAt": 1797155374
+    }
+  },
+  {
+    "guid": {
+      "sessionID": 25,
+      "localID": 26611
+    },
+    "phase": "CREATED",
+    "parentIndex": {
+      "guid": {
+        "sessionID": 25,
+        "localID": 26386
+      },
+      "position": "!"
+    },
+    "type": "FRAME",
+    "name": "Nội dung / Thiết kế, sản xuất và thi công nội thất",
+    "visible": true,
+    "opacity": 1,
+    "size": {
+      "x": 1280,
+      "y": 762
+    },
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 0,
+      "m10": 0,
+      "m11": 1,
+      "m12": 0
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeJoin": "MITER",
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "commandsBlob": 1039,
+        "styleID": 0
+      }
+    ],
+    "horizontalConstraint": "CENTER",
+    "frameMaskDisabled": true,
+    "editInfo": {
+      "userId": "1708218700067604399",
+      "lastEditedAt": 1797155635,
+      "createdAt": 1797155375
+    }
+  },
+  {
+    "guid": {
+      "sessionID": 25,
+      "localID": 26632
+    },
+    "phase": "CREATED",
+    "parentIndex": {
+      "guid": {
+        "sessionID": 25,
+        "localID": 26386
+      },
+      "position": "\""
+    },
+    "type": "FRAME",
+    "name": "Nội dung / Thiết kế, sản xuất và thi công nội thất",
+    "visible": true,
+    "opacity": 1,
+    "size": {
+      "x": 1139,
+      "y": 545
+    },
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 71,
+      "m10": 0,
+      "m11": 1,
+      "m12": 762
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeJoin": "MITER",
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "commandsBlob": 1046,
+        "styleID": 0
+      }
+    ],
+    "horizontalConstraint": "CENTER",
+    "frameMaskDisabled": true,
+    "editInfo": {
+      "userId": "1708218700067604399",
+      "lastEditedAt": 1797221184,
+      "createdAt": 1797155375
+    }
+  },
+  {
+    "guid": {
+      "sessionID": 25,
+      "localID": 26669
+    },
+    "phase": "CREATED",
+    "parentIndex": {
+      "guid": {
+        "sessionID": 25,
+        "localID": 26386
+      },
+      "position": "#"
+    },
+    "type": "FRAME",
+    "name": "Nội dung / Thiết kế, sản xuất và thi công nội thất",
+    "visible": true,
+    "opacity": 1,
+    "size": {
+      "x": 1139,
+      "y": 504
+    },
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 71,
+      "m10": 0,
+      "m11": 1,
+      "m12": 1707
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeJoin": "MITER",
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "commandsBlob": 1065,
+        "styleID": 0
+      }
+    ],
+    "horizontalConstraint": "CENTER",
+    "frameMaskDisabled": true,
+    "editInfo": {
+      "userId": "1708218700067604399",
+      "lastEditedAt": 1797155635,
+      "createdAt": 1797155375
+    }
+  },
+  {
+    "guid": {
+      "sessionID": 25,
+      "localID": 26701
+    },
+    "phase": "CREATED",
+    "parentIndex": {
+      "guid": {
+        "sessionID": 25,
+        "localID": 26386
+      },
+      "position": "$"
+    },
+    "type": "FRAME",
+    "name": "Nội dung / Thiết kế, sản xuất và thi công nội thất",
+    "visible": true,
+    "opacity": 1,
+    "size": {
+      "x": 1139,
+      "y": 516
+    },
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 71,
+      "m10": 0,
+      "m11": 1,
+      "m12": 2211
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeJoin": "MITER",
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "commandsBlob": 1083,
+        "styleID": 0
+      }
+    ],
+    "horizontalConstraint": "CENTER",
+    "frameMaskDisabled": true,
+    "editInfo": {
+      "userId": "1708218700067604399",
+      "lastEditedAt": 1797221184,
+      "createdAt": 1797155375
+    }
+  },
+  {
+    "guid": {
+      "sessionID": 25,
+      "localID": 26714
+    },
+    "phase": "CREATED",
+    "parentIndex": {
+      "guid": {
+        "sessionID": 25,
+        "localID": 26386
+      },
+      "position": "%"
+    },
+    "type": "FRAME",
+    "name": "Nội dung / Thiết kế, sản xuất và thi công nội thất",
+    "visible": true,
+    "opacity": 1,
+    "size": {
+      "x": 1139,
+      "y": 603
+    },
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 71,
+      "m10": 0,
+      "m11": 1,
+      "m12": 2726
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeJoin": "MITER",
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "commandsBlob": 1085,
+        "styleID": 0
+      }
+    ],
+    "horizontalConstraint": "CENTER",
+    "frameMaskDisabled": true,
+    "editInfo": {
+      "userId": "1708218700067604399",
+      "lastEditedAt": 1797221184,
+      "createdAt": 1797155375
+    }
+  },
+  {
+    "guid": {
+      "sessionID": 25,
+      "localID": 26726
+    },
+    "phase": "CREATED",
+    "parentIndex": {
+      "guid": {
+        "sessionID": 25,
+        "localID": 26386
+      },
+      "position": "&"
+    },
+    "type": "FRAME",
+    "name": "Nội dung / Thiết kế, sản xuất và thi công nội thất",
+    "visible": true,
+    "opacity": 1,
+    "size": {
+      "x": 1139,
+      "y": 303
+    },
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 71,
+      "m10": 0,
+      "m11": 1,
+      "m12": 3328
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeJoin": "MITER",
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "commandsBlob": 1090,
+        "styleID": 0
+      }
+    ],
+    "horizontalConstraint": "CENTER",
+    "frameMaskDisabled": true,
+    "editInfo": {
+      "userId": "1708218700067604399",
+      "lastEditedAt": 1797155635,
+      "createdAt": 1797155375
+    }
+  },
+  {
+    "guid": {
+      "sessionID": 25,
+      "localID": 26746
+    },
+    "phase": "CREATED",
+    "parentIndex": {
+      "guid": {
+        "sessionID": 25,
+        "localID": 26386
+      },
+      "position": "'"
+    },
+    "type": "FRAME",
+    "name": "HGP / footerbase",
+    "visible": true,
+    "opacity": 1,
+    "size": {
+      "x": 1280,
+      "y": 168
+    },
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 0,
+      "m10": 0,
+      "m11": 1,
+      "m12": 3650
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeJoin": "MITER",
+    "bordersTakeSpace": true,
+    "stackMode": "VERTICAL",
+    "stackLayoutVersion": 1,
+    "pluginData": [
+      {
+        "pluginID": "1740098205520120061",
+        "value": "ok",
+        "key": "company14"
+      }
+    ],
+    "frameMaskDisabled": true,
+    "editInfo": {
+      "userId": "1708218700067604399",
+      "lastEditedAt": 1797318185,
+      "createdAt": 1797155375
+    }
+  },
+  {
+    "guid": {
+      "sessionID": 25,
+      "localID": 26805
+    },
+    "phase": "CREATED",
+    "parentIndex": {
+      "guid": {
+        "sessionID": 25,
+        "localID": 26386
+      },
+      "position": "'O"
+    },
+    "type": "FRAME",
+    "name": "HGP / headerhero",
+    "visible": true,
+    "opacity": 1,
+    "size": {
+      "x": 1280,
+      "y": 84
+    },
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 0,
+      "m10": 0,
+      "m11": 1,
+      "m12": 0
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeJoin": "MITER",
+    "fillPaints": [
+      {
+        "type": "SOLID",
+        "color": {
+          "r": 0.14901961386203766,
+          "g": 0.09019608050584793,
+          "b": 0.054901961237192154,
+          "a": 1
+        },
+        "opacity": 0.6899999976158142,
+        "visible": true,
+        "blendMode": "NORMAL",
+        "authoredColor": {
+          "space": "DEFAULT",
+          "c0": 0.14901961386203766,
+          "c1": 0.09019608050584793,
+          "c2": 0.054901961237192154,
+          "c3": 0.6899999976158142
+        }
+      }
+    ],
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "commandsBlob": 995,
+        "styleID": 0
+      }
+    ],
+    "frameMaskDisabled": true,
+    "scrollBehavior": "FIXED_WHEN_CHILD_OF_SCROLLING_FRAME",
+    "editInfo": {
+      "userId": "1708218700067604399",
+      "lastEditedAt": 1797239739,
+      "createdAt": 1797155375
+    }
+  },
+  {
+    "guid": {
+      "sessionID": 26,
+      "localID": 88350
+    },
+    "phase": "CREATED",
+    "parentIndex": {
+      "guid": {
+        "sessionID": 25,
+        "localID": 26386
+      },
+      "position": " ~"
+    },
+    "type": "ROUNDED_RECTANGLE",
+    "name": "Đầu trang",
+    "visible": true,
+    "opacity": 1,
+    "size": {
+      "x": 1,
+      "y": 1
+    },
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 0,
+      "m10": 0,
+      "m11": 1,
+      "m12": 0
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeJoin": "MITER",
+    "editInfo": {
+      "userId": "1708218700067604399",
+      "lastEditedAt": 1797177091,
+      "createdAt": 1797177091
+    }
+  },
+  {
+    "guid": {
+      "sessionID": 58,
+      "localID": 11483
+    },
+    "phase": "CREATED",
+    "parentIndex": {
+      "guid": {
+        "sessionID": 25,
+        "localID": 26386
+      },
+      "position": "\"O"
+    },
+    "type": "FRAME",
+    "name": "Nội dung / Hạng mục nhận làm",
+    "visible": true,
+    "opacity": 1,
+    "size": {
+      "x": 1280,
+      "y": 401
+    },
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 0,
+      "m10": 0,
+      "m11": 1,
+      "m12": 1306
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeJoin": "MITER",
+    "fillPaints": [
+      {
+        "type": "SOLID",
+        "color": {
+          "r": 0.9490196108818054,
+          "g": 0.9215686321258545,
+          "b": 0.8823529481887817,
+          "a": 1
+        },
+        "opacity": 1,
+        "visible": true,
+        "blendMode": "NORMAL",
+        "authoredColor": {
+          "space": "DEFAULT",
+          "c0": 0.9490196108818054,
+          "c1": 0.9215686321258545,
+          "c2": 0.8823529481887817,
+          "c3": 1
+        }
+      }
+    ],
+    "fillGeometry": [
+      {
+        "windingRule": "NONZERO",
+        "commandsBlob": 2148,
+        "styleID": 0
+      }
+    ],
+    "bordersTakeSpace": true,
+    "stackMode": "VERTICAL",
+    "stackSpacing": 16,
+    "stackHorizontalPadding": 70,
+    "stackVerticalPadding": 40,
+    "stackPaddingRight": 70,
+    "stackPaddingBottom": 40,
+    "stackLayoutVersion": 1,
+    "frameMaskDisabled": true,
+    "editInfo": {
+      "userId": "1708218700067604399",
+      "lastEditedAt": 1797239739,
+      "createdAt": 1797239738
+    }
+  }
+]

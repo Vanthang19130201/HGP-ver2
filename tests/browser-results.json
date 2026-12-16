@@ -1,0 +1,359 @@
+[
+  {
+    "width": 375,
+    "overflow": false,
+    "brokenImages": [],
+    "carousel": true,
+    "filter": true,
+    "menu": true,
+    "invalidForm": true,
+    "phoneValidation": true,
+    "localForm": true,
+    "saved": true,
+    "footer": true,
+    "sections": [
+      {
+        "id": "",
+        "top": 0,
+        "height": 602
+      },
+      {
+        "id": "mau-noi-that",
+        "top": 602,
+        "height": 1181
+      },
+      {
+        "id": "hang-muc",
+        "top": 1783,
+        "height": 689
+      },
+      {
+        "id": "gioi-thieu",
+        "top": 2472,
+        "height": 773
+      },
+      {
+        "id": "du-an",
+        "top": 3245,
+        "height": 792
+      },
+      {
+        "id": "kien-thuc",
+        "top": 4037,
+        "height": 694
+      },
+      {
+        "id": "bat-dau",
+        "top": 4731,
+        "height": 369
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "overflow": false,
+    "brokenImages": [],
+    "carousel": true,
+    "filter": true,
+    "menu": true,
+    "invalidForm": true,
+    "phoneValidation": true,
+    "localForm": true,
+    "saved": true,
+    "footer": true,
+    "sections": [
+      {
+        "id": "",
+        "top": 0,
+        "height": 602
+      },
+      {
+        "id": "mau-noi-that",
+        "top": 602,
+        "height": 1211
+      },
+      {
+        "id": "hang-muc",
+        "top": 1813,
+        "height": 689
+      },
+      {
+        "id": "gioi-thieu",
+        "top": 2502,
+        "height": 783
+      },
+      {
+        "id": "du-an",
+        "top": 3286,
+        "height": 812
+      },
+      {
+        "id": "kien-thuc",
+        "top": 4098,
+        "height": 713
+      },
+      {
+        "id": "bat-dau",
+        "top": 4811,
+        "height": 369
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 768,
+    "overflow": false,
+    "brokenImages": [],
+    "carousel": true,
+    "filter": true,
+    "menu": true,
+    "invalidForm": true,
+    "phoneValidation": true,
+    "localForm": true,
+    "saved": true,
+    "footer": true,
+    "sections": [
+      {
+        "id": "",
+        "top": 0,
+        "height": 700
+      },
+      {
+        "id": "mau-noi-that",
+        "top": 700,
+        "height": 545
+      },
+      {
+        "id": "hang-muc",
+        "top": 1245,
+        "height": 639
+      },
+      {
+        "id": "gioi-thieu",
+        "top": 1884,
+        "height": 562
+      },
+      {
+        "id": "du-an",
+        "top": 2446,
+        "height": 516
+      },
+      {
+        "id": "kien-thuc",
+        "top": 2962,
+        "height": 603
+      },
+      {
+        "id": "bat-dau",
+        "top": 3565,
+        "height": 383
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "overflow": false,
+    "brokenImages": [],
+    "carousel": true,
+    "filter": true,
+    "menu": true,
+    "invalidForm": true,
+    "phoneValidation": true,
+    "localForm": true,
+    "saved": true,
+    "footer": true,
+    "sections": [
+      {
+        "id": "",
+        "top": 0,
+        "height": 762
+      },
+      {
+        "id": "mau-noi-that",
+        "top": 762,
+        "height": 545
+      },
+      {
+        "id": "hang-muc",
+        "top": 1307,
+        "height": 401
+      },
+      {
+        "id": "gioi-thieu",
+        "top": 1708,
+        "height": 532
+      },
+      {
+        "id": "du-an",
+        "top": 2240,
+        "height": 516
+      },
+      {
+        "id": "kien-thuc",
+        "top": 2756,
+        "height": 603
+      },
+      {
+        "id": "bat-dau",
+        "top": 3359,
+        "height": 321
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1280,
+    "overflow": false,
+    "brokenImages": [],
+    "carousel": true,
+    "filter": true,
+    "menu": true,
+    "invalidForm": true,
+    "phoneValidation": true,
+    "localForm": true,
+    "saved": true,
+    "footer": true,
+    "sections": [
+      {
+        "id": "",
+        "top": 0,
+        "height": 762
+      },
+      {
+        "id": "mau-noi-that",
+        "top": 762,
+        "height": 545
+      },
+      {
+        "id": "hang-muc",
+        "top": 1307,
+        "height": 401
+      },
+      {
+        "id": "gioi-thieu",
+        "top": 1708,
+        "height": 504
+      },
+      {
+        "id": "du-an",
+        "top": 2212,
+        "height": 516
+      },
+      {
+        "id": "kien-thuc",
+        "top": 2728,
+        "height": 603
+      },
+      {
+        "id": "bat-dau",
+        "top": 3331,
+        "height": 321
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "overflow": false,
+    "brokenImages": [],
+    "carousel": true,
+    "filter": true,
+    "menu": true,
+    "invalidForm": true,
+    "phoneValidation": true,
+    "localForm": true,
+    "saved": true,
+    "footer": true,
+    "sections": [
+      {
+        "id": "",
+        "top": 0,
+        "height": 762
+      },
+      {
+        "id": "mau-noi-that",
+        "top": 762,
+        "height": 545
+      },
+      {
+        "id": "hang-muc",
+        "top": 1307,
+        "height": 401
+      },
+      {
+        "id": "gioi-thieu",
+        "top": 1708,
+        "height": 504
+      },
+      {
+        "id": "du-an",
+        "top": 2212,
+        "height": 516
+      },
+      {
+        "id": "kien-thuc",
+        "top": 2728,
+        "height": 603
+      },
+      {
+        "id": "bat-dau",
+        "top": 3331,
+        "height": 321
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "overflow": false,
+    "brokenImages": [],
+    "carousel": true,
+    "filter": true,
+    "menu": true,
+    "invalidForm": true,
+    "phoneValidation": true,
+    "localForm": true,
+    "saved": true,
+    "footer": true,
+    "sections": [
+      {
+        "id": "",
+        "top": 0,
+        "height": 762
+      },
+      {
+        "id": "mau-noi-that",
+        "top": 762,
+        "height": 545
+      },
+      {
+        "id": "hang-muc",
+        "top": 1307,
+        "height": 401
+      },
+      {
+        "id": "gioi-thieu",
+        "top": 1708,
+        "height": 504
+      },
+      {
+        "id": "du-an",
+        "top": 2212,
+        "height": 516
+      },
+      {
+        "id": "kien-thuc",
+        "top": 2728,
+        "height": 603
+      },
+      {
+        "id": "bat-dau",
+        "top": 3331,
+        "height": 321
+      }
+    ],
+    "errors": []
+  }
+]
