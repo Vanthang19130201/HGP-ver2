@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "name": "native drawer keyboard focus containment",
+      "passed": true
+    },
+    {
+      "name": "drawer backdrop close",
+      "passed": true
+    },
+    {
+      "name": "drawer navigation closes and focuses destination",
+      "passed": true
+    },
+    {
+      "name": "dropdown keyboard entry",
+      "passed": true
+    },
+    {
+      "name": "dropdown Escape focus",
+      "passed": true
+    },
+    {
+      "name": "individual category removal",
+      "passed": true
+    },
+    {
+      "name": "dialog backdrop focus restoration",
+      "passed": true
+    },
+    {
+      "name": "consultation keyboard focus containment",
+      "passed": true
+    },
+    {
+      "name": "dialog Escape unlocks page",
+      "passed": true
+    },
+    {
+      "name": "carousel keyboard",
+      "passed": true
+    },
+    {
+      "name": "vertical swipe preserves slide",
+      "passed": true
+    },
+    {
+      "name": "malformed hash safe",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,202 @@
+{
+  "checks": [
+    {
+      "name": "responsive 320",
+      "passed": true
+    },
+    {
+      "name": "responsive 360",
+      "passed": true
+    },
+    {
+      "name": "responsive 375",
+      "passed": true
+    },
+    {
+      "name": "responsive 390",
+      "passed": true
+    },
+    {
+      "name": "responsive 430",
+      "passed": true
+    },
+    {
+      "name": "responsive 768",
+      "passed": true
+    },
+    {
+      "name": "responsive 820",
+      "passed": true
+    },
+    {
+      "name": "responsive 1024",
+      "passed": true
+    },
+    {
+      "name": "responsive 1280",
+      "passed": true
+    },
+    {
+      "name": "responsive 1440",
+      "passed": true
+    },
+    {
+      "name": "responsive 1920",
+      "passed": true
+    },
+    {
+      "name": "initial collection",
+      "passed": true
+    },
+    {
+      "name": "filter count",
+      "passed": true
+    },
+    {
+      "name": "saved id only",
+      "passed": true
+    },
+    {
+      "name": "saved survives refresh",
+      "passed": true
+    },
+    {
+      "name": "detail and back",
+      "passed": true
+    },
+    {
+      "name": "saved empty state",
+      "passed": true
+    },
+    {
+      "name": "external focus restoration",
+      "passed": true
+    },
+    {
+      "name": "search phong khach",
+      "passed": true
+    },
+    {
+      "name": "search phòng khách",
+      "passed": true
+    },
+    {
+      "name": "search go oc cho",
+      "passed": true
+    },
+    {
+      "name": "search gỗ óc chó",
+      "passed": true
+    },
+    {
+      "name": "search Đ",
+      "passed": true
+    },
+    {
+      "name": "search <img src=x onerror=alert(1)>",
+      "passed": true
+    },
+    {
+      "name": "search Enter",
+      "passed": true
+    },
+    {
+      "name": "correct project",
+      "passed": true
+    },
+    {
+      "name": "multiple categories to form",
+      "passed": true
+    },
+    {
+      "name": "inline Vietnamese validation",
+      "passed": true
+    },
+    {
+      "name": "truthful local validation",
+      "passed": true
+    },
+    {
+      "name": "no personal persistence",
+      "passed": true
+    },
+    {
+      "name": "selection retained on back",
+      "passed": true
+    },
+    {
+      "name": "selection clear",
+      "passed": true
+    },
+    {
+      "name": "drawer modal lock",
+      "passed": true
+    },
+    {
+      "name": "drawer Escape",
+      "passed": true
+    },
+    {
+      "name": "resize closes drawer",
+      "passed": true
+    },
+    {
+      "name": "dropdown opens",
+      "passed": true
+    },
+    {
+      "name": "dropdown outside close",
+      "passed": true
+    },
+    {
+      "name": "direct hash offset",
+      "passed": true
+    },
+    {
+      "name": "hash back",
+      "passed": true
+    },
+    {
+      "name": "hash forward",
+      "passed": true
+    },
+    {
+      "name": "carousel next",
+      "passed": true
+    },
+    {
+      "name": "horizontal swipe",
+      "passed": true
+    },
+    {
+      "name": "zoom125",
+      "passed": true
+    },
+    {
+      "name": "zoom200",
+      "passed": true
+    },
+    {
+      "name": "landscape",
+      "passed": true
+    },
+    {
+      "name": "corrupt storage recovery",
+      "passed": true
+    },
+    {
+      "name": "blocked storage graceful fallback",
+      "passed": true
+    },
+    {
+      "name": "reduced motion",
+      "passed": true
+    },
+    {
+      "name": "no JavaScript errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "zoomNote": "125%/200% equivalent CSS viewport and device scale emulation; browser toolbar zoom not exercised."
+}

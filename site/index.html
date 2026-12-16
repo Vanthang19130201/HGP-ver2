@@ -21,7 +21,6 @@
 <a class="brand" href="#top" aria-label="Hoàng Gia Phát — Trang chủ">
 <img src="assets/images/hgp-mark.svg" width="58" height="49" alt="Hoàng Gia Phát">
 </a>
-<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
 <nav id="navigation" aria-label="Điều hướng chính">
 <a href="#top">Trang chủ</a>
 <a href="#mau-noi-that">Mẫu nội thất</a>
@@ -29,23 +28,73 @@
 <a href="#du-an">Dự án</a>
 <button data-info="estimate">Dự toán</button>
 <details class="more-menu">
-<summary>Thêm ▾</summary>
+<summary>Thêm <span aria-hidden="true">⌄</span>
+</summary>
 <div>
 <a href="#gioi-thieu">Về chúng tôi</a>
 <a href="#kien-thuc">Kiến thức nội thất</a>
 <a href="#bat-dau">Hỗ trợ</a>
+<a href="#lien-he">Liên hệ</a>
 </div>
 </details>
 </nav>
 <div class="header-tools">
-<button data-info="search">Tìm kiếm</button>
-<button data-info="saved">Đã lưu</button>
-<button class="pill consult" data-info="contact">Tư vấn</button>
+<button class="icon-button" data-info="search" aria-label="Tìm mẫu nội thất">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 4 4"/>
+</svg>
+</button>
+<button class="icon-button saved-trigger" data-info="saved" aria-label="Mẫu đã lưu">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 3h12v18l-6-4-6 4z"/>
+</svg>
+<span class="saved-count" hidden>
+</span>
+</button>
+<button class="pill primary consult" data-info="contact">Tư vấn</button>
+<button class="menu-toggle icon-button" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-drawer">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 6h16M4 12h16M4 18h16"/>
+</svg>
+</button>
 </div>
 </div>
 </header>
+<dialog id="mobile-drawer" aria-labelledby="drawer-title">
+<div class="drawer-heading">
+<h2 id="drawer-title">Hoàng Gia Phát</h2>
+<button class="icon-button" data-drawer-close aria-label="Đóng menu">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m6 6 12 12M18 6 6 18"/>
+</svg>
+</button>
+</div>
+<nav aria-label="Điều hướng di động">
+<a href="#top">Trang chủ</a>
+<a href="#mau-noi-that">Mẫu nội thất</a>
+<a href="#dich-vu">Dịch vụ</a>
+<a href="#du-an">Dự án</a>
+<button data-info="estimate">Dự toán</button>
+<details class="more-menu">
+<summary>Thêm <span aria-hidden="true">⌄</span>
+</summary>
+<div>
+<a href="#gioi-thieu">Về chúng tôi</a>
+<a href="#kien-thuc">Kiến thức nội thất</a>
+<a href="#bat-dau">Hỗ trợ</a>
+<a href="#lien-he">Liên hệ</a>
+</div>
+</details>
+</nav>
+<div class="drawer-contact">
+<p>Cùng nói về không gian của bạn.</p>
+<button class="pill primary" data-info="contact">Nhận tư vấn</button>
+<a href="tel:0977931899">0977 931 899</a>
+</div>
+</dialog>
 <main id="main">
-<section class="hero" aria-label="Giới thiệu Hoàng Gia Phát" aria-roledescription="băng chuyền">
+<section class="hero" id="hero" tabindex="0" aria-label="Giới thiệu Hoàng Gia Phát" aria-roledescription="băng chuyền">
 <div class="hero-photo">
 <img id="hero-image" src="assets/images/living-tv-wall.jpg" width="1100" height="733" alt="Phòng khách gỗ óc chó, sofa sáng màu và hệ tủ TV" fetchpriority="high">
 </div>
@@ -67,45 +116,22 @@
 <section class="wrap collection section" id="mau-noi-that">
 <div class="section-heading">
 <h2>Mẫu nội thất</h2>
-<button class="pill" data-filter="all">Xem tất cả →</button>
+<a class="text-link" href="#hang-muc">Chọn hạng mục ↗</a>
 </div>
 <div class="filters" role="group" aria-label="Lọc mẫu nội thất">
+<button class="pill" data-filter="all" aria-pressed="true">Tất cả</button>
 <button class="pill" data-filter="living" aria-pressed="false">Phòng khách</button>
 <button class="pill" data-filter="kitchen" aria-pressed="false">Phòng bếp</button>
 <button class="pill" data-filter="bedroom" aria-pressed="false">Phòng ngủ</button>
-<a class="pill" href="#hang-muc">Chọn hạng mục</a>
+
 </div>
 <p class="visually-hidden" id="filter-status" role="status">
 </p>
-<div class="three-grid">
-<article class="sample-card" data-category="living">
-<button class="image-button" data-detail="living" aria-label="Xem tủ trang trí liền vách">
-<img src="assets/images/living-warm-wood.jpg" width="1100" height="733" alt="Tủ trang trí liền vách — ảnh minh họa" loading="lazy">
-</button>
-<h3>
-<button data-detail="living">Tủ trang trí liền vách</button>
-</h3>
-<p>Phòng khách  ·  Gỗ óc chó</p>
-</article>
-<article class="sample-card" data-category="kitchen">
-<button class="image-button" data-detail="kitchen" aria-label="Xem tủ bếp gỗ sồi sáng màu">
-<img src="assets/images/kitchen-light-wood.jpg" width="1100" height="733" alt="Tủ bếp gỗ sồi sáng màu — ảnh minh họa" loading="lazy">
-</button>
-<h3>
-<button data-detail="kitchen">Tủ bếp gỗ sồi sáng màu</button>
-</h3>
-<p>Phòng bếp  ·  Gỗ sồi</p>
-</article>
-<article class="sample-card" data-category="bedroom">
-<button class="image-button" data-detail="bedroom" aria-label="Xem phòng ngủ gỗ óc chó">
-<img src="assets/images/bedroom-wood.jpg" width="1100" height="733" alt="Phòng ngủ gỗ óc chó — ảnh minh họa" loading="lazy">
-</button>
-<h3>
-<button data-detail="bedroom">Phòng ngủ gỗ óc chó</button>
-</h3>
-<p>Phòng ngủ  ·  Gỗ óc chó</p>
-</article>
+<div class="three-grid sample-grid" id="sample-grid">
 </div>
+<p id="collection-count" class="result-count" role="status">
+</p>
+<noscript>Vui lòng bật JavaScript để xem và lọc các mẫu nội thất.</noscript>
 </section>
 <section class="work-section" id="hang-muc">
 <div class="wrap">
@@ -147,7 +173,7 @@
 </strong>
 <span>Bàn trà, kệ trưng bày</span>
 </button>
-<button class="work-item" data-need="Chọn nhiều mục">
+<button class="work-item" data-select-categories>
 <strong>Chọn nhiều mục<span aria-hidden="true">↗</span>
 </strong>
 <span>Xem tất cả lựa chọn</span>
@@ -180,40 +206,12 @@
 <section class="wrap section projects" id="du-an">
 <h2>Dự án tham khảo</h2>
 <p>Phối cảnh minh họa, chưa phải hồ sơ công trình đã bàn giao.</p>
-<div class="three-grid">
-<article>
-<button class="image-button" data-detail="living" aria-label="Xem nhà ở tham khảo">
-<img src="assets/images/living-tv-wall.jpg" width="1100" height="733" alt="Nhà ở — phòng khách và bếp minh họa" loading="lazy">
-</button>
-<h3>Nhà ở · Phòng khách và bếp</h3>
-<p>Minh họa  /  Gỗ óc chó</p>
-</article>
-<article>
-<button class="image-button" data-detail="kitchen" aria-label="Xem căn hộ tham khảo">
-<img src="assets/images/kitchen-light-wood.jpg" width="758" height="500" alt="Căn hộ — bếp và phòng ngủ minh họa" loading="lazy">
-</button>
-<h3>Căn hộ · Bếp và phòng ngủ</h3>
-<p>Minh họa  /  Gỗ sồi</p>
-</article>
+<div class="two-grid" id="project-grid">
 </div>
 </section>
 <section class="wrap section knowledge" id="kien-thuc">
 <h2>Kiến thức nội thất</h2>
-<div class="two-grid">
-<article>
-<button class="image-button" data-info="kitchen-guide" aria-label="Đọc bài đo bếp">
-<img src="assets/images/kitchen-dark-wood.jpg" width="1006" height="575" alt="Gian bếp với hệ tủ gỗ và đảo bếp" loading="lazy">
-</button>
-<h3>Đo bếp trước khi đặt tủ</h3>
-<button class="article-link" data-info="kitchen-guide">Hướng dẫn  ·  Đọc bài viết →</button>
-</article>
-<article>
-<button class="image-button" data-info="bedroom-guide" aria-label="Đọc bài chọn tủ">
-<img src="assets/images/bedroom-wood.jpg" width="758" height="500" alt="Phòng ngủ với tủ áo bằng gỗ" loading="lazy">
-</button>
-<h3>Chọn tủ cho phòng ngủ</h3>
-<button class="article-link" data-info="bedroom-guide">Hướng dẫn  ·  Đọc bài viết →</button>
-</article>
+<div class="two-grid" id="article-grid">
 </div>
 </section>
 <section class="wrap start-section" id="bat-dau">
@@ -221,7 +219,7 @@
 <h2>Bạn muốn bắt đầu từ đâu?</h2>
 <p>Lưu lựa chọn để xem lại hoặc chuẩn bị yêu cầu tư vấn.</p>
 <div class="start-actions">
-<a class="pill" href="#hang-muc">Chọn nhu cầu</a>
+<button class="pill primary" data-select-categories>Chọn nhu cầu</button>
 <button class="pill" data-info="estimate">Dự toán chi phí</button>
 <button class="pill" data-info="faq">Câu hỏi thường gặp</button>
 <button class="pill" data-info="warranty">Bảo hành</button>
@@ -229,87 +227,82 @@
 </div>
 </section>
 </main>
+<section class="footer-cta" id="lien-he">
+<div class="wrap">
+<div>
+<p class="eyebrow">CÙNG HOÀNG GIA PHÁT</p>
+<h2>Bạn đang có ý tưởng cho không gian của mình?</h2>
+<p>Cùng Hoàng Gia Phát lựa chọn giải pháp nội thất phù hợp.</p>
+</div>
+<div class="cta-actions">
+<button class="pill primary" data-info="contact">Nhận tư vấn ↗</button>
+<a class="text-link" href="tel:0977931899">Gọi hotline →</a>
+</div>
+</div>
+</section>
 <footer>
 <div class="wrap">
-<div class="footer-top">
-<a class="footer-brand" href="#top">
-<img src="assets/images/hgp-mark.svg" width="54" height="46" alt="Hoàng Gia Phát">
-<div>
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="#top" aria-label="Hoàng Gia Phát — Về đầu trang">
+<img src="assets/images/hgp-mark.svg" width="58" height="49" alt="Hoàng Gia Phát">
+</a>
 <h2>Nội thất Hoàng Gia Phát</h2>
 <p>Thiết kế, sản xuất và thi công nội thất từng hạng mục hoặc trọn gói.</p>
 </div>
-</a>
-<div class="footer-contact"><button class="mobile-zalo" data-info="social">Zalo ↗</button>
-<p>
-<span>Hotline 24/24</span> <a class="phone" href="tel:0977931899">0977 931 899</a>
-</p>
-<a href="mailto:congtytnhhnoithathoanggiaphat@gmail.com">congtytnhhnoithathoanggiaphat@gmail.com</a>
-</div>
-<div class="footer-address">
-<p>7/30 Quốc Lộ 13, Khu phố Bình Đức, Phường Bình Hòa, TP.HCM</p>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=7%2F30+Quoc+Lo+13+Binh+Hoa+TPHCM" target="_blank" rel="noopener">Tìm trên Google Maps ↗</a>
-</div>
-</div>
-<div class="footer-bottom">
-<p>© 2024 Công ty TNHH Thiết kế Trang trí Nội thất Hoàng Gia Phát</p>
-<button data-info="social">Facebook ↗</button>
-<button data-info="social">Zalo ↗</button>
-<button data-info="estimate">Dự toán chi phí</button>
-<button id="footer-toggle" aria-expanded="false" aria-controls="footer-more">Dịch vụ & hỗ trợ <span>+</span>
-</button>
-<a href="#top">Về đầu trang ↑</a>
-</div>
-<div id="footer-more" hidden>
-<div>
-<h3>Dịch vụ</h3>
+<nav aria-label="Khám phá">
+<h3>Khám phá</h3>
+<a href="#top">Trang chủ</a>
+<a href="#mau-noi-that">Mẫu nội thất</a>
+<a href="#du-an">Dự án</a>
+<a href="#gioi-thieu">Về chúng tôi</a>
+<a href="#kien-thuc">Kiến thức nội thất</a>
+</nav>
+<div class="footer-services">
+<h3>Dịch vụ & hỗ trợ</h3>
 <button data-need="Thiết kế nội thất">Thiết kế nội thất</button>
 <button data-need="Sản xuất nội thất">Sản xuất nội thất</button>
 <button data-need="Thi công và lắp đặt">Thi công và lắp đặt</button>
 <button data-need="Nội thất trọn gói">Nội thất trọn gói</button>
-<button data-need="Nội thất theo yêu cầu">Nội thất theo yêu cầu</button>
-</div>
-<div>
-<h3>Hỗ trợ</h3>
 <button data-info="process">Quy trình làm việc</button>
-<button data-info="warranty">Bảo hành</button>
-<button data-info="privacy">Bảo mật</button>
-<button data-info="terms">Điều khoản sử dụng</button>
 <button data-info="faq">Câu hỏi thường gặp</button>
 </div>
+<address class="footer-contact">
+<h3>Liên hệ</h3>
+<a class="phone" href="tel:0977931899">0977 931 899</a>
+<a href="mailto:congtytnhhnoithathoanggiaphat@gmail.com">congtytnhhnoithathoanggiaphat@gmail.com</a>
+<p>7/30 Quốc Lộ 13, Khu phố Bình Đức, Phường Bình Hòa, TP.HCM</p>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=7%2F30+Quoc+Lo+13+Binh+Hoa+TPHCM" target="_blank" rel="noopener">Tìm trên Google Maps ↗</a>
+</address>
+</div>
+<div class="footer-bottom">
+<p>© 2024 Công ty TNHH Thiết kế Trang trí Nội thất Hoàng Gia Phát</p>
 <div>
-<h3>Kết nối</h3>
-<button data-info="contact">Yêu cầu tư vấn →</button>
-<a href="#gioi-thieu">Về chúng tôi →</a>
+<button data-info="privacy">Bảo mật</button>
+<button data-info="terms">Điều khoản sử dụng</button>
+<a href="#top">Về đầu trang ↑</a>
 </div>
 </div>
-<div class="template-credit">Nền tảng kỹ thuật: <a href="https://htmlcodex.com/">HTML Codex</a> · <a href="https://themewagon.com/">ThemeWagon</a>
-</div>
+<p class="template-credit">Nền tảng kỹ thuật: <a href="https://htmlcodex.com/">HTML Codex</a> · <a href="https://themewagon.com/">ThemeWagon</a>
+</p>
 </div>
 </footer>
 <dialog id="info-dialog" aria-labelledby="dialog-title">
-<button class="dialog-close" aria-label="Đóng">×</button>
-<h2 id="dialog-title">
+<div class="dialog-bar">
+<button class="text-link dialog-back" hidden>← Quay lại</button>
+<button class="icon-button dialog-close" aria-label="Đóng">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m6 6 12 12M18 6 6 18"/>
+</svg>
+</button>
+</div>
+<h2 id="dialog-title" tabindex="-1">
 </h2>
 <div id="dialog-body">
 </div>
 </dialog>
-<template id="contact-template">
-<form id="consult-form">
-<p>Chia sẻ nhu cầu nội thất của bạn.</p>
-<label for="fullname">Họ và tên *</label>
-<input class="form-control" id="fullname" name="fullname" autocomplete="name" required minlength="2" maxlength="100">
-<label for="phone">Số điện thoại *</label>
-<input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" required pattern="[+0-9() .-]{9,20}">
-<label for="service">Nhu cầu tư vấn *</label>
-<input class="form-control" id="service" name="service" required maxlength="200">
-<label for="message">Lời nhắn</label>
-<textarea class="form-control" id="message" name="message" rows="3" maxlength="2000">
-</textarea>
-<p class="form-note">Bản xem trước: chưa kết nối hệ thống gửi. Thông tin chỉ được kiểm tra trên thiết bị, không gửi hoặc lưu dữ liệu liên hệ.</p>
-<button class="pill primary" type="submit">Kiểm tra thông tin</button>
-<p id="form-status" role="status">
-</p>
-</form>
-</template>
+<div id="site-status" class="visually-hidden" role="status">
+</div>
+<script id="hgp-data" type="application/json">{"samples": [{"id": "living", "name": "Tủ trang trí liền vách", "category": "Phòng khách", "categoryId": "living", "material": "Gỗ óc chó", "image": "living-warm-wood.jpg", "width": 1100, "height": 733, "description": "Hệ tủ trang trí liền vách tạo điểm nhấn cho phòng khách và bố trí không gian lưu trữ."}, {"id": "kitchen", "name": "Tủ bếp gỗ sồi sáng màu", "category": "Phòng bếp", "categoryId": "kitchen", "material": "Gỗ sồi", "image": "kitchen-light-wood.jpg", "width": 758, "height": 500, "description": "Gợi ý hệ tủ bếp sáng màu, kết hợp không gian chuẩn bị và lưu trữ đồ dùng."}, {"id": "bedroom", "name": "Phòng ngủ gỗ óc chó", "category": "Phòng ngủ", "categoryId": "bedroom", "material": "Gỗ óc chó", "image": "bedroom-wood.jpg", "width": 758, "height": 500, "description": "Gợi ý phối hợp giường và hệ tủ gỗ cho không gian nghỉ ngơi."}], "projects": [{"id": "house", "title": "Nhà ở · Phòng khách và bếp", "image": "living-tv-wall.jpg", "width": 1100, "height": 733, "material": "Gỗ óc chó", "description": "Phối cảnh tham khảo cho không gian sinh hoạt chung, kết hợp hệ tủ TV và sắc gỗ ấm. Đây là hình ảnh minh họa, chưa phải hồ sơ công trình đã bàn giao."}, {"id": "apartment", "title": "Căn hộ · Bếp và phòng ngủ", "image": "kitchen-light-wood.jpg", "width": 758, "height": 500, "material": "Gỗ sồi", "description": "Ý tưởng tham khảo cho tủ bếp sáng màu trong tổng thể căn hộ. Bố trí bếp và phòng ngủ cần được đối chiếu với mặt bằng thực tế. Đây là phối cảnh minh họa, chưa phải hồ sơ công trình đã bàn giao."}], "articles": [{"id": "kitchen-guide", "title": "Đo bếp trước khi đặt tủ", "image": "kitchen-dark-wood.jpg", "width": 1006, "height": 575, "preview": "Những kích thước và vị trí cần ghi lại trước khi trao đổi phương án tủ bếp.", "paragraphs": ["Ghi lại chiều dài tường, chiều cao trần, vị trí cửa, đường cấp thoát nước và ổ điện. Kiểm tra kích thước thiết bị bếp dự kiến sử dụng.", "Đánh dấu vị trí bếp nấu, chậu rửa và các thiết bị cần chừa khoảng thông thoáng. Chụp ảnh hiện trạng để cùng trao đổi phương án.", "Thông số tự đo là cơ sở trao đổi ban đầu. Cần khảo sát thực tế trước khi chốt bản vẽ sản xuất."]}, {"id": "bedroom-guide", "title": "Chọn tủ cho phòng ngủ", "image": "bedroom-wood.jpg", "width": 758, "height": 500, "preview": "Cân nhắc không gian, cách mở cửa và nhu cầu lưu trữ trước khi chọn tủ.", "paragraphs": ["Đo vị trí đặt tủ và khoảng mở cửa. Liệt kê nhu cầu treo đồ, ngăn kéo, chăn gối và vật dụng cần lưu trữ.", "Cân nhắc chiều cao sử dụng thuận tiện và khoảng đi lại quanh giường. Đặt mẫu vật liệu cạnh sàn, màu tường để hình dung tổng thể.", "Đối chiếu kích thước phòng, lối đi và màu vật liệu trước khi chọn phương án."]}], "categories": ["Phòng ngủ", "Phòng bếp", "Phòng khách", "Phòng tắm", "Vách ngăn", "Văn phòng", "Phòng trà"]}</script>
 </body>
 </html>

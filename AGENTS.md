@@ -18,3 +18,9 @@
 - The user supplied C:/Users/Nhu Y/Downloads/Hoang-Gia-Phat-Final-QA-GD2.1.fig. It was decoded offline; exact target 25:26386 and mobile 25:40492 are present. Use figma-local/homepage-nodes.json and the original file as evidence.
 - Current verified tokens are Lora headings, Inter body, #FBF8F3 paper, #342117 footer; earlier Be Vietnam Pro and iStudio split hero instructions are superseded.
 - figma-local/reference-*.html and tests/reference-*.png are offline layer reconstructions, not Figma-exported screenshots. Never claim otherwise or use these page renders as runtime assets.
+
+## Authorized professional refinement
+- docs/UI-REFINEMENT-BRIEF.md supersedes earlier strict frame geometry rules for this refinement. Preserve the exact brand palette, Inter/Lora, original assets and default section order while improving composition, navigation, footer and interactions.
+- Saved sample identifiers may persist in hgp.savedSamples.v1; never persist personal consultation data. Keep local-only validation truthful until backend integration is authorized.
+- Central sample/project/article content is in the hgp-data JSON block in site/index.html. Avoid duplicating sample metadata across HTML and JavaScript.
+- Run audit_site.py, JS syntax check and targeted browser checks after relevant changes. Git checkpoint checkpoint/before-ui-refinement preserves the initial implementation.

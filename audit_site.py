@@ -20,3 +20,15 @@ for r in a.refs:
 for f in Path('site/assets/css').glob('hgp.css'):
  for u in re.findall(r'url\([\'"]?([^\)\'\"]+)',f.read_text(encoding='utf-8')):assert (f.parent/u).exists(),u
 print(json.dumps({'local_links_and_assets':'pass','one_h1':'pass','unique_ids':'pass','image_alt_text':'pass','images':a.img,'references':len(a.refs)},indent=2))
+
+# Runtime cards are generated from a single embedded dataset.
+page=Path('site/index.html').read_text(encoding='utf-8')
+payload=json.loads(re.search(r'<script id="hgp-data" type="application/json">(.*?)</script>',page,re.S)[1])
+for group in ['samples','projects','articles']:
+ ids=[item['id'] for item in payload[group]]
+ assert len(ids)==len(set(ids)),group
+ for item in payload[group]:
+  assert (Path('site/assets/images')/item['image']).is_file(),item['image']
+  assert item['width']>0 and item['height']>0
+assert len(payload['samples'])==3 and len(payload['projects'])==2
+print('Central dataset: IDs, local photos and intrinsic dimensions pass.')
