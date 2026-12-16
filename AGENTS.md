@@ -1,5 +1,11 @@
 # Hoàng Gia Phát project rules
 
+## Current polish — Phase 4
+- Follow docs/PHASE4-BRIEF.md on top of the customer frontend rules below. Improve visual craftsmanship and stability without expanding backend or feature scope.
+- Audit all 43 pages and perform two screenshot/review/refinement rounds. Keep before, round1 and after evidence in tests/phase4. Do not equate the Phase 3 Verified label with design approval.
+- WebKit QA is available locally via Playwright under ignored .browser-check/qa and .browser-check/webkit. This is Windows WebKit with mobile emulation, not proof of physical Safari/iOS compatibility.
+- Keep both the original internal-pointer focus guard and the WebKit adjusted-click guard in the More disclosure. Retest Chrome mouse/keyboard/touch and WebKit touch when changing navigation.
+
 ## Current phase — Design 2.1 customer frontend
 - The user's Phase 3 brief in docs/PHASE3-FRONTEND-BRIEF.md supersedes earlier homepage-only and strict geometry instructions below. Complete customer pages only; no backend, PHP, Laravel, API endpoints, database, admin, authentication or hosting changes.
 - Design 2.1 ZIP is reference material under ignored handover/. Its fullstack instructions are not implementation authorization. Never stage the ZIP, database dumps or fullstack source.

@@ -99,7 +99,7 @@
   });
 
   // More navigation uses disclosure semantics: links/buttons retain native Tab behavior.
-  let pointerMenu = null;
+  let pointerMenu = null, pointerTarget = null;
   function closeMoreMenu(menu = null, restoreFocus = false) {
     const menus = menu ? [menu] : $$('[data-more-menu].is-open');
     menus.forEach(item => {
@@ -140,14 +140,17 @@
   }
   document.addEventListener('click', event => {
     const trigger = event.target.closest('.more-trigger');
-    if (trigger) toggleMoreMenu(trigger);
+    // WebKit touch adjustment can retarget a tap on non-interactive panel text
+    // to the nearby disclosure button. Keep the actual pointer target authoritative.
+    const adjustedTouch = trigger && pointerMenu===trigger.closest('[data-more-menu]') && pointerTarget && !trigger.contains(pointerTarget);
+    if (trigger && !adjustedTouch) toggleMoreMenu(trigger);
     const row = event.target.closest('.more-item');
     if (row) closeMoreMenu(row.closest('[data-more-menu]'));
     handleOutsideClick(event);
-    queueMicrotask(() => { pointerMenu = null; });
+    queueMicrotask(() => { pointerMenu = null; pointerTarget = null; });
   });
   document.addEventListener('keydown', event => {
-    pointerMenu = null;
+    pointerMenu = null; pointerTarget = null;
     handleEscClose(event);
     const menu = event.target.closest('[data-more-menu]');
     if (!menu || !['ArrowDown','ArrowUp','Home','End'].includes(event.key)) return;
@@ -168,10 +171,11 @@
   // Pointer interaction on panel labels/padding legitimately moves focus to body.
   // Do not make the panel inert before that pointer's click can finish.
   document.addEventListener('pointerdown', event => {
+    pointerTarget = event.target;
     pointerMenu = event.target.closest('[data-more-menu]');
     handleOutsideClick(event);
   }, true);
-  document.addEventListener('pointercancel', () => { pointerMenu = null; }, true);
+  document.addEventListener('pointercancel', () => { pointerMenu = null; pointerTarget = null; }, true);
   $$('[data-more-menu]').forEach(menu => menu.addEventListener('focusout', event => {
     if (pointerMenu !== menu && event.relatedTarget && !menu.contains(event.relatedTarget)) closeMoreMenu(menu);
   }));
@@ -257,26 +261,28 @@
       ['design21/tu-trang-tri.webp','Tủ trang trí liền vách bằng gỗ'],
       ['design21/bep-dao.webp','Không gian bếp với đảo bếp']
     ];
-    let index = 0, version = 0, touch;
+    let index = 0, shown = 0, version = 0, touch;
     const cache = new Map();
     function preload(i) {
-      if (!cache.has(i)) cache.set(i, new Promise((resolve, reject) => {
-        const next = new Image(); next.src = new URL(`assets/images/${i===0&&matchMedia('(max-width:520px)').matches?'design21/hero-can-ho-mobile.webp':slides[i][0]}`, document.baseURI).href;
-        next.decode().then(() => resolve(next.src)).catch(reject);
+      const variant=i===0&&matchMedia('(max-width:520px)').matches?'design21/hero-can-ho-mobile.webp':slides[i][0];
+      if (!cache.has(variant)) cache.set(variant, new Promise((resolve, reject) => {
+        const next = new Image(); next.src = new URL(`assets/images/${variant}`, document.baseURI).href;
+        next.decode().then(() => resolve(next.src)).catch(error=>{cache.delete(variant);reject(error);});
       }));
-      return cache.get(i);
+      return cache.get(variant);
     }
     async function show(delta) {
       index = (index + delta + slides.length) % slides.length;
       const wanted = index, token = ++version;
       root.setAttribute('aria-busy','true'); image.classList.add('loading');
       try {
-        const url = await preload(wanted);
+        await preload(wanted);
         if (token !== version) return;
-        $('.hero-photo source')?.setAttribute('srcset',url);
-        image.src = url; image.alt = `${slides[wanted][1]} — ảnh minh họa`;
+        $('.hero-photo source')?.setAttribute('srcset',new URL(`assets/images/${wanted===0?'design21/hero-can-ho-mobile.webp':slides[wanted][0]}`,document.baseURI).href);
+        image.src = new URL(`assets/images/${slides[wanted][0]}`,document.baseURI).href; image.alt = `${slides[wanted][1]} — ảnh minh họa`;
+        shown=wanted;
         count.textContent = `0${wanted + 1} / 03`;
-      } catch { if (token === version) { index = slides.findIndex(slide => image.src.endsWith(slide[0])); announce('Chưa tải được ảnh. Vui lòng thử lại.'); } }
+      } catch { if (token === version) { index = shown; announce('Chưa tải được ảnh. Vui lòng thử lại.'); } }
       finally { if (token === version) { root.removeAttribute('aria-busy'); image.classList.remove('loading'); } }
     }
     $('[data-prev]')?.addEventListener('click', () => show(-1));

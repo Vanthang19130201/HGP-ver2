@@ -1,0 +1,1 @@
+﻿Initial service run 2 ended with Chrome Target closed; no score was accepted. Continued only the unfinished measurements.

@@ -25,4 +25,5 @@ Thumbs.db
 /figma-local/document.json
 /handover/
 /tests/phase3/review/*.html
+/tests/phase4/**/*.html
 .hgp-build-*

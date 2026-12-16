@@ -1,0 +1,131 @@
+{
+  "results": [
+    {
+      "route": "",
+      "device": "desktop",
+      "title": "Nội thất Hoàng Gia Phát — Thiết kế, sản xuất và thi công nội thất",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/",
+      "device": "desktop",
+      "title": "Dịch vụ nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "du-an/",
+      "device": "desktop",
+      "title": "Cảm hứng không gian — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "kien-thuc/",
+      "device": "desktop",
+      "title": "Kiến thức nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/",
+      "device": "desktop",
+      "title": "Mẫu nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-trang-tri-lien-vach/",
+      "device": "desktop",
+      "title": "Tủ trang trí liền vách — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "gioi-thieu/",
+      "device": "desktop",
+      "title": "Về Hoàng Gia Phát — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "nhu-cau/",
+      "device": "desktop",
+      "title": "Nhu cầu của bạn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "tu-van/",
+      "device": "desktop",
+      "title": "Yêu cầu tư vấn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "",
+      "device": "mobile",
+      "title": "Nội thất Hoàng Gia Phát — Thiết kế, sản xuất và thi công nội thất",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "dich-vu/",
+      "device": "mobile",
+      "title": "Dịch vụ nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "du-an/",
+      "device": "mobile",
+      "title": "Cảm hứng không gian — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "kien-thuc/",
+      "device": "mobile",
+      "title": "Kiến thức nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/",
+      "device": "mobile",
+      "title": "Mẫu nội thất — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "mau-noi-that/tu-trang-tri-lien-vach/",
+      "device": "mobile",
+      "title": "Tủ trang trí liền vách — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "gioi-thieu/",
+      "device": "mobile",
+      "title": "Về Hoàng Gia Phát — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "nhu-cau/",
+      "device": "mobile",
+      "title": "Nhu cầu của bạn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "route": "tu-van/",
+      "device": "mobile",
+      "title": "Yêu cầu tư vấn — Hoàng Gia Phát",
+      "overflow": false,
+      "broken": 0
+    }
+  ],
+  "errors": []
+}

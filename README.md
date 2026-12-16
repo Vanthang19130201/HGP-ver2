@@ -1,5 +1,9 @@
 # Hoàng Gia Phát — Design 2.1 customer frontend
 
+Phase 4 adds editorial page-family layouts, quieter CTA/notes, mobile safe-area adjustments and cross-engine interaction fixes. See [Phase 4 visual polish](docs/PHASE4-VISUAL-POLISH.md) for before/after screenshots, regression evidence and measured performance.
+
+Additional local QA: `node tests/phase4_stability.cjs`, `node tests/phase4_regression.cjs`, and `node tests/phase4_visual.cjs after`. WebKit checks use `node tests/phase4_webkit.cjs` after installing Playwright with `npm install playwright --prefix .browser-check/qa --no-save --package-lock=false` and running its `cli.js install webkit` with `PLAYWRIGHT_BROWSERS_PATH` set to `.browser-check/webkit`. These are development-only tools; nothing is added to the production runtime.
+
 Bản frontend tĩnh gồm 43 trang HTML dùng chung template và dữ liệu, bao phủ 67 trạng thái khách hàng trên desktop/mobile. Không có backend hoặc cấu hình hosting mới.
 
 ## Chạy website

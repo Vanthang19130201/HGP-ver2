@@ -63,7 +63,7 @@
     const n=$('[data-note-preview]');if(n)n.textContent=note?`Ghi chú: ${note}`:'Ghi chú chỉ giữ trong bộ nhớ khi di chuyển giữa các bước; tải lại trang sẽ xóa ghi chú.';
   }
   function selected(name) {return $$(`[name="${name}"]:checked`).map(x=>x.value);}
-  function error(form,message,node) { const p=$('[data-error]',form);p.textContent=message;if(node){node.setAttribute('aria-invalid','true');node.focus();} }
+  function error(form,message,node) { const p=$('[data-error]',form);p.id='form-error';p.textContent=message;if(node){node.setAttribute('aria-invalid','true');node.setAttribute('aria-describedby',p.id);node.focus();} }
   function remember() {
     if($('#brief-note'))note=$('#brief-note').value;
     if($('#estimate-note'))note=$('#estimate-note').value;
@@ -156,11 +156,13 @@
     const context=new URL(location.href).searchParams.get('context');if(by.has(context)&&['product','project','service'].includes(by.get(context).kind))contextCode=context;
     activeNav();renderSummary();renderSaved();window.HGP?.syncSaved();
     if(page==='scope'||page==='plan') {
-      const service=new URL(location.href).searchParams.get('service');if(by.get(service)?.kind==='service'){brief.service=service;persist();}
+      const query=new URL(location.href),service=query.searchParams.get('service'),sample=query.searchParams.get('sample'),area=query.searchParams.get('area');
+      if(by.get(service)?.kind==='service')brief.service=service;
+      if(by.get(sample)?.kind==='product')brief.pieces=[...new Set([...brief.pieces,...by.get(sample).terms.filter(t=>t.startsWith('piece'))])];
+      if(typeof area==='string'&&area.startsWith('area')&&by.has(area))brief.areas=[...new Set([...brief.areas,area])];
+      if(['service','sample','area'].some(k=>query.searchParams.has(k))){persist();['service','sample','area'].forEach(k=>query.searchParams.delete(k));history.replaceState({},'',query);}
       for(const key of ['building','scope','service','areas','pieces']) $$(`[name="${key}"]`).forEach(n=>n.checked=Array.isArray(brief[key])?brief[key].includes(n.value):brief[key]===n.value);
       if($('#brief-note'))$('#brief-note').value=note;
-      const sample=new URL(location.href).searchParams.get('sample');if(by.get(sample)?.kind==='product'){const p=by.get(sample);brief.pieces=[...new Set([...brief.pieces,...p.terms.filter(t=>t.startsWith('piece'))])];persist();}
-      const area=new URL(location.href).searchParams.get('area');if(typeof area==='string'&&area.startsWith('area')&&by.has(area)){brief.areas=[...new Set([...brief.areas,area])];persist();}
     }
     if(page==='catalog'){const q=new URL(location.href).searchParams;for(const name of ['room','wood'])if(by.has(q.get(name)))$(`[name="${name}"]`).value=q.get(name);filterCatalog();}
     if(page==='search'){$('#query').value=new URL(location.href).searchParams.get('q')?.slice(0,100)||'';search();}
@@ -187,7 +189,7 @@
   function viewerPhoto() {
     const photo=album.photos[index];image.src=url(`assets/images/design21/${photo}.webp`);image.alt=album.title+' — ảnh minh họa '+(index+1);
     $('#photo-title').textContent=album.title;$('[data-photo-caption]').textContent=`${index+1} / ${album.photos.length} · Ảnh minh họa`;
-    $$('[data-photo-prev],[data-photo-next]').forEach(b=>b.disabled=album.photos.length<2);
+    $$('[data-photo-prev],[data-photo-next]').forEach(b=>{b.disabled=album.photos.length<2;b.hidden=album.photos.length<2;});
     zoom=false;pan={x:0,y:0};transform();
     const related=products.find(p=>p.photos.includes(photo)),a=$('[data-photo-related]');a.hidden=album.kind!=='project'||!related;if(related)a.href=url(related.url);
   }
@@ -211,7 +213,8 @@
     const form=e.target;if(!['scope-form','plan-form','estimate-form','contact-form','page-search','catalog-filters'].includes(form.id))return;e.preventDefault();
     if(form.id==='scope-form'){
       const values=Object.fromEntries(new FormData(form));
-      if(!values.building||!values.scope||!values.service)return error(form,'Chọn loại công trình, phạm vi và dịch vụ để tiếp tục.',$('input:not(:checked)',form));
+      const missing=['building','scope','service'].find(k=>!values[k]);
+      if(missing)return error(form,'Chọn loại công trình, phạm vi và dịch vụ để tiếp tục.',$(`[name="${missing}"]`,form));
       brief={...brief,building:values.building,scope:values.scope,service:values.service};persist();navigate(url('nhu-cau/hang-muc/'));
     } else if(form.id==='plan-form'){
       const areas=selected('areas'),pieces=selected('pieces');
@@ -243,7 +246,7 @@
       const u=url('tim-kiem/');const q=$('#query').value.trim().slice(0,100);if(q)u.searchParams.set('q',q);history.pushState({},'',u);search();
     }
   });
-  document.addEventListener('change',e=>{if(e.target.closest('#catalog-filters'))filterCatalog();if(['areas','pieces'].includes(e.target.name)){brief[e.target.name]=selected(e.target.name);persist();}});
+  document.addEventListener('change',e=>{if(e.target.closest('#catalog-filters'))filterCatalog();if(['areas','pieces'].includes(e.target.name)){brief[e.target.name]=selected(e.target.name);persist();}if(['building','scope','service'].includes(e.target.name)&&e.target.closest('#scope-form')){brief[e.target.name]=e.target.value;persist();}});
   document.addEventListener('input',e=>{if(e.target.id==='query')search();});
   document.addEventListener('error',e=>{
     const image=e.target;if(!(image instanceof HTMLImageElement)||image.dataset.failed)return;
@@ -262,7 +265,7 @@
     if(button?.hasAttribute('data-search-suggestion')){$('#query').value=button.dataset.searchSuggestion;search();$('#query').focus();}
     if(button?.hasAttribute('data-clear-saved')){window.HGP?.clearSaved();renderSaved();}
     if(button?.hasAttribute('data-reset-brief')){brief=blank();note='';persist();mount();}
-    if(button?.hasAttribute('data-download')){const blob=new Blob(['\ufeff'+summaryString()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hoang-gia-phat-nhu-cau.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+    if(button?.hasAttribute('data-download')){const blob=new Blob(['\ufeff'+summaryString()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hoang-gia-phat-nhu-cau.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);const status=$('[data-download-status]');if(status)status.textContent='Tệp tóm tắt đã được tạo. Trình duyệt sẽ xử lý việc tải về thiết bị.';}
     if(button?.hasAttribute('data-edit-estimate')){$('#estimate-form').hidden=false;$('#estimate-result').hidden=true;const u=new URL(location.href);u.searchParams.delete('result');history.pushState({},'',u);$('#area').focus();}
     if(button?.hasAttribute('data-contact-back'))renderContact('edit');
     if(button?.hasAttribute('data-contact-restart')){contact={name:'',phone:'',message:''};$('#contact-form').reset();renderContact('edit');$('#contact-name').focus();}

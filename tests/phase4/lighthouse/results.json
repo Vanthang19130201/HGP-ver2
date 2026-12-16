@@ -1,0 +1,134 @@
+[
+  {
+    "page": "home",
+    "run": 1,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2490.515625,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/home-1.json"
+  },
+  {
+    "page": "home",
+    "run": 2,
+    "performance": 95,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2636.207825680453,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/home-2.json"
+  },
+  {
+    "page": "catalog",
+    "run": 1,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2264.4601502480173,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/catalog-1.json"
+  },
+  {
+    "page": "catalog",
+    "run": 2,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2265.6117499999996,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/catalog-2.json"
+  },
+  {
+    "page": "product",
+    "run": 1,
+    "performance": 89,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2114.19675,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/product-1.json"
+  },
+  {
+    "page": "product",
+    "run": 2,
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2112.150875,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/product-2.json"
+  },
+  {
+    "page": "service",
+    "run": 1,
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2041.75525,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/service-1.json"
+  },
+  {
+    "page": "service",
+    "run": 2,
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2048.057125,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/service-2.json"
+  },
+  {
+    "page": "project",
+    "run": 1,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2260.742509435182,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/project-1.json"
+  },
+  {
+    "page": "project",
+    "run": 2,
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 2183.7427500000003,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/project-2.json"
+  },
+  {
+    "page": "consult",
+    "run": 1,
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 1661.4324,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/consult-1.json"
+  },
+  {
+    "page": "consult",
+    "run": 2,
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 63,
+    "lcp": 1662.53265,
+    "cls": 0,
+    "report": "tests/phase4/lighthouse/consult-2.json"
+  }
+]
