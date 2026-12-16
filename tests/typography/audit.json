@@ -1,0 +1,461 @@
+[
+  {
+    "url": "",
+    "styles": [
+      {
+        "selector": "h1",
+        "font": "Lora, Georgia, serif",
+        "size": "61.44px",
+        "weight": "400",
+        "line": "71.2704px",
+        "spacing": "-1.536px"
+      },
+      {
+        "selector": "h2",
+        "font": "Lora, Georgia, serif",
+        "size": "24px",
+        "weight": "400",
+        "line": "30.72px",
+        "spacing": "-0.6px"
+      },
+      {
+        "selector": "h3",
+        "font": "Lora, Georgia, serif",
+        "size": "25.6px",
+        "weight": "400",
+        "line": "32.768px",
+        "spacing": "-0.384px"
+      },
+      {
+        "selector": "p",
+        "font": "Inter, Arial, sans-serif",
+        "size": "11px",
+        "weight": "600",
+        "line": "18.7px",
+        "spacing": "0.88px"
+      },
+      {
+        "selector": "button",
+        "font": "Inter, Arial, sans-serif",
+        "size": "14px",
+        "weight": "600",
+        "line": "23.8px",
+        "spacing": "normal"
+      },
+      {
+        "selector": ".pill",
+        "font": "Inter, Arial, sans-serif",
+        "size": "13px",
+        "weight": "600",
+        "line": "19.5px",
+        "spacing": "0.195px"
+      },
+      {
+        "selector": "strong",
+        "font": "Inter, Arial, sans-serif",
+        "size": "17px",
+        "weight": "600",
+        "line": "28.9px",
+        "spacing": "normal"
+      },
+      {
+        "selector": "summary",
+        "font": "Inter, Arial, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "line": "22.1px",
+        "spacing": "0.325px"
+      },
+      {
+        "selector": ".more-label",
+        "font": "Inter, Arial, sans-serif",
+        "size": "11px",
+        "weight": "600",
+        "line": "18.7px",
+        "spacing": "0.88px"
+      },
+      {
+        "selector": ".article-category",
+        "font": "Inter, Arial, sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "line": "18.7px",
+        "spacing": "1.1px"
+      }
+    ],
+    "rendered": {
+      "fonts": [
+        {
+          "familyName": "Lora",
+          "postScriptName": "Lora-Regular",
+          "isCustomFont": true,
+          "glyphCount": 38
+        }
+      ]
+    }
+  },
+  {
+    "url": "mau-noi-that/",
+    "styles": [
+      {
+        "selector": "h1",
+        "font": "Lora, Georgia, serif",
+        "size": "53.76px",
+        "weight": "400",
+        "line": "65.5872px",
+        "spacing": "-1.344px"
+      },
+      {
+        "selector": "h2",
+        "font": "Lora, Georgia, serif",
+        "size": "24px",
+        "weight": "400",
+        "line": "30.72px",
+        "spacing": "-0.6px"
+      },
+      {
+        "selector": "h3",
+        "font": "Inter, Arial, sans-serif",
+        "size": "14px",
+        "weight": "600",
+        "line": "17.92px",
+        "spacing": "-0.21px"
+      },
+      {
+        "selector": "p",
+        "font": "Inter, Arial, sans-serif",
+        "size": "11px",
+        "weight": "600",
+        "line": "18.7px",
+        "spacing": "0.88px"
+      },
+      {
+        "selector": "label",
+        "font": "Inter, Arial, sans-serif",
+        "size": "15px",
+        "weight": "600",
+        "line": "25.5px",
+        "spacing": "normal"
+      },
+      {
+        "selector": "select",
+        "font": "Inter, Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "normal",
+        "spacing": "normal"
+      },
+      {
+        "selector": "button",
+        "font": "Inter, Arial, sans-serif",
+        "size": "14px",
+        "weight": "600",
+        "line": "23.8px",
+        "spacing": "normal"
+      },
+      {
+        "selector": ".pill",
+        "font": "Inter, Arial, sans-serif",
+        "size": "13px",
+        "weight": "600",
+        "line": "19.5px",
+        "spacing": "0.195px"
+      },
+      {
+        "selector": "summary",
+        "font": "Inter, Arial, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "line": "22.1px",
+        "spacing": "0.325px"
+      },
+      {
+        "selector": ".more-label",
+        "font": "Inter, Arial, sans-serif",
+        "size": "11px",
+        "weight": "600",
+        "line": "18.7px",
+        "spacing": "0.88px"
+      }
+    ],
+    "rendered": {
+      "fonts": [
+        {
+          "familyName": "Lora",
+          "postScriptName": "Lora-Regular",
+          "isCustomFont": true,
+          "glyphCount": 12
+        }
+      ]
+    }
+  },
+  {
+    "url": "kien-thuc/do-bep-truoc-khi-dat-tu/",
+    "styles": [
+      {
+        "selector": "h1",
+        "font": "Lora, Georgia, serif",
+        "size": "53.76px",
+        "weight": "400",
+        "line": "65.5872px",
+        "spacing": "-1.344px"
+      },
+      {
+        "selector": "h2",
+        "font": "Lora, Georgia, serif",
+        "size": "24px",
+        "weight": "400",
+        "line": "30.72px",
+        "spacing": "-0.6px"
+      },
+      {
+        "selector": "h3",
+        "font": "Inter, Arial, sans-serif",
+        "size": "14px",
+        "weight": "600",
+        "line": "17.92px",
+        "spacing": "-0.21px"
+      },
+      {
+        "selector": "p",
+        "font": "Inter, Arial, sans-serif",
+        "size": "11px",
+        "weight": "600",
+        "line": "18.7px",
+        "spacing": "0.88px"
+      },
+      {
+        "selector": "button",
+        "font": "Inter, Arial, sans-serif",
+        "size": "14px",
+        "weight": "600",
+        "line": "23.8px",
+        "spacing": "normal"
+      },
+      {
+        "selector": ".pill",
+        "font": "Inter, Arial, sans-serif",
+        "size": "13px",
+        "weight": "600",
+        "line": "19.5px",
+        "spacing": "0.195px"
+      },
+      {
+        "selector": "summary",
+        "font": "Inter, Arial, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "line": "22.1px",
+        "spacing": "0.325px"
+      },
+      {
+        "selector": ".more-label",
+        "font": "Inter, Arial, sans-serif",
+        "size": "11px",
+        "weight": "600",
+        "line": "18.7px",
+        "spacing": "0.88px"
+      }
+    ],
+    "rendered": {
+      "fonts": [
+        {
+          "familyName": "Lora",
+          "postScriptName": "Lora-Regular",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ]
+    }
+  },
+  {
+    "url": "tu-van/",
+    "styles": [
+      {
+        "selector": "h1",
+        "font": "Lora, Georgia, serif",
+        "size": "53.76px",
+        "weight": "400",
+        "line": "65.5872px",
+        "spacing": "-1.344px"
+      },
+      {
+        "selector": "h2",
+        "font": "Lora, Georgia, serif",
+        "size": "24px",
+        "weight": "400",
+        "line": "30.72px",
+        "spacing": "-0.6px"
+      },
+      {
+        "selector": "h3",
+        "font": "Inter, Arial, sans-serif",
+        "size": "14px",
+        "weight": "600",
+        "line": "17.92px",
+        "spacing": "-0.21px"
+      },
+      {
+        "selector": "p",
+        "font": "Inter, Arial, sans-serif",
+        "size": "11px",
+        "weight": "600",
+        "line": "18.7px",
+        "spacing": "0.88px"
+      },
+      {
+        "selector": "label",
+        "font": "Inter, Arial, sans-serif",
+        "size": "15px",
+        "weight": "600",
+        "line": "25.5px",
+        "spacing": "normal"
+      },
+      {
+        "selector": "input",
+        "font": "Inter, Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "24.8px",
+        "spacing": "normal"
+      },
+      {
+        "selector": "button",
+        "font": "Inter, Arial, sans-serif",
+        "size": "14px",
+        "weight": "600",
+        "line": "23.8px",
+        "spacing": "normal"
+      },
+      {
+        "selector": ".pill",
+        "font": "Inter, Arial, sans-serif",
+        "size": "13px",
+        "weight": "600",
+        "line": "19.5px",
+        "spacing": "0.195px"
+      },
+      {
+        "selector": "summary",
+        "font": "Inter, Arial, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "line": "22.1px",
+        "spacing": "0.325px"
+      },
+      {
+        "selector": ".more-label",
+        "font": "Inter, Arial, sans-serif",
+        "size": "11px",
+        "weight": "600",
+        "line": "18.7px",
+        "spacing": "0.88px"
+      }
+    ],
+    "rendered": {
+      "fonts": [
+        {
+          "familyName": "Lora",
+          "postScriptName": "Lora-Regular",
+          "isCustomFont": true,
+          "glyphCount": 34
+        }
+      ]
+    }
+  },
+  {
+    "url": "nhu-cau/",
+    "styles": [
+      {
+        "selector": "h1",
+        "font": "Lora, Georgia, serif",
+        "size": "53.76px",
+        "weight": "400",
+        "line": "65.5872px",
+        "spacing": "-1.344px"
+      },
+      {
+        "selector": "h2",
+        "font": "Lora, Georgia, serif",
+        "size": "24px",
+        "weight": "400",
+        "line": "30.72px",
+        "spacing": "-0.6px"
+      },
+      {
+        "selector": "h3",
+        "font": "Inter, Arial, sans-serif",
+        "size": "14px",
+        "weight": "600",
+        "line": "17.92px",
+        "spacing": "-0.21px"
+      },
+      {
+        "selector": "p",
+        "font": "Inter, Arial, sans-serif",
+        "size": "11px",
+        "weight": "600",
+        "line": "18.7px",
+        "spacing": "0.88px"
+      },
+      {
+        "selector": "label",
+        "font": "Inter, Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "27.2px",
+        "spacing": "normal"
+      },
+      {
+        "selector": "input",
+        "font": "Inter, Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "line": "27.2px",
+        "spacing": "normal"
+      },
+      {
+        "selector": "button",
+        "font": "Inter, Arial, sans-serif",
+        "size": "14px",
+        "weight": "600",
+        "line": "23.8px",
+        "spacing": "normal"
+      },
+      {
+        "selector": ".pill",
+        "font": "Inter, Arial, sans-serif",
+        "size": "13px",
+        "weight": "600",
+        "line": "19.5px",
+        "spacing": "0.195px"
+      },
+      {
+        "selector": "summary",
+        "font": "Inter, Arial, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "line": "22.1px",
+        "spacing": "0.325px"
+      },
+      {
+        "selector": ".more-label",
+        "font": "Inter, Arial, sans-serif",
+        "size": "11px",
+        "weight": "600",
+        "line": "18.7px",
+        "spacing": "0.88px"
+      }
+    ],
+    "rendered": {
+      "fonts": [
+        {
+          "familyName": "Lora",
+          "postScriptName": "Lora-Regular",
+          "isCustomFont": true,
+          "glyphCount": 29
+        }
+      ]
+    }
+  }
+]
