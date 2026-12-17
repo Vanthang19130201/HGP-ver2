@@ -81,7 +81,7 @@ def choices(name, values, multiple=False):
     return '<div class="choice-grid">'+''.join(f'<label class="choice"><input type="{"checkbox" if multiple else "radio"}" name="{name}" value="{v}"><span>{esc(t)}'+(f'<small>{esc(by[v]["body"])}</small>' if v in by and by[v]['kind']=='item' and by[v]['body'] else '')+'</span></label>' for v,t in values)+'</div>'
 def fieldset(legend, contents): return f'<fieldset><legend>{legend}</legend>{contents}</fieldset>'
 
-css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css']]
+css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css','header-footer.css']]
 css='\n'.join(css_parts)
 css=re.sub(r'/\*(?!\!)[\s\S]*?\*/','',css)
 css=re.sub(r'\s+',' ',css)
@@ -137,14 +137,7 @@ anchors={'#top':'./','#mau-noi-that':'mau-noi-that/','#dich-vu':'dich-vu/','#du-
 for old,new in anchors.items(): template=template.replace('href="'+old+'"','href="'+new+'"')
 # Keep top links as local scrolling controls, even on a subpage.
 template=template.replace('href="./">Về đầu trang','href="#top" data-top>Về đầu trang')
-# Keep verified contact details and attribution visible with navigation collapsed.
-contact_match=re.search(r'<address class="footer-contact">(.*?)</address>',template,re.S)
-contact_details=re.sub(r'<h3>.*?</h3>','',contact_match[1],flags=re.S)
-template=re.sub(r'<div class="footer-brand">.*?</div>','',template,flags=re.S)
-template=template.replace('<footer>','<footer><div class="wrap footer-essential"><div><a class="footer-signature" href="./"><img src="assets/images/hgp-mark.svg" width="58" height="49" alt="HGP"><span>Nội thất<br>Hoàng Gia Phát</span></a><p>Thiết kế, sản xuất và thi công nội thất.</p><a class="text-link" href="tu-van/">Trao đổi nhu cầu ↗</a></div><address class="footer-contact">'+contact_details+'</address></div><details class="footer-details wrap"><summary><span>Khám phá & thông tin thêm</span><span class="disclosure-symbol" aria-hidden="true"></span></summary>')
-template=template.replace('<address class="footer-contact">'+contact_match[1]+'</address>','')
-template=template.replace('<div class="footer-bottom">','</div></details><div class="wrap"><div class="footer-bottom">')
-template=template.replace('Nội thất<br>Hoàng Gia Phát','Nội thất Hoàng Gia Phát')
+# The canonical template owns the complete shared footer.
 # Preserve customer images while matching the supplied ZIP composition.
 image_names={'living-warm-wood':'tu-trang-tri','kitchen-island':'bep-dao','bedroom-wood':'ngu-oc-cho','living-sunlight':'sanh','kitchen-light-wood':'bep-soi','wardrobe':'tu-kich-tran','living-tv-wall':'can-ho','kitchen-dark-wood':'bep-lien-phong','tv-console':'ban-tra','living-display-shelves':'vach-tivi','kitchen-window':'bep-chu-u','armchairs':'sofa','workshop':'xuong'}
 for old,new in image_names.items(): template=template.replace('assets/images/'+old+'.jpg','assets/images/design21/'+new+'.webp')

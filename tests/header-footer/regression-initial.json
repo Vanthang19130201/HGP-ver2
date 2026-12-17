@@ -1,0 +1,10 @@
+{
+  "results": [
+    {
+      "suite": "refinement_check.cjs",
+      "passed": false,
+      "elapsedMs": 149510
+    }
+  ],
+  "note": "Initial 1920px assertion checked four responsive images before replacement sources finished loading. No runtime/HTTP errors recorded. The shared QA helper now awaits image completion, preserving naturalWidth assertions for genuine failures; all eight widths are rerun."
+}

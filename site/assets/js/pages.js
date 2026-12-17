@@ -229,7 +229,7 @@
     const candidate=pageContext?new URL(pageContext.href).searchParams.get('context'):null;
     const contextual=['product','service','project'].includes(by.get(candidate)?.kind)?candidate:null;
     if(contextual&&by.has(contextual))contextCode=contextual;else if(!['scope','plan','review','download','estimate','contact'].includes(page))contextCode='';
-    const consultation=contextual?'tu-van/?context='+contextual:'tu-van/';$('.header-tools .consult').href=url(consultation);$('[data-mobile-consult]').href=url(consultation);
+    const consultation=contextual?'tu-van/?context='+contextual:'tu-van/';$('.header-tools .consult').href=url(consultation);$('[data-mobile-consult]').href=url(consultation);$('.footer-consult')?.setAttribute('href',url(consultation).href);
     activeNav();renderSummary();renderSaved();window.HGP?.syncSaved();arrangeCatalogFilters();
     if(page==='product'){const r=by.get($('.detail-photo').dataset.album);recentIds=[r.id,...recentIds.filter(id=>id!==r.id)].slice(0,6);writeRecent();renderRecent(r.id);$('[data-share]').hidden=false;}
     if(page==='scope'||page==='plan') {

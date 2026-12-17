@@ -1,5 +1,7 @@
 # Hoàng Gia Phát — Design 2.1 customer frontend
 
+Shared header/footer refinement: `site/assets/css/header-footer.css` styles the brand wordmark, balanced navigation and three-part contact footer; canonical footer HTML now lives directly in `templates/home.html`. Run `node tests/header_footer_check.cjs` for breakpoint visibility, header collisions, contact/Maps links and footer expansion in Chrome/WebKit. Fresh evidence is in `tests/header-footer/`; business contact values remain the latest supplied by the user.
+
 Current visual direction: match the customer-facing previews in `Hoang-Gia-Phat-Gui-Dev-2026-12-16.zip`. Shared styling is in `site/assets/css/reference-match.css`, bundled by the existing builder. This restores the centered desktop hero, separate mobile hero photograph, text navigation, rounded buttons/images, visible catalog choices and photo-first detail layout. Search, saves, sharing, recent history and local consultation remain available; no fullstack application was imported. The supplied expanded catalog layout supersedes Phase 6's closed mobile filter sheet geometry. User-deleted documentation is not restored.
 
 Fresh checks/screenshots are under `tests/zip-match/`: `node tests/zip_match_check.cjs`; set `$env:HGP_QA_DIR='tests/zip-match'` for the Phase 5 matrix/interaction/regression suites and `tests/phase6_check.cjs`. The latter detects the selected filter layout. These are Windows browser checks, not physical iOS testing or customer design approval.

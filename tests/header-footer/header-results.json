@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "name": "responsive disclosure 320",
+      "passed": true
+    },
+    {
+      "name": "responsive disclosure 375",
+      "passed": true
+    },
+    {
+      "name": "responsive disclosure 390",
+      "passed": true
+    },
+    {
+      "name": "responsive disclosure 768",
+      "passed": true
+    },
+    {
+      "name": "responsive disclosure 1024",
+      "passed": true
+    },
+    {
+      "name": "responsive disclosure 1280",
+      "passed": true
+    },
+    {
+      "name": "responsive disclosure 1440",
+      "passed": true
+    },
+    {
+      "name": "ArrowDown first row",
+      "passed": true
+    },
+    {
+      "name": "End contact row",
+      "passed": true
+    },
+    {
+      "name": "Home first row",
+      "passed": true
+    },
+    {
+      "name": "Escape trigger focus",
+      "passed": true
+    },
+    {
+      "name": "focus outside closes",
+      "passed": true
+    },
+    {
+      "name": "resize resets disclosure",
+      "passed": true
+    },
+    {
+      "name": "mobile Escape retains drawer",
+      "passed": true
+    },
+    {
+      "name": "reduced motion",
+      "passed": true
+    },
+    {
+      "name": "no browser errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}
