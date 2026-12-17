@@ -1,0 +1,376 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "name": "reference catalog uses visible grouped choices",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "reference choices combine to three samples",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "query room and material synchronized to URL",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "three individual condition chips",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "one chip removes only its condition",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "reset returns twelve samples",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "unaccented keyword matches two real samples",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "Back restores keyword results and scroll",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "Forward restores product",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "one image-opening action per product",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "Web Share receives a clean product URL",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "share falls back to copy and toast",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "denied clipboard has a selectable manual fallback",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "recent history contains at most six unique valid IDs",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "recent samples are visible with working links",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "clear recent history works",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "save feedback offers undo",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "undo reverses save",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "bulk deletion waits for confirmation",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "cancel keeps bookmarks",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "confirmed deletion reaches empty state",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "bulk undo restores bookmark and badge",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile consultation bar has current sample context",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile actions hide at footer",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "gallery suppresses mobile actions",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "header consultation preserves sample context",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "error is directly below first invalid field",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "editing preserves draft without PII storage",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "contact page has no floating sales actions",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "estimate required material error is inline",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "back-to-top is keyboard-focusable and returns to start",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "bookmark badge synchronizes across tabs",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "recent storage rejects invalid IDs and objects",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "desktop filters are inline",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "More guard survives internal touch at 360px panel width",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "long catalog query wraps without horizontal overflow",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "long global search query wraps without horizontal overflow",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "reference catalog uses visible grouped choices",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "reference choices combine to three samples",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "query room and material synchronized to URL",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "three individual condition chips",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "one chip removes only its condition",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "reset returns twelve samples",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "unaccented keyword matches two real samples",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "Back restores keyword results and scroll",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "Forward restores product",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "one image-opening action per product",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "Web Share receives a clean product URL",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "share falls back to copy and toast",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "denied clipboard has a selectable manual fallback",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "recent history contains at most six unique valid IDs",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "recent samples are visible with working links",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "clear recent history works",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "save feedback offers undo",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "undo reverses save",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "bulk deletion waits for confirmation",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "cancel keeps bookmarks",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "confirmed deletion reaches empty state",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "bulk undo restores bookmark and badge",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile consultation bar has current sample context",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile actions hide at footer",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "gallery suppresses mobile actions",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "header consultation preserves sample context",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "error is directly below first invalid field",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "editing preserves draft without PII storage",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "contact page has no floating sales actions",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "estimate required material error is inline",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "back-to-top is keyboard-focusable and returns to start",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "bookmark badge synchronizes across tabs",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "recent storage rejects invalid IDs and objects",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "desktop filters are inline",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "More guard survives internal touch at 360px panel width",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "long catalog query wraps without horizontal overflow",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "long global search query wraps without horizontal overflow",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "limits": "Windows Chrome/WebKit with mobile emulation; no physical virtual keyboard or Safari/iOS claim."
+}

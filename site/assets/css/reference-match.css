@@ -5,7 +5,9 @@ html { scrollbar-gutter:auto; }
 .wrap { width:min(1140px,calc(100% - 40px)); }
 /* Give interior photography more space while keeping three generous columns. */
 @media(min-width:1200px) {
- .wrap.collection,body[data-page=catalog] .page-main.wrap { width:min(1360px,calc(100% - 80px)); max-width:1360px; }
+ .wrap.collection,
+ body:is([data-page=catalog],[data-page=service],[data-page=project],[data-page=estimate]) .page-main.wrap,
+ body[data-page=listing] .page-main.wrap:has(>.grid-service,>.grid-project) { width:min(1360px,calc(100% - 80px)); max-width:1360px; }
 }
 h2 { font-size:36px; letter-spacing:normal; }
 h3 { font-size:23px; letter-spacing:normal; }
@@ -114,6 +116,16 @@ body[data-page=product] .detail-layout>.prose { padding-top:0; }
 .editorial-note { padding:20px; border:0; border-radius:14px; background:var(--panel); margin-block:20px; font-size:16px; line-height:1.5; }
 .note-label { font-size:15px; letter-spacing:normal; text-transform:none; margin-bottom:10px; }
 .actions { margin-top:20px; }
+.estimate-layout { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:clamp(32px,4vw,64px); align-items:start; }
+.estimate-layout #estimate-form,.estimate-layout #estimate-result { grid-column:1; grid-row:1; max-width:none; min-width:0; }
+.estimate-guide { grid-column:2; grid-row:1; min-width:0; }
+.estimate-guide img { width:100%; height:auto; aspect-ratio:3/2; border-radius:12px; }
+.estimate-guide figcaption { margin-top:10px; font-size:12px; }
+.estimate-guide h2 { font-size:27px; margin:24px 0 12px; }
+.estimate-guide>p { color:var(--muted); font-size:15px; line-height:1.8; }
+.estimate-guide .estimate-local-note { border-top:1px solid var(--line-soft); padding-top:16px; margin-top:20px; font-size:13px; }
+body[data-page=estimate] .page-intro>p { max-width:760px; }
+body[data-page=estimate]>.page-main>.journey-context { max-width:none; }
 .page-main input:not([type=checkbox]):not([type=radio]),.page-main textarea,.page-main select { border-radius:10px; min-height:46px; padding:11px 13px; }
 .choice { border-radius:32px; justify-content:center; background:#fff; }
 .choice:has(:checked) { background:var(--ink); color:#fff; }
@@ -190,6 +202,8 @@ body[data-page=catalog] [data-result-count] { margin:20px 0 18px; }
  .work-item { padding:15px; }
  .work-section { padding-block:30px; }
  .page-main { padding-block:30px 38px; }
+ .estimate-layout { grid-template-columns:1fr; gap:32px; }
+ .estimate-guide { grid-column:1; grid-row:2; }
  .page-intro h1,.detail-layout .page-intro h1 { font-size:31px; }
  .product-copy { display:block; }
  .product-copy>.page-intro { margin:0 0 24px; }
