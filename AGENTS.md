@@ -1,6 +1,12 @@
 # Hoàng Gia Phát project rules
 
-## Current refinement — Phase 5
+## Current refinement — Phase 6
+- Phase 6 builds on Phase 5; see docs/PHASE6-SUMMARY.md and tests/phase6/ for fresh evidence. Preserve earlier QA artifacts.
+- Keep the static frontend, verified palette, Inter/Lora, business information and both More pointer guards. Catalog filters move the same controls into a native mobile sheet; do not duplicate them.
+- Only valid sample IDs may persist in hgp.recentSamples.v1 (maximum six). Catalog q/room/wood may appear in URLs; consultation/contact details and free text must never enter URLs, storage or logs.
+- Retest Phase 5 regressions plus tests/phase6_check.cjs after related changes. Native OS sharing, physical mobile keyboards and Safari/iOS are not established by emulation.
+
+## Previous refinement — Phase 5
 - Follow docs/PHASE5-BRIEF.md. Keep the static customer-only scope and verified palette/local fonts. Phase 5 supersedes Phase 4's visual-refinement instructions.
 - Current audit/report and new evidence are in docs/PHASE5-VISUAL-AUDIT.md, docs/PHASE5-MASTER-UI-REPORT.md and tests/phase5/. Preserve baseline evidence; do not present it as a fresh run.
 - Shared typography/component conventions are in docs/DESIGN-SYSTEM.md. The builder reads actual WebP dimensions for srcset and intrinsic sizing.

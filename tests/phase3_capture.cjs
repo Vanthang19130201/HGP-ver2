@@ -2,8 +2,8 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 async function writeCapture(file,data){for(let attempt=0;;attempt++){try{fs.writeFileSync(file,data);return;}catch(error){if(attempt>=5)throw error;await new Promise(resolve=>setTimeout(resolve,200));}}}
 (async()=>{
- const b=await require('./cdp.cjs')(),E=b.evaluate,out=path.join(b.root,'tests/phase3'),states=JSON.parse(fs.readFileSync(path.join(b.root,'docs/design21-states.json'))),results=[];
- fs.mkdirSync(out,{recursive:true});
+ const b=await require('./cdp.cjs')(),E=b.evaluate,output=process.env.HGP_CAPTURE_DIR||'tests/phase3',out=path.join(b.root,output),states=JSON.parse(fs.readFileSync(path.join(b.root,'docs/design21-states.json'))),results=[];
+ const imageOut=process.env.HGP_CAPTURE_DIR?path.join(out,'states'):out;fs.mkdirSync(imageOut,{recursive:true});
  const brief={building:'office',scope:'each',service:'s1',areas:['area5','area2'],pieces:['piece4'],estimate:{area:85,material:'wood1',level:'complete',measures:[{code:'piece4',unit:'set',quantity:2}]}};
  const key=async(k,c,v)=>{await b.call('Input.dispatchKeyEvent',{type:'keyDown',key:k,code:c,windowsVirtualKeyCode:v});await b.call('Input.dispatchKeyEvent',{type:'keyUp',key:k,code:c,windowsVirtualKeyCode:v});};
  try {
@@ -33,8 +33,8 @@ async function writeCapture(file,data){for(let attempt=0;;attempt++){try{fs.writ
     await b.delay(70);await E('scrollTo({top:0,behavior:"instant"})');
     const check=await E(`(()=>{const k=${JSON.stringify(k)};return {heading:!!document.querySelector('h1')?.textContent.trim(),overflow:document.documentElement.scrollWidth>innerWidth,broken:[...document.images].filter(i=>i.getClientRects().length&&i.hasAttribute('src')&&!i.naturalWidth).length,menu:k!=='menu'||!!document.querySelector('[data-more-menu].is-open'),viewer:!/^photo\\d+$/.test(k)&&!k.startsWith('projZ')&&!k.startsWith('projN')&&!k.startsWith('projA')&&!/^projB/.test(k)||document.querySelector('#photo-viewer').open,confirm:k!=='confirm'||!document.querySelector('[data-contact-confirm]').hidden,sent:k!=='sent'||!document.querySelector('[data-contact-prepared]').hidden,cost:k!=='cost'||!document.querySelector('#estimate-result').hidden,slide:k!=='slide2'&&k!=='slide3'||document.querySelector('#slide-count').textContent.startsWith(k==='slide2'?'02':'03')}})()`);
     assert.ok(check.heading&&!check.overflow&&!check.broken&&check.menu&&check.viewer&&check.confirm&&check.sent&&check.cost&&check.slide,JSON.stringify({device,k,...check}));
-    const screenshot=await b.call('Page.captureScreenshot',{format:'jpeg',quality:84});const file=`${device}-${k}.jpg`;await writeCapture(path.join(out,file),Buffer.from(screenshot.data,'base64'));
-    results.push({state:k,device,width:w,height:h,url:await E('location.pathname+location.search'),checks:check,screenshot:'tests/phase3/'+file,status:'Verified'});
+    const screenshot=await b.call('Page.captureScreenshot',{format:'jpeg',quality:84});const file=`${device}-${k}.jpg`;await writeCapture(path.join(imageOut,file),Buffer.from(screenshot.data,'base64'));
+    results.push({state:k,device,width:w,height:h,url:await E('location.pathname+location.search'),checks:check,screenshot:output+(process.env.HGP_CAPTURE_DIR?'/states':'')+'/'+file,status:'Verified'});
    }
    console.log(device+': '+states.length+' mapped states captured and checked');
   }

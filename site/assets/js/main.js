@@ -46,11 +46,13 @@
   }
   function announce(text) { const status = $('#site-status'); if (status) status.textContent = text; }
   let feedbackTimer;
-  function showFeedback(text) {
+  function showFeedback(text, undo = null) {
     const toast = $('#save-feedback');
     if (!toast) return;
-    clearTimeout(feedbackTimer); toast.textContent = text; toast.classList.add('visible');
-    feedbackTimer = setTimeout(() => toast.classList.remove('visible'), 2400);
+    clearTimeout(feedbackTimer); toast.replaceChildren(el('span','',text)); toast.classList.add('visible');
+    if(undo){const button=action('Hoàn tác',{},'feedback-undo');button.addEventListener('click',()=>{undo();showFeedback('Đã hoàn tác.');announce('Đã hoàn tác.');safeFocus($('.saved-trigger'));},{once:true});toast.append(button);}
+    const resume=()=>{clearTimeout(feedbackTimer);feedbackTimer=setTimeout(()=>{if(!toast.contains(document.activeElement))toast.classList.remove('visible');},undo?8000:3200);};
+    toast.onpointerenter=toast.onfocusin=()=>clearTimeout(feedbackTimer);toast.onpointerleave=toast.onfocusout=resume;resume();
   }
   function lockScroll() { document.body.classList.toggle('scroll-locked', !!$('dialog[open]')); }
   function safeFocus(node) {
@@ -71,14 +73,19 @@
     },
     toggle(id) {
       if (!samples.has(id)) return;
+      const previous=[...this.ids];
       this.ids.has(id) ? this.ids.delete(id) : this.ids.add(id);
+      this.replace([...this.ids]);
+      const message = this.ids.has(id) ? 'Đã lưu mẫu nội thất.' : 'Đã bỏ lưu mẫu nội thất.';
+      announce(message);
+      showFeedback(message,()=>this.replace([...this.ids].filter(x=>x!==id).concat(previous.includes(id)?[id]:[])));
+    },
+    replace(ids) {
+      this.ids=new Set(ids.filter(id=>samples.has(id)));
       try { localStorage.setItem(this.key, JSON.stringify([...this.ids])); this.available = true; }
       catch { this.available = false; }
       this.sync();
       document.dispatchEvent(new Event('hgp:saved'));
-      const message = this.ids.has(id) ? 'Đã lưu mẫu nội thất.' : 'Đã bỏ lưu mẫu nội thất.';
-      announce(message);
-      showFeedback(message);
     },
     sync() {
       $$('[data-save]').forEach(button => {
@@ -281,6 +288,7 @@
         $('.hero-photo source')?.setAttribute('srcset',new URL(`assets/images/${wanted===0?'design21/hero-can-ho-mobile.webp':slides[wanted][0]}`,document.baseURI).href);
         image.src = new URL(`assets/images/${slides[wanted][0]}`,document.baseURI).href; image.alt = `${slides[wanted][1]} — ảnh minh họa`;
         shown=wanted;
+        root.dataset.slide=String(wanted);
         count.textContent = `0${wanted + 1} / 03`;
       } catch { if (token === version) { index = shown; announce('Chưa tải được ảnh. Vui lòng thử lại.'); } }
       finally { if (token === version) { root.removeAttribute('aria-busy'); image.classList.remove('loading'); } }
@@ -343,7 +351,9 @@
     refreshSaved: () => { SavedSamples.read(); SavedSamples.sync(); },
     savedIds: () => [...SavedSamples.ids],
     canPersistSaved: () => SavedSamples.available,
-    clearSaved: () => { SavedSamples.ids.clear(); try {localStorage.removeItem(SavedSamples.key);} catch {} SavedSamples.sync(); },
+    clearSaved: () => { const previous=[...SavedSamples.ids];SavedSamples.replace([]);announce('Đã xóa các mẫu đã lưu.');showFeedback('Đã xóa các mẫu đã lưu.',()=>SavedSamples.replace([...new Set([...SavedSamples.ids,...previous])])); },
+    notify: (message)=>{announce(message);showFeedback(message);},
+    sample: id=>samples.get(id),
     closeNavigation: () => { closeMoreMenu(); MobileNavigation.close(false); },
     mount: () => { HeroCarousel(); SampleCollection.render(); SavedSamples.sync(); }
   };

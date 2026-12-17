@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 process.env.PLAYWRIGHT_BROWSERS_PATH=path.resolve('.browser-check/webkit');
 const {webkit,devices}=require('../.browser-check/qa/node_modules/playwright');
-(async()=>{const dir=path.resolve('tests/phase5'),browser=await webkit.launch({headless:true}),checks=[],errors=[];try{
+(async()=>{const dir=path.resolve(process.env.HGP_QA_DIR||'tests/phase5'),browser=await webkit.launch({headless:true}),checks=[],errors=[];try{
  const context=await browser.newContext({...devices['iPhone 13'],deviceScaleFactor:1}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
  const ok=(name,value)=>{assert.ok(value,name);checks.push({name,passed:!!value});console.log(name+': '+!!value)};
  const routes=JSON.parse(fs.readFileSync('docs/frontend-routes.json'));

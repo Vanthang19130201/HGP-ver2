@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "name": "copy produces actual browser feedback",
+      "passed": true
+    },
+    {
+      "name": "local consultation makes no network write",
+      "passed": true
+    },
+    {
+      "name": "blocked storage keeps saves in memory and explains limitation",
+      "passed": true
+    },
+    {
+      "name": "unavailable image has retry control",
+      "passed": true
+    },
+    {
+      "name": "image retry actually reloads supplied asset",
+      "passed": true
+    },
+    {
+      "name": "client navigation to missing URL uses branded 404",
+      "passed": true
+    },
+    {
+      "name": "no unexpected errors in edge cases",
+      "passed": true
+    }
+  ],
+  "errors": [
+    "HTTP 404 http://localhost:8080/not-a-real-customer-page/"
+  ],
+  "expected": "One HTTP 404 from the deliberately missing client route. Image requests were deliberately blocked then retried."
+}

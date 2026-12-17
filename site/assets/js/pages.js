@@ -11,6 +11,7 @@
   // Freeze the base before pushState changes the document URL.
   $('base').href=root.href;
   const url = path => new URL(path,root);
+  history.scrollRestoration='manual';
   const normalize = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim();
   const text = (tag,value,cls) => { const n=document.createElement(tag); n.textContent=value; if(cls)n.className=cls; return n; };
   const buildings = {house:'Nhà ở',town:'Nhà phố',flat:'Căn hộ',office:'Văn phòng',other:'Công trình khác'};
@@ -38,15 +39,12 @@
   function saved() { if(window.HGP?.savedIds)return new Set(window.HGP.savedIds());try {const v=JSON.parse(localStorage.getItem('hgp.savedSamples.v1'));return new Set(Array.isArray(v)?v.filter(id=>products.some(p=>p.id===id)):[]);}catch{return new Set();} }
   const names = ids => ids.map(id=>by.get(id)?.title).filter(Boolean).join(', ');
   function summaryRows() {
-    return [['Loại công trình',buildings[brief.building]||'Chưa chọn'],['Phạm vi',scopes[brief.scope]||'Chưa chọn'],['Dịch vụ',by.get(brief.service)?.title||'Chưa chọn'],['Khu vực',names(brief.areas)||'Chưa chọn'],['Đồ nội thất',names(brief.pieces)||'Chưa chọn'],['Mẫu đã lưu',products.filter(p=>saved().has(p.id)).map(p=>p.title).join(', ')||'Chưa lưu mẫu']];
+    const rows=[['Loại công trình',buildings[brief.building]||'Chưa chọn'],['Phạm vi',scopes[brief.scope]||'Chưa chọn'],['Dịch vụ',by.get(brief.service)?.title||'Chưa chọn'],['Khu vực',names(brief.areas)||'Chưa chọn'],['Đồ nội thất',names(brief.pieces)||'Chưa chọn'],['Mẫu đã lưu',products.filter(p=>saved().has(p.id)).map(p=>p.title).join(', ')||'Chưa lưu mẫu']];
+    if(brief.estimate){if(brief.estimate.area)rows.push(['Diện tích công trình',brief.estimate.area+' m²']);rows.push(['Vật liệu',by.get(brief.estimate.material).title],['Mức hoàn thiện',levels[brief.estimate.level]]);brief.estimate.measures.forEach(m=>rows.push([by.get(m.code)?.title||'Phạm vi dự kiến',`${m.quantity} ${units[m.unit]}`]));}
+    return rows;
   }
   function summaryString() {
     const rows=summaryRows();
-    if(brief.estimate) {
-      if(brief.estimate.area)rows.push(['Diện tích công trình',brief.estimate.area+' m²']);
-      rows.push(['Vật liệu',by.get(brief.estimate.material).title],['Mức hoàn thiện',levels[brief.estimate.level]]);
-      brief.estimate.measures.forEach(m=>rows.push([by.get(m.code)?.title||'Phạm vi dự kiến',`${m.quantity} ${units[m.unit]}`]));
-    }
     if(note.trim()) rows.push(['Ghi chú',note.trim()]);
     if(by.has(contextCode))rows.push(['Nội dung quan tâm',by.get(contextCode).title]);
     return 'HOÀNG GIA PHÁT — BẢN TÓM TẮT NHU CẦU\n\n'+rows.map(([a,b])=>a+': '+b).join('\n\n')+'\n\nNội dung được chuẩn bị trên thiết bị, chưa gửi tới Hoàng Gia Phát. Chưa phải báo giá hay hợp đồng.';
@@ -63,7 +61,11 @@
     const n=$('[data-note-preview]');if(n)n.textContent=note?`Ghi chú: ${note}`:'Ghi chú chỉ giữ trong bộ nhớ khi di chuyển giữa các bước; tải lại trang sẽ xóa ghi chú.';
   }
   function selected(name) {return $$(`[name="${name}"]:checked`).map(x=>x.value);}
-  function error(form,message,node) { $$('[aria-invalid]',form).forEach(n=>{n.removeAttribute('aria-invalid');n.removeAttribute('aria-describedby');});const p=$('[data-error]',form);p.id='form-error';p.textContent=message;if(node){node.setAttribute('aria-invalid','true');node.setAttribute('aria-describedby',p.id);node.focus();} }
+  function error(form,message,node) {
+    $$('[aria-invalid]',form).forEach(n=>{n.removeAttribute('aria-invalid');n.removeAttribute('aria-describedby');});
+    const p=$('[data-error]',form);p.id='form-error';p.textContent=message;
+    if(node){(node.closest('.choice-grid')||node.closest('.consent')||node).after(p);node.setAttribute('aria-invalid','true');node.setAttribute('aria-describedby',p.id);node.focus();}
+  }
   function remember() {
     if($('#brief-note'))note=$('#brief-note').value;
     if($('#estimate-note'))note=$('#estimate-note').value;
@@ -78,17 +80,21 @@
     const target=new URL(destination,root);
     if(target.origin!==location.origin || !target.pathname.startsWith(root.pathname))return location.assign(target);
     if(location.protocol==='file:')return location.assign(target);
-    remember(); const token=++navigation;document.documentElement.setAttribute('aria-busy','true');
+    remember();
+    if(push)history.replaceState({...history.state,hgpScroll:scrollY},'',location.href);
+    const restored=push?0:Number(history.state?.hgpScroll)||0,focusCode=push?'':history.state?.hgpFocusCode;
+    const token=++navigation;document.documentElement.setAttribute('aria-busy','true');
     try {
       let response=await fetch(target.href,{credentials:'same-origin'});
       if(response.status===404)response=await fetch(url('404.html'),{credentials:'same-origin'});
       if(!response.ok)throw Error('Page unavailable');
       const parsed=new DOMParser().parseFromString(await response.text(),'text/html');
       const main=$('main',parsed);if(!main)throw Error('Invalid static page');if(token!==navigation)return;
-      window.HGP?.closeNavigation();closeViewer(false);
+      window.HGP?.closeNavigation();closeViewer(false);closeAuxiliaryDialogs();
       $('main').replaceWith(main);document.title=parsed.title;document.body.dataset.page=parsed.body.dataset.page;
-      if(push)history.pushState({},'',target);
-      window.HGP?.mount();mount();scrollTo({top:0,behavior:'instant'});$('h1')?.focus({preventScroll:true});
+      if(push)history.pushState({hgpScroll:0},'',target);
+      window.HGP?.mount();mount();
+      requestAnimationFrame(()=>{if(token!==navigation)return;scrollTo({top:restored,behavior:'instant'});const focus=focusCode&&by.has(focusCode)?$(`main [data-code="${focusCode}"] .card-image`):$('h1');focus?.focus({preventScroll:true});updateFloatingActions();});
     } catch { if(token===navigation){const p=$('#site-status');p.textContent='Chưa mở được trang. Kiểm tra kết nối và thử lại.';location.assign(target);} }
     finally {if(token===navigation)document.documentElement.removeAttribute('aria-busy');}
   }
@@ -96,7 +102,13 @@
     const room=$('[name="room"]')?.value||'', wood=$('[name="wood"]')?.value||'', query=normalize($('[name="sample-query"]')?.value||'').split(/\s+/).filter(Boolean);let count=0;
     $$('.editorial-card').forEach(card=>{const terms=card.dataset.terms.split(' '),r=by.get(card.dataset.code),hay=normalize([r.title,r.body,...terms.map(t=>by.get(t)?.title||'')].join(' '));card.hidden=!!((room&&!terms.includes(room))||(wood&&!terms.includes(wood))||!query.every(t=>hay.includes(t)));if(!card.hidden)count++;});
     $('[data-result-count]').textContent=count+' mẫu nội thất · Hình ảnh minh họa';$('[data-empty]').hidden=count>0;
-    const u=new URL(location.href);room?u.searchParams.set('room',room):u.searchParams.delete('room');wood?u.searchParams.set('wood',wood):u.searchParams.delete('wood');history.replaceState({},'',u);
+    const keyword=$('[name="sample-query"]').value.trim().slice(0,100),u=new URL(location.href);
+    for(const [name,value] of [['room',room],['wood',wood],['q',keyword]])value?u.searchParams.set(name,value):u.searchParams.delete(name);
+    history.replaceState({...history.state},'',u);
+    const chips=$('[data-filter-chips]');chips.replaceChildren();
+    for(const [name,value,label] of [['q',keyword,keyword],['room',room,by.get(room)?.title],['wood',wood,by.get(wood)?.title]])if(value){const chip=text('button',label+' ×','filter-chip');chip.type='button';chip.dataset.removeFilter=name;chip.setAttribute('aria-label','Bỏ điều kiện '+label);chips.append(chip);}
+    const number=Number(!!room)+Number(!!wood),badge=$('[data-filter-count]');badge.textContent=number;badge.hidden=!number;
+    $('[data-filter-apply]').textContent=`Xem ${count} mẫu nội thất`;
   }
   function renderSaved() {
     if(document.body.dataset.page!=='saved')return;
@@ -152,10 +164,73 @@
     if(update){const u=url(prepared?'tu-van/gui/':'tu-van/');if(confirm)u.searchParams.set('step','confirm');history.pushState({},'',u);}
     if(prepared)$('[data-contact-prepared]').focus();else if(confirm)$('[name="consent"]').focus();else if(update)$('#contact-name').focus();
   }
+
+  const dialogOrigins=new WeakMap();
+  function openAuxiliary(id,trigger) {
+    const dialog=$(id);if(!dialog||dialog.open)return;
+    window.HGP?.closeNavigation();dialogOrigins.set(dialog,trigger||document.activeElement);dialog.showModal();document.body.classList.add('scroll-locked');updateFloatingActions();
+  }
+  function closeAuxiliaryDialogs(){for(const id of ['#catalog-sheet','#saved-confirm','#share-link']){const dialog=$(id);if(dialog.open)dialog.close();}}
+  for(const id of ['#catalog-sheet','#saved-confirm','#share-link']) {
+    const dialog=$(id);
+    dialog.addEventListener('close',()=>{document.body.classList.toggle('scroll-locked',!!$('dialog[open]'));const origin=dialogOrigins.get(dialog);if(origin?.isConnected&&origin.getClientRects().length)origin.focus({preventScroll:true});updateFloatingActions();});
+    dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
+    dialog.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const nodes=$$('button:not([disabled]),input,a[href],select',dialog).filter(n=>n.getClientRects().length);if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1)?.focus();}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0]?.focus();}});
+  }
+  function arrangeCatalogFilters(){
+    if(document.body.dataset.page!=='catalog'){$('[data-filter-mount]').replaceChildren();return;}
+    const fields=$('.catalog-filter-fields'),mobile=matchMedia('(max-width:700px)').matches;
+    if(!mobile&&$('#catalog-sheet').open)$('#catalog-sheet').close();
+    (mobile?$('[data-filter-mount]'):$('[data-filter-inline]')).append(fields);$('[data-filter-open]').hidden=false;
+  }
+  matchMedia('(max-width:700px)').addEventListener('change',()=>{arrangeCatalogFilters();updateFloatingActions();});
+
+  const recentKey='hgp.recentSamples.v1';let recentIds=[];
+  function readRecent(){try{const raw=JSON.parse(localStorage.getItem(recentKey)||'[]');recentIds=Array.isArray(raw)?[...new Set(raw.filter(id=>typeof id==='string'&&products.some(p=>p.id===id)))].slice(0,6):[];if(JSON.stringify(raw)!==JSON.stringify(recentIds))localStorage.setItem(recentKey,JSON.stringify(recentIds));}catch{recentIds=[];try{localStorage.removeItem(recentKey);}catch{}}}
+  function writeRecent(){try{localStorage.setItem(recentKey,JSON.stringify(recentIds));}catch{}}
+  readRecent();
+  function renderRecent(current='') {
+    const section=$('[data-recent-section]');if(!section)return;
+    const grid=$('[data-recent-grid]'),items=recentIds.filter(id=>id!==current).map(id=>products.find(p=>p.id===id)).filter(Boolean);grid.replaceChildren();section.hidden=!items.length;
+    items.forEach(r=>{const card=document.createElement('article');card.className='editorial-card';card.dataset.code=r.code;
+      const frame=text('div','','card-image-wrap'),a=text('a','','card-image');a.href=url(r.url);const image=document.createElement('img'),sample=window.HGP?.sample(r.id);image.src=url('assets/images/design21/'+r.photos[0]+'.webp');image.alt=r.title+' — ảnh minh họa';image.width=sample?.width||1200;image.height=sample?.height||800;image.loading='lazy';a.append(image);
+      if(sample?.smallWidth){image.srcset=`${url('assets/images/design21/small/'+r.photos[0]+'.webp')} ${sample.smallWidth}w, ${image.src} ${sample.width}w`;image.sizes='(max-width:700px) calc(100vw - 32px), (max-width:1000px) 46vw, 30vw';}
+      const save=text('button','','icon-button bookmark');save.type='button';save.dataset.save=r.id;save.setAttribute('aria-label','Lưu '+r.title);save.innerHTML='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+      frame.append(a,save);const h=text('h3'),link=text('a',r.title);link.href=url(r.url);h.append(link);card.append(frame,text('p',r.terms.filter(t=>/^(room|wood)/.test(t)).map(t=>by.get(t)?.title).filter(Boolean).join(' · '),'card-meta'),h);grid.append(card);
+    });window.HGP?.syncSaved();
+  }
+  async function shareSample(code,trigger){
+    const r=by.get(code);if(r?.kind!=='product')return;const link=url(r.url).href;
+    if(navigator.share){try{await navigator.share({title:r.title+' — Hoàng Gia Phát',url:link});return;}catch(e){if(e.name==='AbortError')return;}}
+    try{await navigator.clipboard.writeText(link);window.HGP?.notify('Đã sao chép đường dẫn mẫu.');}
+    catch{$('#share-url').value=link;openAuxiliary('#share-link',trigger);$('#share-url').select();}
+  }
+
+  const exploration=new Set(['home','catalog','listing','product','service','project','article','materials','process','search','saved']);
+  let floatingFrame=false;
+  function updateFloatingActions(){
+    floatingFrame=false;const mobile=matchMedia('(max-width:700px)').matches,blocked=!!$('dialog[open]')||!!document.activeElement?.matches('input,textarea,select,[contenteditable="true"]')||(window.visualViewport&&innerHeight-visualViewport.height>120);
+    const footer=$('footer').getBoundingClientRect(),cta=$('main .hero-cta,main .product-copy .actions .primary,main .actions a.primary')||$('main .page-intro');
+    const past=cta&&cta.getBoundingClientRect().bottom<$('.site-header').getBoundingClientRect().bottom;
+    const visible=!!(mobile&&exploration.has(document.body.dataset.page)&&past&&!blocked&&footer.top>innerHeight+16);
+    $('#mobile-actions').hidden=!visible;document.body.classList.toggle('mobile-actions-visible',visible);
+    $('#back-to-top').hidden=!!(scrollY<innerHeight*1.6||blocked||footer.top<innerHeight);
+  }
+  function scheduleFloating(){if(!floatingFrame){floatingFrame=true;requestAnimationFrame(updateFloatingActions);}}
+  addEventListener('scroll',scheduleFloating,{passive:true});addEventListener('resize',scheduleFloating);window.visualViewport?.addEventListener('resize',scheduleFloating);
+  document.addEventListener('focusin',scheduleFloating);document.addEventListener('focusout',scheduleFloating);
+  new MutationObserver(scheduleFloating).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
+
   function mount() {
     const page=document.body.dataset.page;
     const context=new URL(location.href).searchParams.get('context');if(by.has(context)&&['product','project','service'].includes(by.get(context).kind))contextCode=context;
-    activeNav();renderSummary();renderSaved();window.HGP?.syncSaved();
+    const pageContext=$('main a[href*="tu-van/?context="]');
+    const candidate=pageContext?new URL(pageContext.href).searchParams.get('context'):null;
+    const contextual=['product','service','project'].includes(by.get(candidate)?.kind)?candidate:null;
+    if(contextual&&by.has(contextual))contextCode=contextual;else if(!['scope','plan','review','download','estimate','contact'].includes(page))contextCode='';
+    const consultation=contextual?'tu-van/?context='+contextual:'tu-van/';$('.header-tools .consult').href=url(consultation);$('[data-mobile-consult]').href=url(consultation);
+    activeNav();renderSummary();renderSaved();window.HGP?.syncSaved();arrangeCatalogFilters();
+    if(page==='product'){const r=by.get($('.detail-photo').dataset.album);recentIds=[r.id,...recentIds.filter(id=>id!==r.id)].slice(0,6);writeRecent();renderRecent(r.id);$('[data-share]').hidden=false;}
     if(page==='scope'||page==='plan') {
       const query=new URL(location.href),service=query.searchParams.get('service'),sample=query.searchParams.get('sample'),area=query.searchParams.get('area');
       if(by.get(service)?.kind==='service')brief.service=service;
@@ -165,7 +240,7 @@
       for(const key of ['building','scope','service','areas','pieces']) $$(`[name="${key}"]`).forEach(n=>n.checked=Array.isArray(brief[key])?brief[key].includes(n.value):brief[key]===n.value);
       if($('#brief-note'))$('#brief-note').value=note;
     }
-    if(page==='catalog'){const q=new URL(location.href).searchParams;for(const name of ['room','wood'])if(by.has(q.get(name)))$(`[name="${name}"]`).value=q.get(name);filterCatalog();}
+    if(page==='catalog'){const q=new URL(location.href).searchParams;for(const name of ['room','wood'])if(by.has(q.get(name)))$(`[name="${name}"]`).value=q.get(name);$('[name="sample-query"]').value=(q.get('q')||'').slice(0,100);filterCatalog();}
     if(page==='search'){$('#query').value=new URL(location.href).searchParams.get('q')?.slice(0,100)||'';search();}
     if(page==='estimate'){
       measureFields();
@@ -183,6 +258,7 @@
     }
     const photo=new URL(location.href).searchParams.get('photo');
     if(photo!==null){const code=$('[data-album]')?.dataset.album;if(code)openViewer(code,Number(photo),null,false);}
+    updateFloatingActions();
   }
 
   // Native modal, real-sized image zoom/pan and horizontal swipe album navigation.
@@ -227,11 +303,15 @@
       brief.areas=areas;brief.pieces=pieces;note=$('#brief-note').value;persist();navigate(url('nhu-cau/tom-tat/'));
     } else if(form.id==='estimate-form'){
       const v=Object.fromEntries(new FormData(form)),measures=[];
+      const area=$('[name="area"]');if(area.validity.badInput||(area.value&&!area.validity.valid))return error(form,'Nhập diện tích từ 1 đến 100.000 m², tối đa một chữ số thập phân.',area);
+      if(!v.material)return error(form,'Chọn vật liệu bạn muốn trao đổi.',$('#material'));
       for(const row of $$('[data-measure]')){
         const unit=$('select',row),quantity=$('input',row);
+        if(quantity.validity.badInput||(quantity.value&&!quantity.validity.valid))return error(form,'Nhập khối lượng từ 0,1 đến 100.000, tối đa một chữ số thập phân.',quantity);
         if(quantity.value&&!unit.value)return error(form,'Chọn đơn vị đo cho hạng mục đã nhập khối lượng.',unit);
         if(quantity.value)measures.push({code:row.dataset.measure,unit:unit.value,quantity:Number(quantity.value)});
       }
+      if(!v.area&&!measures.length)return error(form,'Nhập diện tích hoặc khối lượng của ít nhất một hạng mục.',area);
       note=$('#estimate-note')?.value||note;
       brief.estimate={area:v.area?Number(v.area):null,material:v.material,level:v.level,measures};persist();
       if(!brief.estimate)return error(form,'Kiểm tra diện tích và vật liệu.',$('[name="area"]'));
@@ -251,7 +331,7 @@
       const u=url('tim-kiem/');const q=$('#query').value.trim().slice(0,100);if(q)u.searchParams.set('q',q);history.pushState({},'',u);search();
     }
   });
-  document.addEventListener('change',e=>{if(e.target.closest('#catalog-filters'))filterCatalog();if(['areas','pieces'].includes(e.target.name)){brief[e.target.name]=selected(e.target.name);persist();}if(['building','scope','service'].includes(e.target.name)&&e.target.closest('#scope-form')){brief[e.target.name]=e.target.value;persist();}});
+  document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&(e.target.closest('#catalog-filters')||e.target.getAttribute('form')==='catalog-filters'))filterCatalog();if(['areas','pieces'].includes(e.target.name)){brief[e.target.name]=selected(e.target.name);persist();}if(['building','scope','service'].includes(e.target.name)&&e.target.closest('#scope-form')){brief[e.target.name]=e.target.value;persist();}});
   document.addEventListener('input',e=>{
     if(e.target.id==='query')search();
     if(e.target.name==='sample-query')filterCatalog();
@@ -269,16 +349,25 @@
   document.addEventListener('storage',()=>{renderSaved();renderSummary();});
   document.addEventListener('click',async e=>{
     const button=e.target.closest('button');
-    if(button?.hasAttribute('data-clear-filters')){$('#catalog-filters').reset();filterCatalog();}
+    if(button?.hasAttribute('data-clear-filters')){$('#catalog-filters').reset();for(const name of ['room','wood','sample-query'])$(`[name="${name}"]`).value='';filterCatalog();}
+    if(button?.hasAttribute('data-filter-open'))openAuxiliary('#catalog-sheet',button);
+    if(button?.matches('[data-filter-close],[data-filter-apply]'))$('#catalog-sheet').close();
+    if(button?.hasAttribute('data-remove-filter')){const name=button.dataset.removeFilter;$(`[name="${name==='q'?'sample-query':name}"]`).value='';filterCatalog();($('[data-remove-filter]')||(matchMedia('(max-width:700px)').matches?$('[data-filter-open]'):$('[name="sample-query"]')))?.focus({preventScroll:true});}
     if(button?.hasAttribute('data-clear-search')){$('#query').value='';search();const u=url('tim-kiem/');history.replaceState({},'',u);$('#query').focus();}
     if(button?.hasAttribute('data-search-suggestion')){$('#query').value=button.dataset.searchSuggestion;search();$('#query').focus();}
-    if(button?.hasAttribute('data-clear-saved')){window.HGP?.clearSaved();renderSaved();}
+    if(button?.hasAttribute('data-clear-saved'))openAuxiliary('#saved-confirm',button);
+    if(button?.hasAttribute('data-saved-cancel'))$('#saved-confirm').close();
+    if(button?.hasAttribute('data-saved-confirm')){window.HGP?.clearSaved();renderSaved();$('#saved-confirm').close();queueMicrotask(()=>$('[data-empty] a')?.focus({preventScroll:true}));}
+    if(button?.hasAttribute('data-share'))shareSample(button.dataset.share,button);
+    if(button?.hasAttribute('data-share-close'))$('#share-link').close();
+    if(button?.hasAttribute('data-clear-recent')){recentIds=[];writeRecent();renderRecent();$('main h1')?.focus({preventScroll:true});window.HGP?.notify('Đã xóa lịch sử xem mẫu.');}
+    if(button?.hasAttribute('data-top-button')){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});$('main h1')?.focus({preventScroll:true});}
     if(button?.hasAttribute('data-reset-brief')){brief=blank();note='';persist();mount();}
     if(button?.hasAttribute('data-download')){const blob=new Blob(['\ufeff'+summaryString()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hoang-gia-phat-nhu-cau.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);const status=$('[data-download-status]');if(status)status.textContent='Tệp tóm tắt đã được tạo. Trình duyệt sẽ xử lý việc tải về thiết bị.';}
     if(button?.hasAttribute('data-edit-estimate')){$('#estimate-form').hidden=false;$('#estimate-result').hidden=true;const u=new URL(location.href);u.searchParams.delete('result');history.pushState({},'',u);$('#area').focus();}
     if(button?.hasAttribute('data-contact-back'))renderContact('edit');
     if(button?.hasAttribute('data-contact-restart')){contact={name:'',phone:'',message:''};$('#contact-form').reset();renderContact('edit');$('#contact-name').focus();}
-    if(button?.hasAttribute('data-copy-contact')){try{await navigator.clipboard.writeText(contactText());$('[data-copy-status]').textContent='Đã sao chép. Bạn có thể dán vào kênh liên hệ đã chọn.';}catch{$('[data-copy-status]').textContent='Trình duyệt chưa cho phép sao chép. Chọn “Chỉnh sửa” để xem và sao chép nội dung bằng tay.';}}
+    if(button?.hasAttribute('data-copy-contact')){try{await navigator.clipboard.writeText(contactText());$('[data-copy-status]').textContent='Đã sao chép. Bạn có thể dán vào kênh liên hệ đã chọn.';window.HGP?.notify('Đã sao chép nội dung tư vấn.');}catch{$('[data-copy-status]').textContent='Trình duyệt chưa cho phép sao chép. Chọn “Chỉnh sửa” để xem và sao chép nội dung bằng tay.';}}
     if(button?.hasAttribute('data-photo'))openViewer(button.dataset.album,Number(button.dataset.photo),button);
     if(button?.hasAttribute('data-photo-prev'))nextPhoto(-1);
     if(button?.hasAttribute('data-photo-next'))nextPhoto(1);
@@ -291,6 +380,7 @@
     if(dest.origin!==location.origin||!dest.pathname.startsWith(root.pathname)||!['http:','https:'].includes(dest.protocol))return;
     if(dest.pathname===location.pathname&&dest.hash){let target;try{target=document.getElementById(decodeURIComponent(dest.hash.slice(1)));}catch{}if(target){e.preventDefault();target.scrollIntoView();if(a.classList.contains('skip')){target.tabIndex=-1;target.focus({preventScroll:true});}return;}}
     if(dest.pathname.includes('/assets/'))return;
+    const card=a.closest('[data-code]');if(card&&by.has(card.dataset.code))history.replaceState({...history.state,hgpFocusCode:card.dataset.code},'',location.href);
     e.preventDefault();navigate(dest);
   });
   addEventListener('popstate',()=>{
@@ -301,6 +391,8 @@
   });
   addEventListener('pagehide',()=>{contact={name:'',phone:'',message:''};note='';$('#contact-form')?.reset();if($('.contact-preview'))$('.contact-preview').textContent='';if($('#brief-note'))$('#brief-note').value='';});
   addEventListener('pageshow',e=>{if(e.persisted)mount();});
+  addEventListener('storage',e=>{if(e.key===recentKey||e.key===null){readRecent();renderRecent(by.get($('.detail-photo')?.dataset.album)?.id);}});
   mount();
+  if(history.state?.hgpScroll)requestAnimationFrame(()=>scrollTo({top:history.state.hgpScroll,behavior:'instant'}));
   $$('img[src]').filter(i=>i.complete&&!i.naturalWidth).forEach(i=>i.dispatchEvent(new Event('error')));
 })();
