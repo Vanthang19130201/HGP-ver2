@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 process.env.PLAYWRIGHT_BROWSERS_PATH=path.resolve('.browser-check/webkit');
 const {chromium,webkit}=require('../.browser-check/qa/node_modules/playwright');
-const out='tests/header-footer',company=JSON.parse(fs.readFileSync('site/assets/data/design21.json','utf8')).find(r=>r.code==='company').fields;
+const out=process.env.HGP_QA_DIR||'tests/header-footer',company=JSON.parse(fs.readFileSync('site/assets/data/design21.json','utf8')).find(r=>r.code==='company').fields;
 (async()=>{const checks=[],errors=[];fs.mkdirSync(out+'/after',{recursive:true});try{for(const engine of ['Chrome','WebKit']){
  const browser=await(engine==='Chrome'?chromium.launch({executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:true}):webkit.launch());
  try{const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));await page.emulateMedia({reducedMotion:'reduce'});
