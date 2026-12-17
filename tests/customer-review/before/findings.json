@@ -1,0 +1,392 @@
+[
+  {
+    "key": "home",
+    "width": 390,
+    "h1": "Thiết kế, sản xuất và thi công nội thất",
+    "overflow": false,
+    "height": 6173,
+    "headings": [
+      "Mẫu nội thất",
+      "Hạng mục nhận làm",
+      "Từ bản vẽ đến từng món đồ",
+      "Dự án tham khảo",
+      "Kiến thức nội thất",
+      "Bạn muốn bắt đầu từ đâu?"
+    ],
+    "actions": [
+      "Xem mẫu nội thất",
+      "‹",
+      "›",
+      "Xem tất cả →",
+      "Phòng khách",
+      "Phòng bếp",
+      "Phòng ngủ",
+      "Chọn hạng mục",
+      "Tủ trang trí liền vách",
+      "Bếp đảo vân gỗ dọc",
+      "Phòng ngủ gỗ óc chó",
+      "Phòng ngủ↗Giường, tủ áo",
+      "Phòng bếp↗Tủ bếp, đảo bếp",
+      "Phòng khách↗Kệ tivi, tủ trang trí",
+      "Phòng tắm↗Tủ gương, tủ lavabo",
+      "Vách ngăn↗Chia không gian",
+      "Văn phòng↗Bàn, tủ hồ sơ",
+      "Phòng trà↗Bàn trà, kệ trưng bày",
+      "Chọn nhiều mục↗Xem tất cả lựa chọn",
+      "Thiết kế nội thất",
+      "Sản xuất nội thất",
+      "Thi công và lắp đặt",
+      "Nội thất trọn gói",
+      "Nội thất theo yêu cầu",
+      "Quy trình làm việc →"
+    ]
+  },
+  {
+    "key": "catalog",
+    "width": 390,
+    "h1": "Mẫu nội thất",
+    "overflow": false,
+    "height": 5361,
+    "headings": [
+      "Tủ trang trí liền vách",
+      "Bếp đảo vân gỗ dọc",
+      "Phòng ngủ gỗ óc chó",
+      "Phòng khách gỗ sồi",
+      "Tủ bếp gỗ sồi sáng màu",
+      "Tủ áo kịch trần",
+      "Phòng khách nâu ấm",
+      "Tủ bếp liền phòng ăn",
+      "Bàn trà và kệ tivi thấp",
+      "Vách tivi kết hợp kệ mở",
+      "Tủ bếp cạnh vườn",
+      "Sofa tay gỗ bo cong",
+      "Chưa có mẫu phù hợp"
+    ],
+    "actions": [
+      "Tất cả",
+      "Phòng khách",
+      "Phòng bếp",
+      "Phòng ngủ",
+      "Tất cả",
+      "Gỗ óc chó",
+      "Gỗ sồi",
+      "Gỗ công nghiệp",
+      "Xóa bộ lọc",
+      "Mẫu đã lưu",
+      "Chọn hạng mục",
+      "Tủ trang trí liền vách",
+      "Bếp đảo vân gỗ dọc",
+      "Phòng ngủ gỗ óc chó",
+      "Phòng khách gỗ sồi",
+      "Tủ bếp gỗ sồi sáng màu",
+      "Tủ áo kịch trần",
+      "Phòng khách nâu ấm",
+      "Tủ bếp liền phòng ăn",
+      "Bàn trà và kệ tivi thấp",
+      "Vách tivi kết hợp kệ mở",
+      "Tủ bếp cạnh vườn",
+      "Sofa tay gỗ bo cong"
+    ]
+  },
+  {
+    "key": "detail",
+    "width": 390,
+    "h1": "Tủ trang trí liền vách",
+    "overflow": false,
+    "height": 2888,
+    "headings": [
+      "Cùng chất liệu, khác góc nhìn",
+      "Phòng khách nâu ấm",
+      "Sofa tay gỗ bo cong",
+      "Phòng khách gỗ sồi",
+      "Mẫu vừa xem"
+    ],
+    "actions": [
+      "← Mẫu nội thất",
+      "Mẫu đã lưu",
+      "Xem ảnh ↗",
+      "Lưu mẫu",
+      "Chia sẻ ↗",
+      "Chọn hạng mục này",
+      "Yêu cầu tư vấn",
+      "Phòng khách nâu ấm",
+      "Sofa tay gỗ bo cong",
+      "Phòng khách gỗ sồi"
+    ]
+  },
+  {
+    "key": "services",
+    "width": 390,
+    "h1": "Dịch vụ nội thất",
+    "overflow": false,
+    "height": 2919,
+    "headings": [
+      "Thiết kế nội thất",
+      "Sản xuất nội thất",
+      "Thi công và lắp đặt",
+      "Nội thất trọn gói",
+      "Nội thất theo yêu cầu"
+    ],
+    "actions": [
+      "Thiết kế nội thất",
+      "Sản xuất nội thất",
+      "Thi công và lắp đặt",
+      "Nội thất trọn gói",
+      "Nội thất theo yêu cầu"
+    ]
+  },
+  {
+    "key": "estimate",
+    "width": 390,
+    "h1": "Chuẩn bị cho một dự toán rõ ràng",
+    "overflow": false,
+    "height": 2427,
+    "headings": [
+      "Từ ý tưởng đến thông số rõ ràng",
+      "Thông số để trao đổi dự toán"
+    ],
+    "actions": [
+      "Sửa công trình & phạm vi ↗",
+      "Sửa khu vực & đồ nội thất ↗",
+      "Xem thông số đã chuẩn bị →",
+      "Sửa nhu cầu"
+    ]
+  },
+  {
+    "key": "contact",
+    "width": 390,
+    "h1": "Cùng trao đổi về không gian của bạn",
+    "overflow": false,
+    "height": 1633,
+    "headings": [
+      "Kiểm tra yêu cầu",
+      "Nội dung đã được chuẩn bị"
+    ],
+    "actions": [
+      "Sửa công trình & phạm vi ↗",
+      "Sửa khu vực & đồ nội thất ↗",
+      "Kiểm tra nội dung →"
+    ]
+  },
+  {
+    "key": "saved",
+    "width": 390,
+    "h1": "Những mẫu bạn muốn giữ lại",
+    "overflow": false,
+    "height": 1357,
+    "headings": [
+      "Tủ trang trí liền vách",
+      "Bếp đảo vân gỗ dọc",
+      "Phòng ngủ gỗ óc chó",
+      "Phòng khách gỗ sồi",
+      "Tủ bếp gỗ sồi sáng màu",
+      "Tủ áo kịch trần",
+      "Phòng khách nâu ấm",
+      "Tủ bếp liền phòng ăn",
+      "Bàn trà và kệ tivi thấp",
+      "Vách tivi kết hợp kệ mở",
+      "Tủ bếp cạnh vườn",
+      "Sofa tay gỗ bo cong",
+      "Bộ sưu tập đang chờ ý tưởng đầu tiên"
+    ],
+    "actions": [
+      "Khám phá mẫu nội thất",
+      "Chọn nhu cầu"
+    ]
+  },
+  {
+    "key": "home",
+    "width": 1440,
+    "h1": "Thiết kế, sản xuất và thi công nội thất",
+    "overflow": false,
+    "height": 4392,
+    "headings": [
+      "Mẫu nội thất",
+      "Hạng mục nhận làm",
+      "Từ bản vẽ đến từng món đồ",
+      "Dự án tham khảo",
+      "Kiến thức nội thất",
+      "Bạn muốn bắt đầu từ đâu?"
+    ],
+    "actions": [
+      "Xem mẫu nội thất",
+      "‹",
+      "›",
+      "Xem tất cả →",
+      "Phòng khách",
+      "Phòng bếp",
+      "Phòng ngủ",
+      "Chọn hạng mục",
+      "Tủ trang trí liền vách",
+      "Bếp đảo vân gỗ dọc",
+      "Phòng ngủ gỗ óc chó",
+      "Phòng ngủ↗Giường, tủ áo",
+      "Phòng bếp↗Tủ bếp, đảo bếp",
+      "Phòng khách↗Kệ tivi, tủ trang trí",
+      "Phòng tắm↗Tủ gương, tủ lavabo",
+      "Vách ngăn↗Chia không gian",
+      "Văn phòng↗Bàn, tủ hồ sơ",
+      "Phòng trà↗Bàn trà, kệ trưng bày",
+      "Chọn nhiều mục↗Xem tất cả lựa chọn",
+      "Thiết kế nội thất",
+      "Sản xuất nội thất",
+      "Thi công và lắp đặt",
+      "Nội thất trọn gói",
+      "Nội thất theo yêu cầu",
+      "Quy trình làm việc →"
+    ]
+  },
+  {
+    "key": "catalog",
+    "width": 1440,
+    "h1": "Mẫu nội thất",
+    "overflow": false,
+    "height": 2536,
+    "headings": [
+      "Tủ trang trí liền vách",
+      "Bếp đảo vân gỗ dọc",
+      "Phòng ngủ gỗ óc chó",
+      "Phòng khách gỗ sồi",
+      "Tủ bếp gỗ sồi sáng màu",
+      "Tủ áo kịch trần",
+      "Phòng khách nâu ấm",
+      "Tủ bếp liền phòng ăn",
+      "Bàn trà và kệ tivi thấp",
+      "Vách tivi kết hợp kệ mở",
+      "Tủ bếp cạnh vườn",
+      "Sofa tay gỗ bo cong",
+      "Chưa có mẫu phù hợp"
+    ],
+    "actions": [
+      "Tất cả",
+      "Phòng khách",
+      "Phòng bếp",
+      "Phòng ngủ",
+      "Tất cả",
+      "Gỗ óc chó",
+      "Gỗ sồi",
+      "Gỗ công nghiệp",
+      "Xóa bộ lọc",
+      "Mẫu đã lưu",
+      "Chọn hạng mục",
+      "Tủ trang trí liền vách",
+      "Bếp đảo vân gỗ dọc",
+      "Phòng ngủ gỗ óc chó",
+      "Phòng khách gỗ sồi",
+      "Tủ bếp gỗ sồi sáng màu",
+      "Tủ áo kịch trần",
+      "Phòng khách nâu ấm",
+      "Tủ bếp liền phòng ăn",
+      "Bàn trà và kệ tivi thấp",
+      "Vách tivi kết hợp kệ mở",
+      "Tủ bếp cạnh vườn",
+      "Sofa tay gỗ bo cong"
+    ]
+  },
+  {
+    "key": "detail",
+    "width": 1440,
+    "h1": "Tủ trang trí liền vách",
+    "overflow": false,
+    "height": 1621,
+    "headings": [
+      "Cùng chất liệu, khác góc nhìn",
+      "Phòng khách nâu ấm",
+      "Sofa tay gỗ bo cong",
+      "Phòng khách gỗ sồi",
+      "Mẫu vừa xem"
+    ],
+    "actions": [
+      "← Mẫu nội thất",
+      "Mẫu đã lưu",
+      "Xem ảnh ↗",
+      "Lưu mẫu",
+      "Chia sẻ ↗",
+      "Chọn hạng mục này",
+      "Yêu cầu tư vấn",
+      "Phòng khách nâu ấm",
+      "Sofa tay gỗ bo cong",
+      "Phòng khách gỗ sồi"
+    ]
+  },
+  {
+    "key": "services",
+    "width": 1440,
+    "h1": "Dịch vụ nội thất",
+    "overflow": false,
+    "height": 1614,
+    "headings": [
+      "Thiết kế nội thất",
+      "Sản xuất nội thất",
+      "Thi công và lắp đặt",
+      "Nội thất trọn gói",
+      "Nội thất theo yêu cầu"
+    ],
+    "actions": [
+      "Thiết kế nội thất",
+      "Sản xuất nội thất",
+      "Thi công và lắp đặt",
+      "Nội thất trọn gói",
+      "Nội thất theo yêu cầu"
+    ]
+  },
+  {
+    "key": "estimate",
+    "width": 1440,
+    "h1": "Chuẩn bị cho một dự toán rõ ràng",
+    "overflow": false,
+    "height": 1527,
+    "headings": [
+      "Từ ý tưởng đến thông số rõ ràng",
+      "Thông số để trao đổi dự toán"
+    ],
+    "actions": [
+      "Sửa công trình & phạm vi ↗",
+      "Sửa khu vực & đồ nội thất ↗",
+      "Xem thông số đã chuẩn bị →",
+      "Sửa nhu cầu"
+    ]
+  },
+  {
+    "key": "contact",
+    "width": 1440,
+    "h1": "Cùng trao đổi về không gian của bạn",
+    "overflow": false,
+    "height": 1185,
+    "headings": [
+      "Kiểm tra yêu cầu",
+      "Nội dung đã được chuẩn bị"
+    ],
+    "actions": [
+      "Sửa công trình & phạm vi ↗",
+      "Sửa khu vực & đồ nội thất ↗",
+      "Kiểm tra nội dung →"
+    ]
+  },
+  {
+    "key": "saved",
+    "width": 1440,
+    "h1": "Những mẫu bạn muốn giữ lại",
+    "overflow": false,
+    "height": 998,
+    "headings": [
+      "Tủ trang trí liền vách",
+      "Bếp đảo vân gỗ dọc",
+      "Phòng ngủ gỗ óc chó",
+      "Phòng khách gỗ sồi",
+      "Tủ bếp gỗ sồi sáng màu",
+      "Tủ áo kịch trần",
+      "Phòng khách nâu ấm",
+      "Tủ bếp liền phòng ăn",
+      "Bàn trà và kệ tivi thấp",
+      "Vách tivi kết hợp kệ mở",
+      "Tủ bếp cạnh vườn",
+      "Sofa tay gỗ bo cong",
+      "Bộ sưu tập đang chờ ý tưởng đầu tiên"
+    ],
+    "actions": [
+      "Khám phá mẫu nội thất",
+      "Chọn nhu cầu"
+    ]
+  }
+]

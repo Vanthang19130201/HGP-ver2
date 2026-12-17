@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  document.documentElement.classList.add('js');
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const source = $('#hgp-data');
@@ -309,6 +310,26 @@
   HeroCarousel();
 
   // SampleCollection and CMS-ready cards share the same embedded JSON data.
+  function updateHomeRail() {
+    const grid=$('#sample-grid'),controls=$('[data-home-rail]');if(!grid||!controls)return;
+    const cards=$$('.sample-card:not([hidden])',grid),mobile=matchMedia('(max-width:700px)').matches;
+    controls.hidden=!mobile||cards.length<2;
+    if(!cards.length)return;
+    const index=cards.reduce((best,card,i)=>Math.abs(card.offsetLeft-grid.offsetLeft-grid.scrollLeft)<Math.abs(cards[best].offsetLeft-grid.offsetLeft-grid.scrollLeft)?i:best,0);
+    $('[data-rail-count]').textContent=`${index+1} / ${cards.length}`;
+    $('[data-rail-step="-1"]').disabled=index===0;$('[data-rail-step="1"]').disabled=index===cards.length-1;
+  }
+  function mountHomeDiscovery() {
+    const grid=$('#sample-grid');if(grid&&!grid.dataset.railBound){grid.dataset.railBound='true';grid.addEventListener('scroll',()=>requestAnimationFrame(updateHomeRail),{passive:true});}
+    const button=$('[data-work-toggle]');if(button){const mobile=matchMedia('(max-width:700px)').matches,expanded=button.getAttribute('aria-expanded')==='true';button.hidden=!mobile;$$('#work-grid .work-item').forEach((n,i)=>n.hidden=mobile&&!expanded&&i>3);}
+    updateHomeRail();
+  }
+  addEventListener('resize',mountHomeDiscovery);
+  document.addEventListener('click',event=>{
+    const step=event.target.closest('[data-rail-step]');
+    if(step){const grid=$('#sample-grid'),cards=$$('.sample-card:not([hidden])',grid),current=cards.findIndex(card=>Math.abs(card.offsetLeft-grid.offsetLeft-grid.scrollLeft)<card.clientWidth/2),next=Math.max(0,Math.min(cards.length-1,Math.max(0,current)+Number(step.dataset.railStep)));if(cards[next])grid.scrollTo({left:cards[next].offsetLeft-grid.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});}
+    const button=event.target.closest('[data-work-toggle]');if(button){const expanded=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(expanded));button.replaceChildren(document.createTextNode(expanded?'Thu gọn hạng mục −':'Xem thêm hạng mục +'));mountHomeDiscovery();}
+  });
   const SampleCollection = {
     filter: 'all',
     render() {
@@ -333,6 +354,7 @@
       if (!visible.length) grid.append(el('p','empty-state','Chưa có mẫu thuộc nhóm này. Hãy chọn Tất cả để xem lại.'));
       $('#collection-count').textContent = `${visible.length} mẫu nội thất · Hình ảnh minh họa`;
       $$('[data-filter]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.filter===this.filter)));
+      grid.scrollLeft=0;mountHomeDiscovery();
       SavedSamples.sync();
     }
   };

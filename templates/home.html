@@ -25,7 +25,7 @@
 <a href="#mau-noi-that">Mẫu nội thất</a>
 <a href="#dich-vu">Dịch vụ</a>
 <a href="#du-an">Dự án</a>
-<button data-info="estimate">Dự toán</button>
+<button data-info="estimate">Chuẩn bị dự toán</button>
 <div class="more-menu" data-more-menu>
 <button class="more-trigger" id="more-trigger-desktop" type="button" aria-expanded="false" aria-controls="more-panel-desktop">Thêm<svg class="icon more-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="m6 9 6 6 6-6"/>
@@ -154,7 +154,7 @@
 <a href="#mau-noi-that">Mẫu nội thất</a>
 <a href="#dich-vu">Dịch vụ</a>
 <a href="#du-an">Dự án</a>
-<button data-info="estimate">Dự toán</button>
+<button data-info="estimate">Chuẩn bị dự toán</button>
 <div class="more-menu" data-more-menu>
 <button class="more-trigger" id="more-trigger-mobile" type="button" aria-expanded="false" aria-controls="more-panel-mobile">Thêm<svg class="icon more-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="m6 9 6 6 6-6"/>
@@ -356,14 +356,15 @@
 <!-- generated:sample-grid:end -->
 <p id="collection-count" class="result-count" role="status">
 </p>
+<div class="sample-rail-controls" data-home-rail hidden><span>Khám phá thêm mẫu</span><div><button type="button" class="icon-button" data-rail-step="-1" aria-label="Mẫu trước">←</button><span data-rail-count aria-live="polite">1 / 3</span><button type="button" class="icon-button" data-rail-step="1" aria-label="Mẫu tiếp theo">→</button></div></div>
 <noscript>Các mẫu vẫn có thể xem bên dưới; bật JavaScript để lọc, lưu mẫu và mở chi tiết.</noscript>
 </section>
 <section class="work-section" id="hang-muc">
 <div class="wrap">
 <p class="section-kicker">02 / THEO NHU CẦU CỦA BẠN</p>
 <h2>Hạng mục nhận làm</h2>
-<p>Chọn một hạng mục để bắt đầu. Bạn có thể thêm các hạng mục khác ở bước tiếp theo.</p>
-<div class="work-grid">
+<p>Chọn không gian cần làm để ghi lại nhu cầu của bạn.</p>
+<div class="work-grid" id="work-grid">
 <button class="work-item" data-need="Phòng ngủ">
 <strong>Phòng ngủ<span aria-hidden="true">↗</span>
 </strong>
@@ -405,6 +406,7 @@
 <span>Xem tất cả lựa chọn</span>
 </button>
 </div>
+<button type="button" class="text-link work-toggle" data-work-toggle aria-expanded="false" aria-controls="work-grid" hidden>Xem thêm hạng mục <span aria-hidden="true">+</span></button>
 </div>
 </section>
 <section class="wrap section about" id="gioi-thieu">
@@ -415,7 +417,7 @@
 <div id="dich-vu">
 <p class="eyebrow">VỀ HOÀNG GIA PHÁT</p>
 <h2>Từ bản vẽ đến từng món đồ</h2>
-<p class="about-description">Đặt làm một hệ tủ hoặc hoàn thiện cả ngôi nhà. Cùng chọn vật liệu, đối chiếu bản vẽ và nghiệm thu theo từng hạng mục.</p>
+<p class="about-description">Hoàng Gia Phát tư vấn, thiết kế, sản xuất và thi công nội thất tại TP.HCM và khu vực phía Nam. Phương án được trao đổi theo hiện trạng, công năng và nhu cầu sử dụng.</p>
 <div class="service-pills">
 <button class="pill" data-need="Thiết kế nội thất">Thiết kế nội thất</button>
 <button class="pill" data-need="Sản xuất nội thất">Sản xuất nội thất</button>
@@ -431,8 +433,10 @@
 </section>
 <section class="section projects" id="du-an"><div class="wrap">
 <p class="section-kicker">04 / CẢM HỨNG KHÔNG GIAN</p>
-<h2>Dự án tham khảo</h2>
-<p>Phối cảnh minh họa, chưa phải hồ sơ công trình đã bàn giao.</p>
+<h2>Công trình và cảm hứng</h2>
+<p>Tư liệu từ Hoàng Gia Phát và những ý tưởng cho không gian của bạn.</p>
+<!-- generated:source-feature -->
+<h3 class="inspiration-heading">Thêm ý tưởng cho không gian của bạn</h3>
 <div class="two-grid" id="project-grid">
 <!-- generated:project-grid:start -->
 <article>
@@ -491,11 +495,10 @@
 <h2>Bạn muốn bắt đầu từ đâu?</h2>
 <p>Lưu lựa chọn để xem lại hoặc chuẩn bị yêu cầu tư vấn.</p>
 <div class="start-actions">
-<button class="pill primary" data-select-categories>Chọn nhu cầu</button>
-<button class="pill" data-info="estimate">Chuẩn bị dự toán</button>
-<button class="pill" data-info="faq">Câu hỏi thường gặp</button>
-<button class="pill" data-info="warranty">Bảo hành</button>
+<button class="pill primary" data-info="contact">Trao đổi tư vấn</button>
+<button class="pill" data-select-categories>Chuẩn bị nhu cầu</button>
 </div>
+<button class="text-link start-estimate" data-info="estimate">Ghi lại thông số để trao đổi chi phí →</button>
 </div>
 </section>
 </main>
@@ -524,6 +527,8 @@
 <span class="footer-label">KẾT NỐI VỚI CHÚNG TÔI</span>
 <a class="phone" href="tel:0373837537">0373837537</a>
 <a class="footer-email" href="mailto:congtytnhhnoithathoanggiaphat@gmail.com">congtytnhhnoithathoanggiaphat@gmail.com</a>
+<a class="footer-social" href="https://www.facebook.com/profile.php?id=61592412150726" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+<a class="footer-social" href="https://zalo.me/0977931899" target="_blank" rel="noopener noreferrer">Zalo · 0977 931 899 <span aria-hidden="true">↗</span></a>
 </div>
 <div class="footer-location">
 <span class="footer-label">ĐỊA CHỈ</span>
@@ -582,7 +587,7 @@
 </dialog>
 <div id="save-feedback" class="save-feedback">
 </div>
-<dialog id="catalog-sheet" aria-labelledby="filter-title"><div class="sheet-header"><h2 id="filter-title">Lọc mẫu nội thất</h2><button class="icon-button" type="button" data-filter-close aria-label="Đóng bộ lọc">×</button></div><div data-filter-mount></div><div class="sheet-footer"><button type="button" class="pill primary" data-filter-apply>Xem kết quả</button></div></dialog>
+<dialog id="catalog-sheet" aria-labelledby="filter-title"><div class="sheet-header"><h2 id="filter-title">Lọc mẫu nội thất</h2><button class="icon-button" type="button" data-filter-close aria-label="Đóng bộ lọc">×</button></div><div data-filter-mount></div><div class="sheet-footer"><button type="button" class="text-link" data-clear-filters>Đặt lại</button><button type="button" class="pill primary" data-filter-apply>Xem kết quả</button></div></dialog>
 <dialog id="saved-confirm" aria-labelledby="saved-confirm-title"><h2 id="saved-confirm-title">Xóa các mẫu đã lưu?</h2><p>Bạn có thể lưu lại mẫu bất cứ lúc nào.</p><div class="actions"><button type="button" class="pill" data-saved-cancel>Giữ lại</button><button type="button" class="pill primary" data-saved-confirm>Xóa tất cả</button></div></dialog>
 <dialog id="share-link" aria-labelledby="share-title"><div class="sheet-header"><h2 id="share-title">Chia sẻ mẫu nội thất</h2><button type="button" class="icon-button" data-share-close aria-label="Đóng chia sẻ">×</button></div><label for="share-url">Sao chép đường dẫn này để chia sẻ</label><input id="share-url" type="url" readonly><p class="meta">Chọn đường dẫn và sao chép bằng trình duyệt nếu thiết bị chưa cho phép sao chép tự động.</p></dialog>
 <aside id="mobile-actions" aria-label="Trao đổi với Hoàng Gia Phát" hidden><a href="tel:0373837537">Gọi ngay</a><a class="primary" data-mobile-consult href="tu-van/">Tư vấn ↗</a></aside>

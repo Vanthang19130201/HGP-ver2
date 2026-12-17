@@ -456,22 +456,31 @@
     "kind": "page",
     "code": "about",
     "title": "Về Hoàng Gia Phát",
-    "body": "Từ chiếc tủ bếp đến cả ngôi nhà\nHoàng Gia Phát thiết kế, sản xuất và thi công nội thất nhà ở, căn hộ và văn phòng tại TP.HCM và miền Nam. Bạn có thể đặt từng món, làm theo bản vẽ hoặc chọn phương án trọn gói.\nTại xưởng, bản vẽ và mẫu vật liệu là căn cứ để gia công. Trước khi lắp đặt, hai bên đối chiếu kích thước với hiện trạng công trình.",
+    "body": "Từ nhu cầu thực tế đến không gian sống\nHoàng Gia Phát tư vấn, thiết kế, sản xuất và thi công nội thất tại TP.HCM và khu vực phía Nam. Phương án được trao đổi theo hiện trạng, công năng, phong cách và nhu cầu sử dụng.\nTừng hạng mục trước khi thực hiện cần được đối chiếu về kích thước, vật liệu, bề mặt và cách lắp đặt. Bạn có thể bắt đầu bằng ảnh hiện trạng, mặt bằng hoặc những mẫu nội thất mình quan tâm.",
     "photos": [
       "xuong"
     ],
-    "fields": {},
+    "fields": {
+      "source": "https://noithathoanggiaphat.com/gioi-thieu"
+    },
     "terms": []
   },
   {
     "kind": "page",
     "code": "process",
     "title": "Quy trình làm việc",
-    "body": "01   Trao đổi và khảo sát\nGửi nhu cầu, kích thước dự kiến và hình tham khảo. Hai bên thống nhất phạm vi cần đo đạc tại công trình.\n02   Duyệt phương án và chi phí\nĐối chiếu bản vẽ, vật liệu, phụ kiện và từng khoản chi. Xác nhận thay đổi trước khi thực hiện.\n03   Gia công và lắp đặt\nKiểm tra kích thước, bề mặt và độ khớp khi lắp.\n04   Nghiệm thu và bàn giao\nKiểm tra từng hạng mục và ghi nhận nội dung cần điều chỉnh.",
+    "body": "01   Trao đổi và khảo sát\nTiếp nhận nhu cầu, ảnh hiện trạng, mặt bằng và phong cách bạn quan tâm để trao đổi phương án phù hợp.\n02   Thống nhất phương án và hợp đồng\nTrao đổi phạm vi công việc, phương án thiết kế và chi phí trước khi tiến hành.\n03   Hoàn thiện bản vẽ\nĐối chiếu bố trí, kích thước và vật liệu theo phương án đã trao đổi.\n04   Sản xuất và thi công\nTriển khai các hạng mục theo bản vẽ, kết hợp kiểm tra hiện trạng và điều kiện lắp đặt.\n05   Nghiệm thu và bàn giao\nKiểm tra từng hạng mục và ghi nhận nội dung cần điều chỉnh trước khi bàn giao.\n06   Trao đổi bảo hành\nLiên hệ Hoàng Gia Phát để xác nhận phạm vi, điều kiện và thời gian bảo hành cho hạng mục của bạn.",
     "photos": [
       "xuong"
     ],
-    "fields": {},
+    "fields": {
+      "sources": [
+        "https://noithathoanggiaphat.com/",
+        "https://noithathoanggiaphat.com/tu-van",
+        "https://noithathoanggiaphat.com/thiet-ke",
+        "https://noithathoanggiaphat.com/thi-cong"
+      ]
+    },
     "terms": []
   },
   {
@@ -586,8 +595,34 @@
       "email": "congtytnhhnoithathoanggiaphat@gmail.com",
       "address": "30/5 Vĩnh Phú 17a Thuận An Bình Dương",
       "web": "https://noithathoanggiaphat.com/",
-      "facebook": "https://www.facebook.com/profile.php?id=61592412150726&locale=vi_VN",
-      "zalo": "https://zalo.me/0977931899"
+      "facebook": "https://www.facebook.com/profile.php?id=61592412150726",
+      "zalo": "https://zalo.me/0977931899",
+      "serviceArea": "TP.HCM và khu vực phía Nam",
+      "informationSource": "https://noithathoanggiaphat.com/"
+    },
+    "terms": []
+  },
+  {
+    "kind": "reference",
+    "code": "source-house",
+    "title": "Nội thất gỗ tự nhiên cho nhà phố",
+    "body": "Hệ vách gỗ, khu vực thang máy, ô trang trí và cầu thang trong tư liệu công trình đăng trên website Hoàng Gia Phát.",
+    "photos": [
+      "source-house-3",
+      "source-house-2",
+      "source-house-4",
+      "source-house-1"
+    ],
+    "fields": {
+      "source": "https://noithathoanggiaphat.com/thi-cong-noi-that-go-tu-nhien-cho-nha-pho-tinh-te-tu-mat-tien-den-khong-gian-ben-trong",
+      "credit": "Ảnh từ website Hoàng Gia Phát",
+      "photoCaptions": [
+        "Vách gỗ và khu vực thang máy",
+        "Hệ ô gỗ trang trí",
+        "Cầu thang hoàn thiện tông gỗ",
+        "Mặt tiền nhà phố"
+      ],
+      "publicationDate": "2026-09-22"
     },
     "terms": []
   }

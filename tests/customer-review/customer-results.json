@@ -1,0 +1,506 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "name": "mobile homepage below 5100px",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "four initial work choices",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "expand all eight choices",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "collapse preserves focus",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "rail advances and updates accessible count",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "source album opens with original credit",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "source album supports zoom",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "source consultation preserves title",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "confirmed Zalo and Facebook published",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 320 home",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 320 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 320 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 320 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 320 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 390 home",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 390 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 390 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 390 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 390 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 430 home",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 430 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 430 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 430 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 430 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 768 home",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 768 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 768 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 768 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 768 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1024 home",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1024 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1024 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1024 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1024 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1280 home",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1280 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1280 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1280 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1280 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1440 home",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1440 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1440 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1440 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1440 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1920 home",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1920 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1920 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1920 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1920 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "resize restores the same eight controls inline",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile homepage below 5100px",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "four initial work choices",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "expand all eight choices",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "collapse preserves focus",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "rail advances and updates accessible count",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "source album opens with original credit",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "source album supports zoom",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "source consultation preserves title",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "confirmed Zalo and Facebook published",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 320 home",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 320 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 320 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 320 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 320 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 390 home",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 390 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 390 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 390 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 390 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 430 home",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 430 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 430 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 430 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 430 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 768 home",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 768 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 768 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 768 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 768 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1024 home",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1024 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1024 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1024 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1024 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1280 home",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1280 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1280 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1280 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1280 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1440 home",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1440 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1440 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1440 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1440 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1920 home",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1920 mau-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1920 du-an/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1920 du-toan/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1920 tu-van/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "resize restores the same eight controls inline",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "limits": "Windows Chrome and WebKit emulation; physical iOS, OS sharing and mobile keyboards not established."
+}
