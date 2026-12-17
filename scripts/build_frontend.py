@@ -65,7 +65,8 @@ def card(r,eager=False):
     terms=' · '.join(by[t]['title'] for t in r['terms'] if t.startswith(('room','wood')))
     controls = f'<button type="button" class="icon-button bookmark" data-save="{r["id"]}" aria-label="Lưu {esc(r["title"])}" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>' if r['kind']=='product' else ''
     meta=terms or ('DỊCH VỤ / 0'+str(int(r['code'][1:])+1) if r['kind']=='service' else 'GÓC KIẾN THỨC' if r['kind']=='article' else 'Phối cảnh minh họa')
-    return f'<article class="editorial-card" data-kind="{r["kind"]}" data-code="{r["code"]}" data-terms="{" ".join(r["terms"])}"><div class="card-image-wrap"><a class="card-image" href="{r["url"]}">{picture(r["photos"][0],r["title"],eager,3 if r["kind"]=="product" else 2)}</a>{controls}</div><div class="card-meta">{esc(meta)}</div><h2><a href="{r["url"]}">{esc(r["title"])}</a></h2><div class="card-actions"><a class="text-link" href="{r["url"]}">Khám phá ↗</a></div></article>'
+    description=f'<p class="card-body">{esc(r["body"])}</p>' if r['kind']=='service' else ''
+    return f'<article class="editorial-card" data-kind="{r["kind"]}" data-code="{r["code"]}" data-terms="{" ".join(r["terms"])}"><div class="card-image-wrap"><a class="card-image" href="{r["url"]}">{picture(r["photos"][0],r["title"],eager,3 if r["kind"] in ["product","service"] else 2)}</a>{controls}</div><div class="card-meta">{esc(meta)}</div><h2><a href="{r["url"]}">{esc(r["title"])}</a></h2>{description}<div class="card-actions"><a class="text-link" href="{r["url"]}">Khám phá ↗</a></div></article>'
 def intro(title, text='', eyebrow='HOÀNG GIA PHÁT'):
     return f'<div class="page-intro"><p class="eyebrow">{eyebrow}</p><h1 tabindex="-1">{esc(title)}</h1>{f"<p>{esc(text)}</p>" if text else ""}</div>'
 def grid(items,priority=False):
@@ -80,14 +81,14 @@ def choices(name, values, multiple=False):
     return '<div class="choice-grid">'+''.join(f'<label class="choice"><input type="{"checkbox" if multiple else "radio"}" name="{name}" value="{v}"><span>{esc(t)}'+(f'<small>{esc(by[v]["body"])}</small>' if v in by and by[v]['kind']=='item' and by[v]['body'] else '')+'</span></label>' for v,t in values)+'</div>'
 def fieldset(legend, contents): return f'<fieldset><legend>{legend}</legend>{contents}</fieldset>'
 
-css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css']]
+css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css']]
 css='\n'.join(css_parts)
 css=re.sub(r'/\*(?!\!)[\s\S]*?\*/','',css)
 css=re.sub(r'\s+',' ',css)
 css=re.sub(r'\s*([{}:;,])\s*',r'\1',css)
 write_generated(SITE/'assets/css/frontend.min.css',css)
 template=(ROOT/'templates/home.html').read_text(encoding='utf-8')
-old_data={'featured':['living','kitchen','bedroom']}
+old_data={'featured':['living','item1','bedroom']}
 old_data['samples']=[dict(id=r['id'],code=r['code'],url=r['url'],name=r['title'],image='design21/'+r['photos'][0]+'.webp',width=image_sizes[r['photos'][0]][0],height=image_sizes[r['photos'][0]][1],smallWidth=small_sizes[r['photos'][0]][0],category=by[next(t for t in r['terms'] if t.startswith('room'))]['title'],categoryId={'room0':'living','room1':'kitchen','room2':'bedroom'}[next(t for t in r['terms'] if t.startswith('room'))],material=by[next(t for t in r['terms'] if t.startswith('wood'))]['title']) for r in group('product')]
 featured=[next(r for r in group('product') if r['id']==id) for id in old_data['featured']]
 homecards=''
@@ -143,11 +144,12 @@ template=re.sub(r'<div class="footer-brand">.*?</div>','',template,flags=re.S)
 template=template.replace('<footer>','<footer><div class="wrap footer-essential"><div><a class="footer-signature" href="./"><img src="assets/images/hgp-mark.svg" width="58" height="49" alt="HGP"><span>Nội thất<br>Hoàng Gia Phát</span></a><p>Thiết kế, sản xuất và thi công nội thất.</p><a class="text-link" href="tu-van/">Trao đổi nhu cầu ↗</a></div><address class="footer-contact">'+contact_details+'</address></div><details class="footer-details wrap"><summary><span>Khám phá & thông tin thêm</span><span class="disclosure-symbol" aria-hidden="true"></span></summary>')
 template=template.replace('<address class="footer-contact">'+contact_match[1]+'</address>','')
 template=template.replace('<div class="footer-bottom">','</div></details><div class="wrap"><div class="footer-bottom">')
-# Preserve premium home composition, optimize existing image references.
+template=template.replace('Nội thất<br>Hoàng Gia Phát','Nội thất Hoàng Gia Phát')
+# Preserve customer images while matching the supplied ZIP composition.
 image_names={'living-warm-wood':'tu-trang-tri','kitchen-island':'bep-dao','bedroom-wood':'ngu-oc-cho','living-sunlight':'sanh','kitchen-light-wood':'bep-soi','wardrobe':'tu-kich-tran','living-tv-wall':'can-ho','kitchen-dark-wood':'bep-lien-phong','tv-console':'ban-tra','living-display-shelves':'vach-tivi','kitchen-window':'bep-chu-u','armchairs':'sofa','workshop':'xuong'}
 for old,new in image_names.items(): template=template.replace('assets/images/'+old+'.jpg','assets/images/design21/'+new+'.webp')
 template=template.replace('id="hero-image" src="assets/images/design21/can-ho.webp"', 'id="hero-image" src="assets/images/design21/hero-can-ho.webp"')
-template=re.sub(r'(<img id="hero-image"[^>]*>)',r'<picture><source media="(max-width:520px)" srcset="assets/images/design21/hero-can-ho-mobile.webp">\1</picture>',template)
+template=re.sub(r'(<img id="hero-image"[^>]*>)',r'<picture><source media="(max-width:520px)" srcset="assets/images/design21/hero-can-ho.webp">\1</picture>',template)
 template=template.replace('</head>', '<link rel="preload" href="assets/fonts/lora-latin-400-normal-DnxXpLNu.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="assets/fonts/inter-latin-400-normal-C38fXH4l.woff2" as="font" type="font/woff2" crossorigin>\n</head>')
 template=re.sub(r'<link href="assets/css/(?:fonts|hgp|pages|bootstrap-base)\.css[^>]*>','',template)
 template=template.replace('</head>','{{HERO_PRELOAD}}<link href="assets/css/frontend.min.css" rel="stylesheet"></head>')
@@ -156,12 +158,13 @@ manifest=[]
 def emit(url, title, body, page='content'):
     s=template
     if url:
+        body=body.replace('data-listing-note></p>','data-listing-note>Ảnh minh họa</p>')
         s=re.sub(r'<main\b[^>]*>.*?</main>',f'<main id="main" class="page-main wrap" data-view="{page}">{body}</main>',s,flags=re.S)
         s=re.sub(r'<title>.*?</title>','<title>'+esc(title)+' — Hoàng Gia Phát</title>',s)
         s=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content="'+esc(title)+' — Bản trải nghiệm nội thất Hoàng Gia Phát.">',s)
     depth=len([p for p in url.split('/') if p]) if not url.endswith('.html') else 0
     s=s.replace('{{BASE}}','../'*depth or './').replace('{{PAGE}}',page if url else 'home')
-    s=s.replace('{{HERO_PRELOAD}}','<link rel="preload" href="assets/images/design21/hero-can-ho-mobile.webp" as="image" media="(max-width:520px)" fetchpriority="high"><link rel="preload" href="assets/images/design21/hero-can-ho.webp" as="image" media="(min-width:521px)" fetchpriority="high">' if not url else '')
+    s=s.replace('{{HERO_PRELOAD}}','<link rel="preload" href="assets/images/design21/hero-can-ho.webp" as="image" media="(max-width:520px)" fetchpriority="high"><link rel="preload" href="assets/images/design21/hero-can-ho.webp" as="image" media="(min-width:521px)" fetchpriority="high">' if not url else '')
     if page=='saved':s=s.replace('<div data-saved-grid>','<p data-saved-warning class="editorial-note" hidden>Trình duyệt chưa cho phép lưu mẫu lâu dài. Lựa chọn chỉ được giữ khi trang còn mở.</p><div data-saved-grid>')
     for asset in ['assets/css/frontend.min.css','assets/js/main.js','assets/js/pages.js']:
         if not (SITE/asset).exists(): continue
@@ -175,7 +178,7 @@ emit('', 'Trang chủ','', 'home')
 for kind in ['service','project','article']:
     title={'service':'Dịch vụ nội thất','project':'Cảm hứng không gian','article':'Kiến thức nội thất'}[kind]
     description={'service':'Từ bản vẽ đến lắp đặt. Chọn một dịch vụ hoặc bắt đầu với phương án trọn gói.','project':'Khám phá cách chất liệu và bố cục kết nối từng góc trong ngôi nhà.','article':'Những điều cần quan sát, đo đạc và cân nhắc trước khi đặt làm nội thất.'}[kind]
-    emit(sections[kind]+'/',title,intro(title,description)+(note('Các dự án dưới đây là phối cảnh minh họa, chưa phải hồ sơ công trình đã bàn giao.') if kind=='project' else '')+grid(group(kind)),'listing')
+    emit(sections[kind]+'/',title,intro(title,description)+(note('Các dự án dưới đây là phối cảnh minh họa, chưa phải hồ sơ công trình đã bàn giao.') if kind=='project' else '')+'<p class="listing-disclaimer meta" data-listing-note></p>'+grid(group(kind)),'listing')
     for r in group(kind):
         body='<nav class="breadcrumb" aria-label="Đường dẫn">'+link('← '+title,sections[kind]+'/')+'</nav>'+intro(r['title'],eyebrow={'service':'DỊCH VỤ','project':'DỰ ÁN MINH HỌA','article':'GÓC KIẾN THỨC'}[kind])
         body+='<div class="detail-layout service-'+r['code']+'">'+figure(r,True)+'<div class="prose">'+paragraphs(r['body'])
@@ -191,8 +194,12 @@ for kind in ['service','project','article']:
             body+='<section class="related"><h2>Mẫu cho không gian này</h2>'+grid(related)+'</section>'
         emit(r['url'],r['title'],body,kind)
 
-filters='<div class="catalog-filter-fields"><label>Không gian<select name="room" form="catalog-filters"><option value="">Tất cả không gian</option>'+''.join(f'<option value="{r["code"]}">{r["title"]}</option>' for r in group('category'))+'</select></label><label>Vật liệu<select name="wood" form="catalog-filters"><option value="">Tất cả vật liệu</option>'+''.join(f'<option value="{r["code"]}">{r["title"]}</option>' for r in group('wood'))+'</select></label><button class="text-link" type="button" data-clear-filters>Đặt lại bộ lọc</button></div>'
-catalog=intro('Mẫu nội thất','Tìm chất liệu và cách bố trí cho không gian của bạn.')+'<form id="catalog-filters"><div class="catalog-tools"><div class="catalog-search"><label class="visually-hidden" for="sample-query">Tìm mẫu nội thất</label><input id="sample-query" type="search" name="sample-query" maxlength="100" placeholder="Tìm mẫu, không gian, vật liệu…"><button class="pill filter-toggle" type="button" data-filter-open hidden>Bộ lọc <span data-filter-count hidden>0</span></button></div><div data-filter-inline>'+filters+'</div></div></form><div data-filter-chips class="filter-chips" role="group" aria-label="Điều kiện đang áp dụng"></div><p data-result-count role="status"></p>'+grid(group('product'),priority=True)+'<div class="empty-state" data-empty hidden><h2>Chưa có mẫu phù hợp</h2><p>Thử bỏ bớt điều kiện để khám phá các mẫu khác.</p><button type="button" class="pill" data-clear-filters>Đặt lại bộ lọc</button></div>'
+def catalog_options(name,label,kind):
+    options=[('', 'Tất cả')]+[(r['code'],r['title']) for r in group(kind)]
+    return f'<fieldset class="catalog-option-group"><legend>{label}</legend><input type="hidden" name="{name}" form="catalog-filters" value=""><div class="catalog-options">'+''.join(f'<button type="button" class="pill" data-catalog-choice="{name}" data-value="{value}" aria-pressed="{"true" if not value else "false"}">{esc(title)}</button>' for value,title in options)+'</div></fieldset>'
+filters='<div class="catalog-filter-fields">'+catalog_options('room','Không gian','category')+catalog_options('wood','Loại gỗ','wood')+'</div>'
+catalog=intro('Mẫu nội thất','Tìm chất liệu và cách bố trí cho không gian của bạn.')+'<form id="catalog-filters"><div class="catalog-tools"><details class="catalog-search"><summary data-catalog-search-label></summary><label class="visually-hidden" for="sample-query">Tìm mẫu nội thất</label><input id="sample-query" type="search" name="sample-query" maxlength="100" placeholder="Tìm mẫu, không gian, vật liệu…"><button class="pill filter-toggle" type="button" data-filter-open hidden>Bộ lọc <span data-filter-count hidden>0</span></button></details><div data-filter-inline>'+filters+'</div><div class="catalog-reference-actions"><button class="pill" type="button" data-clear-filters data-reference-reset></button><a class="pill" href="da-luu/" data-reference-saved></a><a class="pill primary" href="nhu-cau/" data-reference-needs></a></div></div></form><div data-filter-chips class="filter-chips" role="group" aria-label="Điều kiện đang áp dụng"></div><p data-result-count role="status"></p>'+grid(group('product'),priority=True)+'<div class="empty-state" data-empty hidden><h2>Chưa có mẫu phù hợp</h2><p>Thử bỏ bớt điều kiện để khám phá các mẫu khác.</p><button type="button" class="pill" data-clear-filters>Đặt lại bộ lọc</button></div>'
+catalog=catalog.replace('data-catalog-search-label></summary>','data-catalog-search-label>Tìm mẫu</summary>').replace('data-reference-reset></button>','data-reference-reset>Xóa bộ lọc</button>').replace('data-reference-saved></a>','data-reference-saved>Mẫu đã lưu</a>').replace('data-reference-needs></a>','data-reference-needs>Chọn hạng mục</a>')
 emit('mau-noi-that/','Mẫu nội thất',catalog,'catalog')
 for r in group('product'):
     tags=' / '.join(by[t]['title'] for t in r['terms'] if t.startswith(('room','wood')))

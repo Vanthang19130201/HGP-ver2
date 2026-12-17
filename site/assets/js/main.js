@@ -194,7 +194,7 @@
       });
     });
   });
-  matchMedia('(min-width:1101px)').addEventListener('change', () => {
+  matchMedia('(min-width:1121px)').addEventListener('change', () => {
     const activeMenu = $('[data-more-menu].is-open');
     closeMoreMenu(activeMenu, !!activeMenu?.contains(document.activeElement));
   });
@@ -226,9 +226,9 @@
       });
       this.drawer?.addEventListener('click', event => { if (event.target === this.drawer) {
         const rect = this.drawer.getBoundingClientRect();
-        if (event.clientX < rect.left || event.clientX > rect.right) this.close();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) this.close();
       }});
-      matchMedia('(min-width:1101px)').addEventListener('change', event => { if (event.matches) this.close(); });
+      matchMedia('(min-width:1121px)').addEventListener('change', event => { if (event.matches) this.close(); });
     }
   };
   MobileNavigation.init();
@@ -271,7 +271,7 @@
     let index = 0, shown = 0, version = 0, touch;
     const cache = new Map();
     function preload(i) {
-      const variant=i===0&&matchMedia('(max-width:520px)').matches?'design21/hero-can-ho-mobile.webp':slides[i][0];
+      const variant=i===0&&matchMedia('(max-width:520px)').matches?'design21/hero-can-ho.webp':slides[i][0];
       if (!cache.has(variant)) cache.set(variant, new Promise((resolve, reject) => {
         const next = new Image(); next.src = new URL(`assets/images/${variant}`, document.baseURI).href;
         next.decode().then(() => resolve(next.src)).catch(error=>{cache.delete(variant);reject(error);});
@@ -285,7 +285,7 @@
       try {
         await preload(wanted);
         if (token !== version) return;
-        $('.hero-photo source')?.setAttribute('srcset',new URL(`assets/images/${wanted===0?'design21/hero-can-ho-mobile.webp':slides[wanted][0]}`,document.baseURI).href);
+        $('.hero-photo source')?.setAttribute('srcset',new URL(`assets/images/${wanted===0?'design21/hero-can-ho.webp':slides[wanted][0]}`,document.baseURI).href);
         image.src = new URL(`assets/images/${slides[wanted][0]}`,document.baseURI).href; image.alt = `${slides[wanted][1]} — ảnh minh họa`;
         shown=wanted;
         root.dataset.slide=String(wanted);
@@ -342,7 +342,7 @@
     const button=event.target.closest('[data-save],[data-filter]');
     if (!button) return;
     if (button.hasAttribute('data-save')) SavedSamples.toggle(button.dataset.save);
-    else {SampleCollection.filter=button.dataset.filter;SampleCollection.render();}
+    else {SampleCollection.filter=SampleCollection.filter===button.dataset.filter?'all':button.dataset.filter;SampleCollection.render();}
   });
   SavedSamples.sync();
   // Shared static-page navigation keeps the header and the disclosure fix intact.
