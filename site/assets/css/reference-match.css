@@ -3,6 +3,10 @@
 :root { --ink:#4b2e20; --muted:#6b5345; --panel:#f2ebe1; --line:#cda888; --content:1140px; --header:85px; --radius:12px; --section:42px; --type-card:23px; --type-subheading:30px; --leading-body:1.5; --type-reading:18px; --leading-reading:1.7; }
 html { scrollbar-gutter:auto; }
 .wrap { width:min(1140px,calc(100% - 40px)); }
+/* Give interior photography more space while keeping three generous columns. */
+@media(min-width:1200px) {
+ .wrap.collection,body[data-page=catalog] .page-main.wrap { width:min(1360px,calc(100% - 80px)); max-width:1360px; }
+}
 h2 { font-size:36px; letter-spacing:normal; }
 h3 { font-size:23px; letter-spacing:normal; }
 .pill { min-height:48px; border-radius:32px; padding:9px 20px; font-size:15px; line-height:1.35; letter-spacing:normal; background:#fff; }

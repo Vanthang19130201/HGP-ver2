@@ -1,0 +1,197 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "width": 320,
+      "page": "home",
+      "containerWidth": 280,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 320,
+      "page": "catalog",
+      "containerWidth": 280,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 390,
+      "page": "home",
+      "containerWidth": 350.3999938964844,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 390,
+      "page": "catalog",
+      "containerWidth": 350.3999938964844,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 768,
+      "page": "home",
+      "containerWidth": 728,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 768,
+      "page": "catalog",
+      "containerWidth": 728,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1280,
+      "page": "home",
+      "containerWidth": 1200,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1280,
+      "page": "catalog",
+      "containerWidth": 1200,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1440,
+      "page": "home",
+      "containerWidth": 1360,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1440,
+      "page": "catalog",
+      "containerWidth": 1360,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1920,
+      "page": "home",
+      "containerWidth": 1360,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1920,
+      "page": "catalog",
+      "containerWidth": 1360,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 320,
+      "page": "home",
+      "containerWidth": 280,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 320,
+      "page": "catalog",
+      "containerWidth": 280,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 390,
+      "page": "home",
+      "containerWidth": 350,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 390,
+      "page": "catalog",
+      "containerWidth": 350,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 768,
+      "page": "home",
+      "containerWidth": 728,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 768,
+      "page": "catalog",
+      "containerWidth": 728,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1280,
+      "page": "home",
+      "containerWidth": 1200,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1280,
+      "page": "catalog",
+      "containerWidth": 1200,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1440,
+      "page": "home",
+      "containerWidth": 1360,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1440,
+      "page": "catalog",
+      "containerWidth": 1360,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1920,
+      "page": "home",
+      "containerWidth": 1360,
+      "contactLinks": true,
+      "noOverflow": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1920,
+      "page": "catalog",
+      "containerWidth": 1360,
+      "contactLinks": true,
+      "noOverflow": true
+    }
+  ],
+  "staticPagesWithUpdatedContacts": 43
+}
