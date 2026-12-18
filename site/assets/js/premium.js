@@ -3,7 +3,7 @@
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const narrow=matchMedia('(max-width:700px)'), desktop=matchMedia('(min-width:1121px)'), hover=matchMedia('(hover:hover) and (pointer:fine)');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  function fadePhoto(previous, current){
+  function fadePhoto(previous, current, duration=260){
     if(!previous?.naturalWidth||reduced.matches||previous.src===current.src)return;
     const cover=previous.cloneNode();
     cover.alt='';cover.className='outgoing';cover.loading='eager';
@@ -11,7 +11,7 @@
     current.loading='eager';
     current.decode().then(()=>{
       if(!cover.isConnected)return;
-      cover.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-out'}).finished.then(()=>cover.remove());
+      cover.animate([{opacity:1},{opacity:0}],{duration,easing:'ease-out'}).finished.then(()=>cover.remove());
     }).catch(()=>cover.remove());
   }
   let activeMega=null,megaTimer,megaPointer=null;
@@ -151,6 +151,137 @@
     picker.addEventListener('pointerover',preload,{signal});
     picker.addEventListener('focusin',preload,{signal});
   }
+  function setupWorkshop(section,signal){
+    const clips=$$('[data-film]',section),tabs=$$('[data-clip]',section);
+    const dialog=$('dialog',section),player=$('video',dialog);
+    const preview=document.createElement('video');
+    preview.muted=true;preview.loop=true;preview.playsInline=true;
+    preview.preload='none';
+    const toggle=document.createElement('button'),progress=document.createElement('progress');
+    toggle.type='button';toggle.className='film-toggle';
+    progress.max=1;progress.value=0;progress.setAttribute('aria-label','Tiến trình xem trước');
+    function reflectPlayback(){
+      toggle.textContent=preview.paused?'▶':'Ⅱ';
+      toggle.setAttribute('aria-label',preview.paused?'Phát đoạn xem trước':'Tạm dừng đoạn xem trước');
+    }
+    toggle.addEventListener('click',()=>{
+      if(preview.paused)preview.play().catch(()=>{});else preview.pause();
+    },{signal});
+    preview.addEventListener('timeupdate',()=>{progress.value=preview.currentTime/preview.duration||0},{signal});
+    preview.setAttribute('aria-label','Xem trước quá trình thi công');
+    const paused=new Set(),inView=new Set();
+    let current=clips[0],visible=false,origin=null;
+    function unload(video){
+      video.pause();
+      if(video.hasAttribute('src')){video.removeAttribute('src');video.load()}
+    }
+    function sync(){
+      if(!visible||document.hidden||dialog.open||!current.dataset.preview){
+        preview.pause();
+        if(document.hidden)player.pause();
+        return;
+      }
+      if(!preview.isConnected){
+        preview.poster=$('.film-cover img',current).src;
+        preview.src=current.dataset.preview;
+        $('.film-stage',current).append(preview,toggle,progress);
+        reflectPlayback();
+      }
+      if(!paused.has(current)&&!reduced.matches)preview.play().catch(()=>{});
+    }
+    preview.addEventListener('pause',()=>{
+      reflectPlayback();
+      if(preview.paused&&preview.isConnected&&visible&&!document.hidden&&!dialog.open)paused.add(current);
+    },{signal});
+    preview.addEventListener('play',()=>{
+      reflectPlayback();
+      if(!visible||document.hidden||dialog.open)preview.pause();
+      else paused.delete(current);
+    },{signal});
+    function clearPreview(){
+      toggle.remove();progress.remove();preview.remove();unload(preview);
+    }
+    preview.addEventListener('error',()=>{current.dataset.preview='';clearPreview()},{signal});
+    function select(index){
+      const next=clips[index];
+      if(next!==current){
+        const old=$('.film-cover img',current);
+        clearPreview();
+        current.dataset.selected='false';
+        current=next;current.dataset.selected='true';
+        visible=inView.has(current);
+        $('.outgoing',current)?.remove();
+        if(!desktop.matches)fadePhoto(old,$('.film-cover img',current),300);
+        if(!reduced.matches)$('.film-copy',current).animate([{opacity:.25},{opacity:1}],{duration:300});
+      }
+      tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===index)));
+      sync();
+    }
+    tabs.forEach(tab=>tab.setAttribute('role','button'));
+    select(0);
+    section.addEventListener('click',event=>{
+      const tab=event.target.closest('[data-clip]');
+      if(tab){event.preventDefault();select(Number(tab.dataset.clip));tab.focus({preventScroll:true});return}
+      const trigger=event.target.closest('[data-watch]');
+      if(!trigger)return;
+      const clip=trigger.closest('[data-film]');
+      if(!clip.dataset.full)return;
+      event.preventDefault();origin=trigger;
+      if(clip!==current)select(clips.indexOf(clip));
+      $('h3',dialog).textContent=$('h3',current).textContent;
+      dialog.showModal();document.body.classList.add('scroll-locked');sync();
+      player.src=current.dataset.full;player.play().catch(()=>{});
+    },{signal});
+    section.addEventListener('keydown',e=>{
+      const tab=e.target.closest('[data-clip]');
+      if(!tab||![' ','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      const step=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+      const index=e.key==='Home'?0:e.key==='End'?tabs.length-1:(tabs.indexOf(tab)+step+tabs.length)%tabs.length;
+      select(index);tabs[index].focus({preventScroll:true});
+    },{signal});
+    dialog.addEventListener('click',e=>{
+      if(e.target===dialog||e.target.closest('button'))dialog.close();
+    },{signal});
+    dialog.addEventListener('close',()=>{
+      unload(player);document.body.classList.toggle('scroll-locked',!!$('dialog[open]'));
+      origin?.focus({preventScroll:true});origin=null;sync();
+    },{signal});
+    document.addEventListener('visibilitychange',sync,{signal});
+    reduced.addEventListener('change',()=>reduced.matches?preview.pause():sync(),{signal});
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        const clip=entry.target.closest('[data-film]');
+        if(entry.isIntersecting)inView.add(clip);else inView.delete(clip);
+      }
+      visible=inView.has(current);
+      sync();
+    });
+    clips.forEach(clip=>observer.observe($('.film-stage',clip)));
+    signal.addEventListener('abort',()=>{
+      observer.disconnect();unload(preview);unload(player);
+      if(dialog.open)dialog.close();
+      document.body.classList.toggle('scroll-locked',!!$('dialog[open]'));
+    },{once:true});
+  }
+  function setupEvidence(main,signal){
+    const workshop=$('.workshop',main);
+    if(workshop)setupWorkshop(workshop,signal);
+    const range=$('.compare-stage input',main);
+    range?.addEventListener('input',()=>{
+      range.parentElement.style.setProperty('--split',range.value+'%');
+      range.setAttribute('aria-valuetext',range.value+'% trước thi công');
+    },{signal});
+    const voices=$('.client-voices',main);
+    voices?.addEventListener('click',e=>{
+      const arrow=e.target.closest('[data-quote]');if(!arrow)return;
+      const entries=$$('figure',voices),i=entries.findIndex(n=>!n.hidden);
+      entries[i].hidden=true;
+      const next=entries[(i+Number(arrow.dataset.quote)+entries.length)%entries.length];
+      next.hidden=false;
+      if(!reduced.matches)next.animate([{opacity:0},{opacity:1}],{duration:260});
+    },{signal});
+  }
   let mounted=null,controller=null,observer=null;
   function mount(){
     const main=$('main');if(main===mounted)return;
@@ -159,6 +290,7 @@
     controller=new AbortController();const signal=controller.signal;
     $$('[data-hotspot]',main).forEach(n=>n.hidden=false);$$('.hotspot-fallback',main).forEach(n=>n.hidden=true);
     setupViews(main,signal);
+    setupEvidence(main,signal);
     main.addEventListener('click',e=>{
       const next=e.target.closest('[data-hotspot]');if(next){if(marker===next&&pinned)closeHotspot(true);else openHotspot(next,true,e.detail===0);}
       const choice=e.target.closest('[data-material]');if(choice){e.preventDefault();selectMaterial(choice,true);}

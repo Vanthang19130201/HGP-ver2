@@ -1,4 +1,50 @@
 {
+  "workshopVideos": {
+    "enabled": true,
+    "items": [
+      {
+        "id": "villa-q9-ground",
+        "enabled": true,
+        "title": "Thi công nội thất Villa Quận 9",
+        "description": "Thi công nội thất tầng trệt",
+        "location": "Quận 9, TP.HCM",
+        "category": "Tầng trệt",
+        "material": "Gỗ óc chó",
+        "poster": "assets/images/workshop/villa-q9-ground.webp",
+        "posterAlt": "Hệ tủ và vách trang trí tầng trệt Villa Quận 9",
+        "previewSrc": "assets/videos/workshop/villa-q9-ground-preview.mp4",
+        "fullSrc": "assets/videos/workshop/villa-q9-ground.mp4",
+        "facebookUrl": "https://www.facebook.com/reel/1142988955267195/",
+        "sourceCredit": "Facebook Nội thất Hoàng Gia Phát"
+      },
+      {
+        "id": "villa-q9-kitchen",
+        "enabled": true,
+        "title": "Lắp đặt tủ bếp gỗ óc chó",
+        "description": "Lắp đặt tủ bếp tại Villa Quận 9",
+        "location": "Quận 9, TP.HCM",
+        "category": "Tủ bếp",
+        "material": "Gỗ óc chó",
+        "poster": "assets/images/workshop/villa-q9-kitchen.webp",
+        "posterAlt": "Thợ Hoàng Gia Phát gia công cánh tủ bếp",
+        "previewSrc": "assets/videos/workshop/villa-q9-kitchen-preview.mp4",
+        "fullSrc": "assets/videos/workshop/villa-q9-kitchen.mp4",
+        "facebookUrl": "https://www.facebook.com/reel/1185361580608527/",
+        "sourceCredit": "Facebook Nội thất Hoàng Gia Phát"
+      }
+    ]
+  },
+  "beforeAfter": {"enabled": false, "verified": false, "before": "", "after": "", "project": "", "sourceCredit": ""},
+  "testimonials": {"enabled": false, "items": []},
+  "afterSales": {
+    "enabled": true,
+    "items": [
+      {"icon":"wood","title":"Tư vấn vật liệu","description":"Chọn màu và vân gỗ theo từng không gian.","href":"vat-lieu/"},
+      {"icon":"plan","title":"Thiết kế theo nhu cầu","description":"Bố trí nội thất theo thói quen sinh hoạt.","href":"s0"},
+      {"icon":"tools","title":"Thi công và lắp đặt","description":"Từ đo đạc hiện trạng đến lắp đặt tại nhà.","href":"s2"},
+      {"icon":"care","title":"Bảo hành và hậu mãi","description":"Liên hệ để tìm hiểu chính sách bảo hành.","href":"tu-van/"}
+    ]
+  },
   "heroSlides": [
     {"image":"design21/hero-can-ho.webp","mobile":"design21/hero-can-ho-768.webp","alt":"Phòng khách với hệ tủ TV gỗ"},
     {"image":"design21/tu-trang-tri.webp","mobile":"design21/medium/tu-trang-tri.webp","alt":"Tủ trang trí liền vách bằng gỗ"},
