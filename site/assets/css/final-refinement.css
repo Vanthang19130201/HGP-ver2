@@ -6,8 +6,6 @@
 .hero-photo img.loading { opacity:1; }
 #navigation-error h2 { font-size:clamp(24px,4vw,30px); margin-bottom:16px; }
 #navigation-error p { margin-bottom:24px; }
-.footer-studio .footer-contact .footer-email { align-items:flex-start; }
-.footer-studio .footer-email .footer-icon { margin-top:11px; }
 .footer-studio .footer-email span { word-break:normal; }
 @media(max-width:700px) {
  .hero h1 { font-size:clamp(27px,7.8vw,32px); }
@@ -33,7 +31,6 @@
  body[data-page=catalog] .page-intro { margin-bottom:12px; }
  body[data-page=catalog] [data-result-count] { margin:4px 0 12px; }
  .footer-studio .footer-email { padding-block:5px; }
- .footer-studio .footer-email .footer-icon { margin-top:4px; }
 }
 @media(max-width:359px) {
  .collection>.section-heading h2 { font-size:25px; }

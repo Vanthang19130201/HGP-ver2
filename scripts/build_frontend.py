@@ -307,6 +307,8 @@ for key,url in info.items():
         continue
     if r['kind']=='policy':
         body+=note('DỰ THẢO CHỜ DOANH NGHIỆP PHÊ DUYỆT · Áp dụng mô tả cho bản trải nghiệm frontend này, chưa phải chính sách vận hành chính thức.')
+        if key=='terms':
+            body+='<section class="prose website-credits"><h2>Thông tin website</h2><p>Giao diện được tùy chỉnh từ mẫu iStudio của <a href="https://htmlcodex.com/">HTML Codex</a>, phân phối qua <a href="https://themewagon.com/">ThemeWagon</a>.</p></section>'
         body+='<div class="prose policy-copy">'+paragraphs(r['body'])+'</div><div class="actions">'+link('Câu hỏi thường gặp','cau-hoi/')+link('Trao đổi tư vấn','tu-van/',True)+'</div>'
         emit(url,r['title'],body)
         continue

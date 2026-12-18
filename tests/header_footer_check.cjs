@@ -14,9 +14,18 @@ const out=process.env.HGP_QA_DIR||'tests/header-footer',company=JSON.parse(fs.re
   assert.equal(await page.locator('footer .phone').getAttribute('href'),'tel:'+company.phone);assert.equal(await page.locator('footer .footer-location p').textContent(),company.address);
   assert.equal(new URL(await page.locator('.footer-map').getAttribute('href')).searchParams.get('query'),company.address);await page.locator('footer').scrollIntoViewIfNeeded();
   assert.ok(await page.locator('.footer-socials a').evaluateAll(a=>a.length===2&&a.every(n=>n.getAttribute('aria-label')&&n.getBoundingClientRect().width>=44&&n.getBoundingClientRect().height>=44)),'named 44px social controls');
-  if(engine==='Chrome'&&[320,390,768,1440,1920].includes(width)){await page.evaluate(()=>document.activeElement?.blur());await page.locator('header').screenshot({path:`${out}/after/header-${width}.png`});await footerShot(`${out}/after/footer-${width}.png`);}
+  if(engine==='Chrome'&&[320,390,768,1024,1280,1440,1920].includes(width)){await page.evaluate(()=>document.activeElement?.blur());await page.locator('header').screenshot({path:`${out}/after/header-${width}.png`});await footerShot(`${out}/after/footer-${width}.png`);}
   if(await page.locator('.footer-details>summary').isVisible())await page.locator('.footer-details>summary').click();assert.ok(await page.locator('.footer-details nav>a').first().isVisible());assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(engine==='Chrome'&&width===1440)await footerShot(`${out}/after/footer-expanded.png`);
+  assert.equal(await page.locator('footer a[href*="htmlcodex"],footer a[href*="themewagon"]').count(),0);
+  assert.ok(await page.locator('.footer-bottom a[href="dieu-khoan/"]').isVisible());
+  if(width===390||width===1440){
+    await page.locator('.footer-bottom a[href="dieu-khoan/"]').click();
+    await page.waitForURL('**/dieu-khoan/');
+    for(const host of ['htmlcodex.com','themewagon.com']){
+      assert.ok(await page.locator('main .website-credits a[href="https://'+host+'/"]').isVisible());
+    }
+  }
   checks.push({engine,width,...r,menuBreakpoint:true,contactLinks:true,footerAccordion:true});
  }
  await page.setViewportSize({width:1440,height:844});await page.goto('http://localhost:8080/');await page.evaluate(()=>document.fonts.ready);await page.locator('header').screenshot({path:`${out}/after/${engine}-header-home.png`});

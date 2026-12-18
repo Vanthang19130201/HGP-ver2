@@ -159,7 +159,6 @@ body[data-page=catalog] [data-result-count] { margin:20px 0 18px; }
 .footer-essential .footer-contact p { align-self:center; }
 .footer-bottom { font-size:14px; padding-block:16px; }
 .footer-details>summary { min-height:44px; padding-block:8px; }
-.template-credit { padding-block:4px 12px; font-size:12px; }
 @media(max-width:1120px) {
  #navigation { display:none; }
  .menu-toggle { display:inline-flex; order:-1; width:auto; font-size:16px; font-weight:600; border-radius:0; }
