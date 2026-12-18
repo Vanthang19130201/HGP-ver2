@@ -1,0 +1,119 @@
+'use strict';
+(() => {
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const narrow=matchMedia('(max-width:700px)'), desktop=matchMedia('(min-width:1121px)'), hover=matchMedia('(hover:hover) and (pointer:fine)');
+  let activeMega=null,megaTimer,megaPointer=null;
+  function closeMega(restore=false){
+    clearTimeout(megaTimer);if(!activeMega)return;
+    const trigger=$('.mega-trigger',activeMega);$('.mega-panel',activeMega).hidden=true;trigger.setAttribute('aria-expanded','false');activeMega=null;
+    if(restore){const target=trigger.getClientRects().length?trigger:$('.menu-toggle');(target?.getClientRects().length?target:$('.brand'))?.focus({preventScroll:true});}
+  }
+  function openMega(group){
+    if(!desktop.matches||activeMega===group)return;
+    closeMega();window.HGP?.closeNavigation();activeMega=group;
+    $('.mega-panel',group).hidden=false;$('.mega-trigger',group).setAttribute('aria-expanded','true');
+  }
+  for(const group of $$('[data-mega]')){
+    const trigger=$('.mega-trigger',group);trigger.hidden=false;
+    group.addEventListener('pointerenter',e=>{clearTimeout(megaTimer);if(hover.matches&&e.pointerType==='mouse')megaTimer=setTimeout(()=>openMega(group),160)});
+    group.addEventListener('pointerleave',()=>{clearTimeout(megaTimer);if(!group.contains(document.activeElement))megaTimer=setTimeout(()=>closeMega(),200)});
+    trigger.addEventListener('click',()=>{if(activeMega===group)closeMega();else openMega(group)});
+    group.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&activeMega===group){e.preventDefault();e.stopPropagation();closeMega(true);return;}
+      if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+        e.preventDefault();openMega(group);const links=$$('.mega-links a',group),index=links.indexOf(document.activeElement);
+        const next=e.key==='Home'?0:e.key==='End'?links.length-1:e.key==='ArrowDown'?(index+1)%links.length:(index<=0?links.length:index)-1;links[next]?.focus();
+      }
+    });
+    group.addEventListener('focusout',e=>{if(megaPointer!==group&&e.relatedTarget&&!group.contains(e.relatedTarget))closeMega()});
+    const preview=e=>{
+      const link=e.target.closest('[data-mega-preview]');if(!link||link.contains(e.relatedTarget))return;
+      const template=$('[data-mega-template="'+link.dataset.megaPreview+'"]',group);if(!template)return;
+      $('[data-mega-image]',group).replaceChildren(template.content.cloneNode(true));
+    };
+    group.addEventListener('pointerover',preview);group.addEventListener('focusin',preview);
+  }
+  document.addEventListener('pointerdown',e=>{megaPointer=e.target.closest('[data-mega]');if(activeMega&&!activeMega.contains(e.target))closeMega()},true);
+  document.addEventListener('pointercancel',()=>megaPointer=null,true);
+  document.addEventListener('click',()=>queueMicrotask(()=>megaPointer=null));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeMega){e.preventDefault();closeMega(true)}if(e.key==='Tab')requestAnimationFrame(()=>{if(activeMega&&!activeMega.contains(document.activeElement))closeMega()})});
+  desktop.addEventListener('change',()=>{if(activeMega)closeMega(true)});
+
+  const sheet=$('#hotspot-sheet');let marker=null,popover=null,scene=null,pinned=false,restoringHotspot=false;
+  function closeHotspot(restore=false){
+    const origin=marker;
+    if(popover){popover.hidden=true;if(scene?.isConnected)scene.append(popover);else popover.remove();}
+    if(marker)marker.setAttribute('aria-expanded','false');
+    marker=null;popover=null;scene=null;pinned=false;
+    if(sheet.open)sheet.close();
+    document.body.classList.toggle('scroll-locked',!!$('dialog[open]'));
+    if(restore&&origin?.isConnected){restoringHotspot=true;origin.focus({preventScroll:true});restoringHotspot=false;}
+  }
+  function positionHotspot(){
+    if(!marker||!popover||narrow.matches)return;
+    const bounds=scene.getBoundingClientRect(),point=marker.getBoundingClientRect(),width=popover.offsetWidth,height=popover.offsetHeight;
+    const minY=Math.max(12,$('.site-header').getBoundingClientRect().bottom+12-bounds.top),maxY=Math.min(bounds.height-height-12,innerHeight-12-bounds.top-height);
+    const obstacles=$$('[data-hotspot]',scene).map(n=>n.getBoundingClientRect());
+    const left=point.left-bounds.left,right=point.right-bounds.left,top=point.top-bounds.top,bottom=point.bottom-bounds.top;
+    const choices=[[right+12,top-height-12],[left-width-12,top-height-12],[right+12,bottom+12],[left-width-12,bottom+12],[12,12],[bounds.width-width-12,12]].map(([x,y])=>({x:Math.max(12,Math.min(bounds.width-width-12,x)),y:Math.max(minY,Math.min(maxY,y))}));
+    const clear=choices.find(({x,y})=>obstacles.every(r=>x+width+8<r.left-bounds.left||x-8>r.right-bounds.left||y+height+8<r.top-bounds.top||y-8>r.bottom-bounds.top))||choices[0];
+    popover.style.left=clear.x+'px';popover.style.top=clear.y+'px';
+  }
+  function openHotspot(next,pin=false,focus=false){
+    if(marker===next){pinned=pinned||pin;if(focus)$('a,button',popover)?.focus();return;}
+    closeHotspot();marker=next;scene=marker.closest('[data-scene]');popover=$('.hotspot-popover',scene);pinned=pin;
+    const template=document.getElementById('hotspot-'+marker.dataset.hotspot);
+    popover.replaceChildren(template.content.cloneNode(true));popover.hidden=false;marker.setAttribute('aria-expanded','true');
+    window.HGP?.syncSaved();
+    if(narrow.matches){$('[data-hotspot-mount]',sheet).append(popover);sheet.showModal();document.body.classList.add('scroll-locked');$('[data-hotspot-close]',sheet).focus();}
+    else{positionHotspot();if(focus)$('a,button',popover)?.focus();}
+  }
+  $('[data-hotspot-close]',sheet).addEventListener('click',()=>closeHotspot(true));
+  sheet.addEventListener('cancel',e=>{e.preventDefault();closeHotspot(true)});
+  sheet.addEventListener('close',()=>{if(!sheet.open&&marker)closeHotspot(true)});
+  sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)closeHotspot(true)}});
+  sheet.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const nodes=$$('a[href],button',sheet).filter(n=>n.getClientRects().length);if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0]?.focus()}});
+  document.addEventListener('pointerdown',e=>{if(marker&&!e.target.closest('[data-hotspot],.hotspot-popover,#hotspot-sheet'))closeHotspot()},true);
+  document.addEventListener('focusin',e=>{if(marker&&!e.target.closest('[data-hotspot],.hotspot-popover,#hotspot-sheet'))closeHotspot()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&marker){e.preventDefault();closeHotspot(true)}});
+  narrow.addEventListener('change',()=>{closeHotspot(true);configureMarkers()});
+  addEventListener('resize',positionHotspot);
+  function configureMarkers(){$$('[data-hotspot]').forEach(n=>{n.setAttribute('aria-controls',narrow.matches?'hotspot-sheet':'hotspot-popover-'+n.closest('[data-scene]').dataset.scene);if(narrow.matches)n.setAttribute('aria-haspopup','dialog');else n.removeAttribute('aria-haspopup')})}
+  let mounted=null,controller=null,observer=null;
+  function mount(){
+    const main=$('main');if(main===mounted)return;
+    controller?.abort();observer?.disconnect();closeHotspot();closeMega();mounted=main;
+    if(document.body.dataset.page!=='home')return;
+    controller=new AbortController();const signal=controller.signal;
+    $$('[data-hotspot]',main).forEach(n=>n.hidden=false);$$('.hotspot-fallback',main).forEach(n=>n.hidden=true);configureMarkers();
+    main.addEventListener('click',e=>{
+      const next=e.target.closest('[data-hotspot]');if(next){if(marker===next&&pinned)closeHotspot(true);else openHotspot(next,true,e.detail===0);}
+      const choice=e.target.closest('[data-material]');if(choice){e.preventDefault();selectMaterial(choice,true);}
+    },{signal});
+    main.addEventListener('pointerover',e=>{const next=e.target.closest('[data-hotspot]');if(next&&!next.contains(e.relatedTarget)&&!narrow.matches&&e.pointerType==='mouse')openHotspot(next)},{signal});
+    main.addEventListener('focusin',e=>{const next=e.target.closest('[data-hotspot]');if(next&&!narrow.matches&&!restoringHotspot)openHotspot(next)},{signal});
+    main.addEventListener('keydown',e=>{
+      const choice=e.target.closest('[data-material]');if(choice&&[' ','ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
+        e.preventDefault();const choices=$$('[data-material]',main),i=choices.indexOf(choice),index=e.key==='Home'?0:e.key==='End'?choices.length-1:e.key==='ArrowLeft'?(i+choices.length-1)%choices.length:e.key==='ArrowRight'?(i+1)%choices.length:i;
+        selectMaterial(choices[index],true);choices[index].focus();
+      }
+      if(e.key==='ArrowDown'&&e.target.matches('[data-hotspot]')){e.preventDefault();openHotspot(e.target,true,true)}
+    },{signal});
+    function selectMaterial(choice,animate=false){
+      const id=choice.dataset.material;
+      $$('[data-material]',main).forEach(n=>{n.setAttribute('role','button');n.setAttribute('aria-pressed',String(n===choice))});
+      $$('[data-material-panel]',main).forEach(panel=>{panel.hidden=panel.dataset.materialPanel!==id;panel.classList.toggle('is-changing',animate&&!panel.hidden)});
+      if(animate)choice.focus({preventScroll:true});
+    }
+    selectMaterial($('[data-material]',main));
+    $$('.workflow-step',main).forEach(step=>step.addEventListener('toggle',()=>{if(step.open)$$('.workflow-step',main).forEach(other=>{if(other!==step)other.open=false})},{signal}));
+    if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+      observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('p-revealed');observer.unobserve(entry.target)}}),{threshold:.12});
+      $$('.p-heading,.story-image',main).forEach(n=>observer.observe(n));
+    }
+  }
+  document.addEventListener('hgp:mount',mount);
+  const closeNavigation=window.HGP.closeNavigation;
+  window.HGP.closeNavigation=()=>{closeMega();closeHotspot();closeNavigation()};
+  mount();
+})();

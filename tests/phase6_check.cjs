@@ -8,10 +8,10 @@ const {chromium,webkit,devices}=require('../.browser-check/qa/node_modules/playw
  await page.emulateMedia({reducedMotion:'reduce'});await go('mau-noi-that/');
  const referenceUI=await page.locator('[data-catalog-choice]').count()>0;
  ok('first product photograph visible in first mobile viewport',await page.locator('.card-image').first().evaluate(n=>{const r=n.getBoundingClientRect();return r.top>72&&r.bottom<innerHeight}));
- await page.locator('[data-filter-open]').tap();ok('native filter sheet opens',await page.locator('#catalog-sheet').evaluate(n=>n.open));
+ ok('eight reference choices visible without opening an overlay',await page.locator('[data-catalog-choice]:visible').count()===8&&await page.locator('[data-filter-open]').isHidden());
  await page.locator('[data-catalog-choice=room][data-value=room0]').tap();await page.locator('[data-catalog-choice=wood][data-value=wood0]').tap();
  ok('count and result action reflect two filters',await page.locator('[data-filter-count]').textContent()==='2'&&(await page.locator('[data-filter-apply]').textContent()).includes('3'));
- await page.keyboard.press('Escape');ok('Escape restores filter trigger',await page.locator('[data-filter-open]').evaluate(n=>n===document.activeElement));
+ await page.locator('[data-catalog-choice=wood][data-value=wood0]').focus();await page.keyboard.press('Tab');ok('inline filters keep keyboard navigation in page',await page.evaluate(()=>document.activeElement.matches('[data-catalog-choice],button,a,input')));
  await page.locator('[name=sample-query]').fill('go');ok('query room and material synchronized to URL',await page.evaluate(()=>{const q=new URL(location.href).searchParams;return q.get('q')==='go'&&q.get('room')==='room0'&&q.get('wood')==='wood0'}));
  ok('three individual condition chips',await page.locator('[data-remove-filter]').count()===3);await page.locator('[data-remove-filter=wood]').tap();ok('one chip removes only its condition',await page.evaluate(()=>!new URL(location.href).searchParams.has('wood')&&new URL(location.href).searchParams.get('room')==='room0'));
  if(referenceUI)await page.locator('[data-reference-reset]').tap();else{await page.locator('[data-filter-open]').tap();await page.locator('#catalog-sheet [data-clear-filters]').tap();await page.locator('[data-filter-apply]').tap();}ok('reset returns twelve samples',await page.locator('main .editorial-card:visible').count()===12);
@@ -34,7 +34,7 @@ const {chromium,webkit,devices}=require('../.browser-check/qa/node_modules/playw
  await page.setViewportSize({width:1280,height:800});await go('mau-noi-that/');ok('desktop filters are inline',await page.locator(referenceUI?'[data-filter-inline] [data-catalog-choice]':'[data-filter-inline] select').count()===(referenceUI?8:2)&&await page.locator('[data-filter-open]').isHidden());
  await go('');await page.locator('#more-trigger-desktop').tap();await page.locator('#more-panel-desktop .more-label').tap();ok('More guard survives internal touch at 360px panel width',await page.locator('#more-trigger-desktop').getAttribute('aria-expanded')==='true'&&await page.locator('#more-panel-desktop').boundingBox().then(r=>r.width>=340&&r.width<=380));
  await page.setViewportSize({width:320,height:844});await go('mau-noi-that/');await page.locator('[name=sample-query]').fill('x'.repeat(100));await page.locator('[name=sample-query]').blur();ok('long catalog query wraps without horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- { await page.locator('[data-filter-open]').tap();await page.keyboard.press('Shift+Tab');ok('filter sheet keeps keyboard focus inside dialog',await page.evaluate(()=>document.querySelector('#catalog-sheet').contains(document.activeElement)));await page.keyboard.press('Escape');}
+ ok('all mobile reference controls remain reachable at 320px',await page.locator('[data-catalog-choice]:visible').count()===8&&await page.locator('[data-catalog-choice]').evaluateAll(a=>a.every(n=>n.getBoundingClientRect().width>=44&&n.getBoundingClientRect().height>=44)));
 
  await go('tim-kiem/?q='+('x'.repeat(100)));ok('long global search query wraps without horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{await browser.close();}

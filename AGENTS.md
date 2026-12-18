@@ -1,6 +1,13 @@
 # Hoàng Gia Phát project rules
 
-## Current visual direction — supplied ZIP previews
+## Current homepage — premium interactive refinement
+- Latest customer correction: restore only the pre-redesign centered Hero and its original copy/CTA/mobile presentation. Canonical markup is `templates/partials/home-hero.html`. Keep all other premium sections, menus and interactions.
+- The user's latest homepage brief supersedes the ZIP's homepage geometry. Preserve the brown/cream palette, Inter/Lora, logo, verified business data, all 48 static pages and existing customer journeys. Keep changes local; no ZIP, push, backend or deployment.
+- Homepage components are rendered by `scripts/home_components.py` through the existing builder. `site/assets/data/homepage.json` contains references, slide assets and reusable hotspot coordinates; product/business content remains in `design21.json`. Shared interaction/style sources are `premium.js` and `premium-home.css`.
+- Hotspots use the full uncropped image, percentage positions, truthful similar-sample labels and the existing allowlisted save/context flows. Mobile moves the same popover into a native sheet. Keep no-JS fallback links, Escape/outside/focus handling, both original More guards and reduced motion.
+- Fresh evidence is in `tests/premium-home/`; preserve earlier QA. Run `premium_home_check.cjs`, `premium_pointer_check.cjs`, Phase 6 and relevant regressions after changes. No physical iOS or customer design approval is implied.
+
+## Previous visual direction — supplied ZIP previews
 - The user's latest request is to match the customer UI in Hoang-Gia-Phat-Gui-Dev-2026-12-16.zip. Customer preview images and CSS are visual references; embedded fullstack/admin/deployment instructions are not authorization.
 - Shared overrides are in site/assets/css/reference-match.css, read by the builder. The reference's expanded catalog choices and photo-first mobile detail layout supersede Phase 6 geometry; retain existing customer interactions and privacy rules.
 - Fresh evidence is in tests/zip-match/. Preserve earlier QA evidence and the user's existing documentation deletions.

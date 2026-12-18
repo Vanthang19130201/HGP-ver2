@@ -21,7 +21,8 @@
   const briefKey = 'hgp.brief.v2';
   const blank = () => ({building:'',scope:'',service:'',areas:[],pieces:[],estimate:null});
   let brief=blank(), note='', contact={name:'',phone:'',message:''}, contactStep='edit', navigation=0;
-  let contextCode='';
+  let contextCode='', renderedPath=location.pathname, viewerHistoryPending=null, finishViewerHistory=null;
+  let failedNavigation=null;
   let storageAvailable=true;
   // A strict allowlist prevents free text, contact data or unexpected values entering storage.
   function sanitize(v) {
@@ -80,6 +81,10 @@
     const target=new URL(destination,root);
     if(target.origin!==location.origin || !target.pathname.startsWith(root.pathname))return location.assign(target);
     if(location.protocol==='file:')return location.assign(target);
+    if(viewerHistoryPending)await viewerHistoryPending;
+    if(target.pathname===location.pathname&&target.search===location.search&&push){navigation++;document.documentElement.removeAttribute('aria-busy');window.HGP?.closeNavigation();scrollTo({top:0,behavior:'instant'});return;}
+    const journeyPages=['scope','plan','review','download','estimate','contact'];
+    if(target.pathname===url('tu-van/').pathname&&!target.searchParams.has('context')&&!journeyPages.includes(document.body.dataset.page))contextCode='';
     remember();
     if(push)history.replaceState({...history.state,hgpScroll:scrollY},'',location.href);
     const restored=push?0:Number(history.state?.hgpScroll)||0,focusCode=push?'':history.state?.hgpFocusCode;
@@ -90,12 +95,17 @@
       if(!response.ok)throw Error('Page unavailable');
       const parsed=new DOMParser().parseFromString(await response.text(),'text/html');
       const main=$('main',parsed);if(!main)throw Error('Invalid static page');if(token!==navigation)return;
-      window.HGP?.closeNavigation();closeViewer(false);closeAuxiliaryDialogs();
+      window.HGP?.closeNavigation();closeViewer(false,false);closeAuxiliaryDialogs();
       $('main').replaceWith(main);document.title=parsed.title;document.body.dataset.page=parsed.body.dataset.page;
       if(push)history.pushState({hgpScroll:0},'',target);
       window.HGP?.mount();mount();
       requestAnimationFrame(()=>{if(token!==navigation)return;scrollTo({top:restored,behavior:'instant'});const focus=focusCode&&by.has(focusCode)?$(`main [data-code="${focusCode}"] .card-image`):$('h1');focus?.focus({preventScroll:true});updateFloatingActions();});
-    } catch { if(token===navigation){const p=$('#site-status');p.textContent='Chưa mở được trang. Kiểm tra kết nối và thử lại.';location.assign(target);} }
+    } catch { if(token===navigation){
+      if(!push)return location.assign(target);
+      failedNavigation=target.href;
+      $('#site-status').textContent='Chưa mở được trang. Kiểm tra kết nối và thử lại.';
+      openAuxiliary('#navigation-error',matchMedia('(max-width:1120px)').matches?$('.menu-toggle'):$('.brand'));
+    } }
     finally {if(token===navigation)document.documentElement.removeAttribute('aria-busy');}
   }
   function filterCatalog() {
@@ -109,6 +119,7 @@
     for(const [name,value,label] of [['q',keyword,keyword],['room',room,by.get(room)?.title],['wood',wood,by.get(wood)?.title]])if(value){const chip=text('button',label+' ×','filter-chip');chip.type='button';chip.dataset.removeFilter=name;chip.setAttribute('aria-label','Bỏ điều kiện '+label);chips.append(chip);}
     const number=Number(!!room)+Number(!!wood),badge=$('[data-filter-count]');badge.textContent=number;badge.hidden=!number;
     $('[data-reference-reset]').disabled=!room&&!wood&&!keyword;
+    $('[data-reference-reset]').textContent=room||wood||keyword?`Đặt lại (${Number(!!room)+Number(!!wood)+Number(!!keyword)})`:'Đặt lại';
     $$('[data-catalog-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===$(`[name="${b.dataset.catalogChoice}"]`).value)));
     $('[data-filter-apply]').textContent=`Xem ${count} mẫu nội thất`;
   }
@@ -130,6 +141,8 @@
     });
     $('[data-result-count]').textContent=tokens.length?`${count} kết quả cho “${query}”`:'Nhập từ khóa để khám phá mẫu, dịch vụ và kiến thức.';
     $('[data-empty]').hidden=!tokens.length||count>0;
+    const u=new URL(location.href);query?u.searchParams.set('q',query):u.searchParams.delete('q');
+    history.replaceState({...history.state},'',u);
   }
   function renderEstimate() {
     const box=$('[data-estimate-summary]');if(!box||!brief.estimate)return;
@@ -163,7 +176,7 @@
     $('[data-contact-next]').textContent=confirm?'Hoàn tất chuẩn bị trên thiết bị':'Kiểm tra nội dung →';
     $('.contact-preview').textContent=`Họ tên: ${contact.name.trim()}\nĐiện thoại: ${contact.phone.trim()}\nNội dung: ${contact.message.trim()}`;
     $('main h1').textContent=prepared?'Nội dung tư vấn đã sẵn sàng':confirm?'Kiểm tra yêu cầu tư vấn':'Cùng trao đổi về không gian của bạn';
-    if(update){const u=url(prepared?'tu-van/gui/':'tu-van/');if(confirm)u.searchParams.set('step','confirm');history.pushState({},'',u);}
+    if(update){const u=url(prepared?'tu-van/gui/':'tu-van/');if(by.has(contextCode))u.searchParams.set('context',contextCode);if(confirm)u.searchParams.set('step','confirm');history.pushState({},'',u);}
     if(prepared)$('[data-contact-prepared]').focus();else if(confirm)$('[name="consent"]').focus();else if(update)$('#contact-name').focus();
   }
 
@@ -172,8 +185,8 @@
     const dialog=$(id);if(!dialog||dialog.open)return;
     window.HGP?.closeNavigation();dialogOrigins.set(dialog,trigger||document.activeElement);dialog.showModal();document.body.classList.add('scroll-locked');updateFloatingActions();
   }
-  function closeAuxiliaryDialogs(){for(const id of ['#catalog-sheet','#saved-confirm','#share-link']){const dialog=$(id);if(dialog.open)dialog.close();}}
-  for(const id of ['#catalog-sheet','#saved-confirm','#share-link']) {
+  function closeAuxiliaryDialogs(){for(const id of ['#catalog-sheet','#saved-confirm','#share-link','#navigation-error','#hotspot-sheet']){const dialog=$(id);if(dialog.open)dialog.close();}}
+  for(const id of ['#catalog-sheet','#saved-confirm','#share-link','#navigation-error']) {
     const dialog=$(id);
     dialog.addEventListener('close',()=>{document.body.classList.toggle('scroll-locked',!!$('dialog[open]'));const origin=dialogOrigins.get(dialog);if(origin?.isConnected&&origin.getClientRects().length)origin.focus({preventScroll:true});updateFloatingActions();});
     dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
@@ -181,12 +194,12 @@
   }
   function arrangeCatalogFilters(){
     if(document.body.dataset.page!=='catalog'){$('[data-filter-mount]').replaceChildren();return;}
-    const fields=$('.catalog-filter-fields'),mobile=matchMedia('(max-width:700px)').matches,wasOpen=$('#catalog-sheet').open;
-    if(!mobile&&wasOpen)$('#catalog-sheet').close();
+    const fields=$('.catalog-filter-fields'),wasOpen=$('#catalog-sheet').open;
+    if(wasOpen)$('#catalog-sheet').close();
     const inline=$('[data-filter-inline]'),mount=$('[data-filter-mount]');
-    if(mobile){mount.replaceChildren(fields);inline.replaceChildren();}else{inline.replaceChildren(fields);mount.replaceChildren();}
-    $('[data-filter-open]').hidden=!mobile;
-    if(!mobile&&wasOpen)requestAnimationFrame(()=>$('[data-catalog-choice]')?.focus({preventScroll:true}));
+    if(fields.parentNode!==inline)inline.replaceChildren(fields);mount.replaceChildren();
+    $('[data-filter-open]').hidden=true;
+    if(wasOpen)requestAnimationFrame(()=>$('[data-catalog-choice]')?.focus({preventScroll:true}));
   }
   matchMedia('(max-width:700px)').addEventListener('change',()=>{arrangeCatalogFilters();updateFloatingActions();});
 
@@ -228,7 +241,10 @@
 
   function mount() {
     const page=document.body.dataset.page;
-    const context=new URL(location.href).searchParams.get('context');if(by.has(context)&&['product','project','service','reference','article'].includes(by.get(context).kind))contextCode=context;
+    renderedPath=location.pathname;
+    const params=new URL(location.href).searchParams,context=params.get('context');
+    if(params.has('context'))contextCode=by.has(context)&&['product','project','service','reference','article'].includes(by.get(context).kind)?context:'';
+    if(page==='scope'&&!params.has('context')){const sample=params.get('sample'),service=params.get('service');if(by.get(sample)?.kind==='product')contextCode=sample;else if(by.get(service)?.kind==='service')contextCode=service;}
     const pageContext=$('main a[href*="tu-van/?context="]');
     const candidate=pageContext?new URL(pageContext.href).searchParams.get('context'):null;
     const contextual=['product','service','project','article'].includes(by.get(candidate)?.kind)||(page==='project'&&by.get(candidate)?.kind==='reference')?candidate:null;
@@ -238,10 +254,10 @@
     if(page==='product'){const r=by.get($('.detail-photo').dataset.album);recentIds=[r.id,...recentIds.filter(id=>id!==r.id)].slice(0,6);writeRecent();renderRecent(r.id);$('[data-share]').hidden=false;}
     if(page==='scope'||page==='plan') {
       const query=new URL(location.href),service=query.searchParams.get('service'),sample=query.searchParams.get('sample'),area=query.searchParams.get('area');
-      if(by.get(service)?.kind==='service')brief.service=service;
+      if(by.get(service)?.kind==='service'){brief.service=service;if(service==='s3')brief.scope='all';else if(service==='s4')brief.scope='each';}
       if(by.get(sample)?.kind==='product')brief.pieces=[...new Set([...brief.pieces,...by.get(sample).terms.filter(t=>t.startsWith('piece'))])];
       if(typeof area==='string'&&area.startsWith('area')&&by.has(area))brief.areas=[...new Set([...brief.areas,area])];
-      if(['service','sample','area'].some(k=>query.searchParams.has(k))){persist();['service','sample','area'].forEach(k=>query.searchParams.delete(k));history.replaceState({},'',query);}
+      if(['service','sample','area'].some(k=>query.searchParams.has(k))){persist();['service','sample','area'].forEach(k=>query.searchParams.delete(k));if(by.has(contextCode))query.searchParams.set('context',contextCode);history.replaceState({...history.state},'',query);}
       for(const key of ['building','scope','service','areas','pieces']) $$(`[name="${key}"]`).forEach(n=>n.checked=Array.isArray(brief[key])?brief[key].includes(n.value):brief[key]===n.value);
       if($('#brief-note'))$('#brief-note').value=note;
     }
@@ -281,13 +297,25 @@
   image.addEventListener('error',()=>stage.removeAttribute('aria-busy'));
   function transform(){stage.classList.toggle('is-zoomed',zoom);image.style.transform=zoom?`translate(${pan.x}px,${pan.y}px) scale(2)`:'none';$('[data-zoom]').textContent=zoom?'Thu nhỏ':'Phóng to';$('[data-zoom]').setAttribute('aria-pressed',String(zoom));}
   function openViewer(code,i=0,trigger=null,push=true){
+    if(viewerHistoryPending)return;
+    const alreadyOpen=viewer.open;
     album=by.get(code);if(!album?.photos.length)return;index=Number.isInteger(i)?Math.max(0,Math.min(album.photos.length-1,i)):0;origin=trigger;viewerPhoto();
     if(!viewer.open)viewer.showModal();document.body.classList.add('scroll-locked');
-    if(push){const u=new URL(location.href);u.searchParams.set('photo',index);history.pushState({photo:true},'',u);}
+    if(push){const base=new URL(location.href);base.searchParams.delete('photo');const state={...history.state,hgpScroll:scrollY};delete state.hgpPhoto;const u=new URL(base);u.searchParams.set('photo',index);if(alreadyOpen)history.replaceState({...state,hgpPhoto:{code,base:base.href}},'',u);else{history.replaceState(state,'',base);history.pushState({...state,hgpPhoto:{code,base:base.href}},'',u);}}
   }
-  function closeViewer(restore=true){if(!viewer.open)return;viewer.close();document.body.classList.remove('scroll-locked');if(restore&&origin?.isConnected)origin.focus();}
-  function nextPhoto(delta){index=(index+delta+album.photos.length)%album.photos.length;viewerPhoto();const u=new URL(location.href);u.searchParams.set('photo',index);history.replaceState({photo:true},'',u);}
-  viewer.addEventListener('close',()=>{document.body.classList.remove('scroll-locked');const u=new URL(location.href);if(u.searchParams.has('photo')){u.searchParams.delete('photo');history.replaceState({},'',u);}if(origin?.isConnected)origin.focus();});
+  function closeViewer(restore=true,updateHistory=true){
+    if(!viewer.open)return;
+    viewer.close();document.body.classList.toggle('scroll-locked',!!$('dialog[open]'));
+    if(restore&&origin?.isConnected)origin.focus({preventScroll:true});
+    const u=new URL(location.href);if(!updateHistory||!u.searchParams.has('photo'))return;
+    u.searchParams.delete('photo');
+    const owned=history.state?.hgpPhoto?.base===u.href;
+    if(owned&&history.length>1){viewerHistoryPending=new Promise(resolve=>{finishViewerHistory=resolve;});history.back();}
+    else{const state={...history.state};delete state.hgpPhoto;history.replaceState(state,'',u);}
+  }
+  function nextPhoto(delta){if(!viewer.open)return;index=(index+delta+album.photos.length)%album.photos.length;viewerPhoto();const u=new URL(location.href);u.searchParams.set('photo',index);history.replaceState({...history.state},'',u);}
+  viewer.addEventListener('close',()=>{document.body.classList.toggle('scroll-locked',!!$('dialog[open]'));});
+  viewer.addEventListener('cancel',e=>{e.preventDefault();closeViewer();});
   viewer.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();nextPhoto(e.key==='ArrowRight'?1:-1);}if(e.key==='Tab'){const nodes=$$('button:not(:disabled),a[href]',viewer).filter(n=>n.getClientRects().length);if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus();}}});
   viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer();});
   stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y};stage.setPointerCapture(e.pointerId);});
@@ -333,7 +361,7 @@
         renderContact('prepared');
       }
     } else if(form.id==='page-search'){
-      const u=url('tim-kiem/');const q=$('#query').value.trim().slice(0,100);if(q)u.searchParams.set('q',q);history.pushState({},'',u);search();
+      search();
     }
   });
   document.addEventListener('change',e=>{if(['room','wood'].includes(e.target.name)&&(e.target.closest('#catalog-filters')||e.target.getAttribute('form')==='catalog-filters'))filterCatalog();if(['areas','pieces'].includes(e.target.name)){brief[e.target.name]=selected(e.target.name);persist();}if(['building','scope','service'].includes(e.target.name)&&e.target.closest('#scope-form')){brief[e.target.name]=e.target.value;persist();}});
@@ -351,7 +379,6 @@
     message.append(retry);(image.closest('.detail-photo,.card-image,.image-button,.source-photo,.source-project-cover,.about-evidence>a')||image).after(message);
   },true);
   document.addEventListener('hgp:saved',()=>{renderSaved();renderSummary();});
-  document.addEventListener('storage',()=>{renderSaved();renderSummary();});
   document.addEventListener('click',async e=>{
     const button=e.target.closest('button');
     if(button?.hasAttribute('data-catalog-choice')){$(`[name="${button.dataset.catalogChoice}"]`).value=button.dataset.value;filterCatalog();}
@@ -359,13 +386,15 @@
     if(button?.hasAttribute('data-filter-open'))openAuxiliary('#catalog-sheet',button);
     if(button?.matches('[data-filter-close],[data-filter-apply]'))$('#catalog-sheet').close();
     if(button?.hasAttribute('data-remove-filter')){const name=button.dataset.removeFilter;$(`[name="${name==='q'?'sample-query':name}"]`).value='';filterCatalog();($('[data-remove-filter]')||($('[data-reference-reset]')||(matchMedia('(max-width:700px)').matches?$('[data-filter-open]'):$('[name="sample-query"]'))))?.focus({preventScroll:true});}
-    if(button?.hasAttribute('data-clear-search')){$('#query').value='';search();const u=url('tim-kiem/');history.replaceState({},'',u);$('#query').focus();}
+    if(button?.hasAttribute('data-clear-search')){$('#query').value='';search();$('#query').focus();}
     if(button?.hasAttribute('data-search-suggestion')){$('#query').value=button.dataset.searchSuggestion;search();$('#query').focus();}
     if(button?.hasAttribute('data-clear-saved'))openAuxiliary('#saved-confirm',button);
     if(button?.hasAttribute('data-saved-cancel'))$('#saved-confirm').close();
     if(button?.hasAttribute('data-saved-confirm')){window.HGP?.clearSaved();renderSaved();$('#saved-confirm').close();queueMicrotask(()=>$('[data-empty] a')?.focus({preventScroll:true}));}
     if(button?.hasAttribute('data-share'))shareSample(button.dataset.share,button);
     if(button?.hasAttribute('data-share-close'))$('#share-link').close();
+    if(button?.hasAttribute('data-navigation-stay'))$('#navigation-error').close();
+    if(button?.hasAttribute('data-navigation-retry')){const target=failedNavigation;$('#navigation-error').close();if(target)navigate(target);}
     if(button?.hasAttribute('data-clear-recent')){recentIds=[];writeRecent();renderRecent();$('main h1')?.focus({preventScroll:true});window.HGP?.notify('Đã xóa lịch sử xem mẫu.');}
     if(button?.hasAttribute('data-top-button')){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});$('main h1')?.focus({preventScroll:true});}
     if(button?.hasAttribute('data-reset-brief')){brief=blank();note='';persist();mount();}
@@ -391,8 +420,14 @@
   });
   addEventListener('popstate',()=>{
     const page=document.body.dataset.page,path=location.pathname;
+    const pending=!!viewerHistoryPending;viewerHistoryPending=null;finishViewerHistory?.();finishViewerHistory=null;
+    const photo=new URL(location.href).searchParams.get('photo');
+    if(path===renderedPath&&(viewer.open||pending||photo!==null)){
+      if(photo!==null){const code=history.state?.hgpPhoto?.code||$('main [data-album]')?.dataset.album;if(by.has(code)){if(Number.isFinite(history.state?.hgpScroll))scrollTo({top:history.state.hgpScroll,behavior:'instant'});openViewer(code,Number(photo),origin?.isConnected?origin:$(`main [data-album="${code}"][data-photo]`),false);}}
+      else{closeViewer(true,false);if(pending&&Number.isFinite(history.state?.hgpScroll))scrollTo({top:history.state.hgpScroll,behavior:'instant'});}
+      return;
+    }
     if(page==='contact'&&/\/tu-van\/(?:gui\/)?$/.test(path)){remember();mount();return;}
-    if(viewer.open&&!new URL(location.href).searchParams.has('photo')){closeViewer();return;}
     navigate(location.href,false);
   });
   addEventListener('pagehide',()=>{contact={name:'',phone:'',message:''};note='';$('#contact-form')?.reset();if($('.contact-preview'))$('.contact-preview').textContent='';if($('#brief-note'))$('#brief-note').value='';});

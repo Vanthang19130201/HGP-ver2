@@ -1,6 +1,7 @@
 """Build portable static customer pages. No application server or build step on hosting."""
 from pathlib import Path
 import html, json, re, unicodedata, hashlib, os, tempfile
+from home_components import render_home, render_navigation
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
@@ -17,6 +18,7 @@ def write_generated(path, content):
         if temporary.exists():temporary.unlink()
 records = json.loads((SITE/'assets/data/design21.json').read_text(encoding='utf-8'))
 by = {r['code']: r for r in records}
+home_config=json.loads((SITE/'assets/data/homepage.json').read_text(encoding='utf-8'))
 esc = html.escape
 def group(kind): return [r for r in records if r['kind'] == kind]
 def slug(s):
@@ -47,11 +49,29 @@ def image_dimensions(path):
 
 image_sizes={p.stem:image_dimensions(p) for p in (SITE/'assets/images/design21').glob('*.webp')}
 small_sizes={p.stem:image_dimensions(p) for p in (SITE/'assets/images/design21/small').glob('*.webp')}
+medium_sizes={p.stem:image_dimensions(p) for p in (SITE/'assets/images/design21/medium').glob('*.webp')}
+for entry in home_config['rooms']+home_config['materials']:
+    assert by[entry['sample']]['kind']=='product' and entry['code'] in by[entry['sample']]['terms'],entry
+seen_hotspots=set()
+for scene in home_config['scenes']:
+    assert scene['image'] in image_sizes,scene['image']
+    for hotspot in scene['hotspots']:
+        key=scene['id']+'-'+hotspot['id']
+        assert re.fullmatch(r'[a-z0-9-]+',key) and key not in seen_hotspots,key
+        assert by[hotspot['sample']]['kind']=='product' and all(isinstance(hotspot[k],(int,float)) and 0<=hotspot[k]<=100 for k in ['x','y']),hotspot
+        seen_hotspots.add(key)
+for slide in home_config['heroSlides']:
+    assert all((SITE/'assets/images'/slide[key]).is_file() for key in ['image','mobile']),slide
 
 def picture(name, alt, eager=False, columns=2, photo_note='ảnh minh họa'):
     width,height=image_sizes[name];small_width=small_sizes[name][0]
     sizes='(max-width:700px) calc(100vw - 32px), '+('(max-width:1000px) 46vw, 30vw' if columns==3 else '46vw')
-    return f'<img src="assets/images/design21/{name}.webp" srcset="assets/images/design21/small/{name}.webp {small_width}w, assets/images/design21/{name}.webp {width}w" sizes="{sizes}" width="{width}" height="{height}" alt="{esc(alt)} — {esc(photo_note)}" {"fetchpriority=high" if eager else "loading=lazy"}>'
+    if columns==1:sizes='(max-width:700px) calc(100vw - 40px), (max-width:1200px) calc(100vw - 80px), 1120px'
+    if columns==4:sizes='(max-width:700px) calc((100vw - 61px) / 4), (max-width:1200px) 13vw, 190px'
+    candidates=[f'assets/images/design21/small/{name}.webp {small_width}w']
+    if name in medium_sizes:candidates.append(f'assets/images/design21/medium/{name}.webp {medium_sizes[name][0]}w')
+    candidates.append(f'assets/images/design21/{name}.webp {width}w')
+    return f'<img src="assets/images/design21/{name}.webp" srcset="{", ".join(candidates)}" sizes="{sizes}" width="{width}" height="{height}" alt="{esc(alt)} — {esc(photo_note)}" {"fetchpriority=high" if eager else "loading=lazy"}>'
 def figure(r, eager=False):
     fields=r.get('fields',{});credit=fields.get('photoCredit','Ảnh minh họa')
     image=picture(r['photos'][0],fields.get('photoDescription',r['title']),eager,photo_note=credit)
@@ -95,7 +115,7 @@ def product_guides(r):
     return '<nav class="product-guides" aria-label="Hướng dẫn cho mẫu nội thất"><p>Đọc trước khi đặt làm</p>'+''.join(f'<a href="{x["url"]}">{esc(x["title"])} <span aria-hidden="true">↗</span></a>' for x in unique[:2])+'</nav>'
 def source_feature():
     r=by['source-house']
-    return '<article class="source-project-feature"><button class="source-project-cover" type="button" data-album="source-house" data-photo="0" aria-label="Xem album nội thất gỗ tự nhiên cho nhà phố">'+picture(r['photos'][0],'Vách gỗ và khu vực thang máy',photo_note='ảnh từ website Hoàng Gia Phát')+'<span>Xem album 4 ảnh ↗</span></button><div class="source-project-copy"><p class="eyebrow">TƯ LIỆU TỪ HOÀNG GIA PHÁT</p><h3>'+esc(r['title'])+'</h3><p>'+esc(r['body'])+'</p><p class="meta">Ảnh từ website Hoàng Gia Phát. <a href="'+esc(r['fields']['source'])+'" target="_blank" rel="noopener noreferrer">Xem nguồn ↗</a></p><div class="actions">'+link('Tư vấn hạng mục tương tự','tu-van/?context=source-house',True)+'<a class="text-link" href="'+r['url']+'">Xem chi tiết ↗</a>'+'</div></div></article>'
+    return '<article class="source-project-feature"><button class="source-project-cover" type="button" data-album="source-house" data-photo="0" aria-label="Xem album 4 ảnh nội thất gỗ tự nhiên cho nhà phố">'+picture(r['photos'][0],'Vách gỗ và khu vực thang máy',photo_note='ảnh từ website Hoàng Gia Phát')+'<span>Xem album 4 ảnh ↗</span></button><div class="source-project-copy"><p class="eyebrow">TƯ LIỆU TỪ HOÀNG GIA PHÁT</p><h3>'+esc(r['title'])+'</h3><p>'+esc(r['body'])+'</p><p class="meta">Ảnh từ website Hoàng Gia Phát. <a href="'+esc(r['fields']['source'])+'" target="_blank" rel="noopener noreferrer">Xem nguồn ↗</a></p><div class="actions">'+link('Tư vấn hạng mục tương tự','tu-van/?context=source-house',True)+'<a class="text-link" href="'+r['url']+'">Xem chi tiết ↗</a>'+'</div></div></article>'
 def source_project_page():
     r=by['source-house'];f=r['fields'];parts=f['detailSections']
     credit=f'<a href="{esc(f["source"])}" target="_blank" rel="noopener noreferrer">Ảnh từ website Hoàng Gia Phát · Xem bài đăng gốc ↗</a>'
@@ -124,32 +144,30 @@ def choices(name, values, multiple=False):
     return '<div class="choice-grid">'+''.join(f'<label class="choice"><input type="{"checkbox" if multiple else "radio"}" name="{name}" value="{v}"><span>{esc(t)}'+(f'<small>{esc(by[v]["body"])}</small>' if v in by and by[v]['kind']=='item' and by[v]['body'] else '')+'</span></label>' for v,t in values)+'</div>'
 def fieldset(legend, contents): return f'<fieldset><legend>{legend}</legend>{contents}</fieldset>'
 
-css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css','header-footer.css','customer-experience.css','footer-studio.css','knowledge.css','content-completion.css']]
+css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css','header-footer.css','customer-experience.css','footer-studio.css','knowledge.css','content-completion.css','final-refinement.css','premium-home.css']]
 css='\n'.join(css_parts)
 css=re.sub(r'/\*(?!\!)[\s\S]*?\*/','',css)
 css=re.sub(r'\s+',' ',css)
 css=re.sub(r'\s*([{}:;,])\s*',r'\1',css)
 write_generated(SITE/'assets/css/frontend.min.css',css)
 template=(ROOT/'templates/home.html').read_text(encoding='utf-8')
-template=template.replace('<!-- generated:source-feature -->',source_feature())
 old_data={'featured':['living','item1','bedroom']}
+old_data['heroSlides']=home_config['heroSlides']
 old_data['samples']=[dict(id=r['id'],code=r['code'],url=r['url'],name=r['title'],image='design21/'+r['photos'][0]+'.webp',width=image_sizes[r['photos'][0]][0],height=image_sizes[r['photos'][0]][1],smallWidth=small_sizes[r['photos'][0]][0],category=by[next(t for t in r['terms'] if t.startswith('room'))]['title'],categoryId={'room0':'living','room1':'kitchen','room2':'bedroom'}[next(t for t in r['terms'] if t.startswith('room'))],material=by[next(t for t in r['terms'] if t.startswith('wood'))]['title']) for r in group('product')]
 featured=[next(r for r in group('product') if r['id']==id) for id in old_data['featured']]
 homecards=''
 for i,r in enumerate(featured):
     item=next(x for x in old_data['samples'] if x['id']==r['id'])
     homecards+=f'<article class="sample-card" data-category="{item["categoryId"]}"><div class="sample-photo"><a class="image-button" href="{r["url"]}">{picture(r["photos"][0],r["title"],columns=3)}</a><button class="icon-button bookmark" data-save="{r["id"]}" aria-label="Lưu mẫu" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div><div class="card-caption"><span class="card-index">0{i+1}</span><div><h3><a href="{r["url"]}">{esc(r["title"])}</a></h3><p>{item["category"]} · {item["material"]}</p></div></div></article>'
-template=re.sub(r'(?<=<!-- generated:sample-grid:start -->).*?(?=<!-- generated:sample-grid:end -->)',homecards+'</div>',template,flags=re.S)
 homeprojects=''.join('<article><a class="image-button" href="'+r['url']+'">'+picture(r['photos'][0],r['title'])+'<span class="image-caption">Phối cảnh minh họa</span></a><h3><a href="'+r['url']+'">'+esc(r['title'])+'</a></h3><p class="meta">Phối cảnh minh họa · Album 3 ảnh</p><a class="article-link" href="'+r['url']+'">Khám phá không gian ↗</a></article>' for r in group('project'))
-homearticles=''.join('<article><a class="image-button" href="'+r['url']+'">'+picture(r['photos'][0],r['fields']['photoDescription'],photo_note=r['fields']['photoCredit'])+'</a><p class="article-category">'+esc(r['fields']['topic'])+'</p><h3><a href="'+r['url']+'">'+esc(r['title'])+'</a></h3><p>'+esc(r['fields']['summary'])+'</p><a class="article-link" href="'+r['url']+'">Đọc bài viết ↗</a></article>' for r in group('article')[:2])
-for gridname,content in [('project-grid',homeprojects),('article-grid',homearticles)]:
-    template=re.sub(r'(?<=<!-- generated:'+gridname+r':start -->).*?(?=<!-- generated:'+gridname+r':end -->)',content+'</div>',template,flags=re.S)
+
+template=template.replace('<!-- premium:home -->',render_home(by,home_config,picture,homecards,homeprojects,(ROOT/'templates/partials/home-work.html').read_text(encoding='utf-8'),(ROOT/'templates/partials/home-hero.html').read_text(encoding='utf-8')))
 template=re.sub(r'<script id="hgp-data" type="application/json">.*?</script>','<script id="hgp-data" type="application/json">'+json.dumps(old_data,ensure_ascii=False,separators=(',',':'))+'</script>',template,flags=re.S)
 template=re.sub(r'<link rel="preconnect"[^>]*>\s*','',template)
 template=re.sub(r'<link href="https://fonts.googleapis.com/[^>]*>', '<link href="assets/css/fonts.css" rel="stylesheet">',template)
 template=template.replace('assets/css/bootstrap.min.css','assets/css/bootstrap-base.css')
 template=template.replace('<head>','<head>\n<base href="{{BASE}}">')
-template=template.replace('</head>','<link href="assets/css/pages.css" rel="stylesheet">\n<script src="assets/js/pages.js" defer></script>\n<meta name="robots" content="noindex,nofollow">\n</head>')
+template=template.replace('</head>','<link href="assets/css/pages.css" rel="stylesheet">\n<script src="assets/js/premium.js" defer></script>\n<script src="assets/js/pages.js" defer></script>\n<meta name="robots" content="noindex,nofollow">\n</head>')
 template=re.sub(r'<dialog id="info-dialog".*?</dialog>', '', template, flags=re.S)
 template=template.replace('<h1>', '<h1 tabindex="-1">')
 template=template.replace('<body id="top">','<body id="top" data-page="{{PAGE}}">')
@@ -179,6 +197,13 @@ def convert_button(m):
 template=re.sub(r'<button([^>]*(?:data-(?:info|detail|project|article|need)="[^"]*"|data-select-categories)[^>]*)>(.*?)</button>',convert_button,template,flags=re.S)
 anchors={'#top':'./','#mau-noi-that':'mau-noi-that/','#dich-vu':'dich-vu/','#du-an':'du-an/','#gioi-thieu':'gioi-thieu/','#kien-thuc':'kien-thuc/','#lien-he':'tu-van/','#quy-trinh':'quy-trinh/'}
 for old,new in anchors.items(): template=template.replace('href="'+old+'"','href="'+new+'"')
+desktop_nav,mobile_nav=render_navigation(by,home_config,picture)
+for destination in desktop_nav:
+    needle='<a href="'+destination+'">'+('Mẫu nội thất' if destination.startswith('mau') else 'Dịch vụ')+'</a>'
+    template=template.replace(needle,desktop_nav[destination],1)
+    template=template.replace(needle,mobile_nav[destination],1)
+room_links='<details class="footer-room-links"><summary>Không gian nội thất</summary>'+''.join('<a href="mau-noi-that/?room='+e['code']+'">'+esc(by[e['code']]['title'])+'</a>' for e in home_config['rooms'])+'</details>'
+template=template.replace('<h3>Khám phá</h3>','<h3>Khám phá</h3>'+room_links)
 # Keep top links as local scrolling controls, even on a subpage.
 template=template.replace('href="./">Về đầu trang','href="#top" data-top>Về đầu trang')
 # The canonical template owns the complete shared footer.
@@ -186,7 +211,7 @@ template=template.replace('href="./">Về đầu trang','href="#top" data-top>V�
 image_names={'living-warm-wood':'tu-trang-tri','kitchen-island':'bep-dao','bedroom-wood':'ngu-oc-cho','living-sunlight':'sanh','kitchen-light-wood':'bep-soi','wardrobe':'tu-kich-tran','living-tv-wall':'can-ho','kitchen-dark-wood':'bep-lien-phong','tv-console':'ban-tra','living-display-shelves':'vach-tivi','kitchen-window':'bep-chu-u','armchairs':'sofa','workshop':'xuong'}
 for old,new in image_names.items(): template=template.replace('assets/images/'+old+'.jpg','assets/images/design21/'+new+'.webp')
 template=template.replace('id="hero-image" src="assets/images/design21/can-ho.webp"', 'id="hero-image" src="assets/images/design21/hero-can-ho.webp"')
-template=re.sub(r'(<img id="hero-image"[^>]*>)',r'<picture><source media="(max-width:520px)" srcset="assets/images/design21/hero-can-ho.webp">\1</picture>',template)
+template=re.sub(r'(<img id="hero-image"[^>]*>)',r'<picture><source media="(max-width:700px)" srcset="assets/images/design21/hero-can-ho-768.webp">\1</picture>',template)
 template=template.replace('</head>', '<link rel="preload" href="assets/fonts/lora-latin-400-normal-DnxXpLNu.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="assets/fonts/inter-latin-400-normal-C38fXH4l.woff2" as="font" type="font/woff2" crossorigin>\n</head>')
 template=re.sub(r'<link href="assets/css/(?:fonts|hgp|pages|bootstrap-base)\.css[^>]*>','',template)
 template=template.replace('</head>','{{HERO_PRELOAD}}<link href="assets/css/frontend.min.css" rel="stylesheet"></head>')
@@ -201,9 +226,9 @@ def emit(url, title, body, page='content'):
         s=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content="'+esc(title)+' — Bản trải nghiệm nội thất Hoàng Gia Phát.">',s)
     depth=len([p for p in url.split('/') if p]) if not url.endswith('.html') else 0
     s=s.replace('{{BASE}}','../'*depth or './').replace('{{PAGE}}',page if url else 'home')
-    s=s.replace('{{HERO_PRELOAD}}','<link rel="preload" href="assets/images/design21/hero-can-ho.webp" as="image" media="(max-width:520px)" fetchpriority="high"><link rel="preload" href="assets/images/design21/hero-can-ho.webp" as="image" media="(min-width:521px)" fetchpriority="high">' if not url else '')
+    s=s.replace('{{HERO_PRELOAD}}','<link rel="preload" href="assets/images/design21/hero-can-ho-768.webp" as="image" media="(max-width:700px)" fetchpriority="high"><link rel="preload" href="assets/images/design21/hero-can-ho.webp" as="image" media="(min-width:701px)" fetchpriority="high">' if not url else '')
     if page=='saved':s=s.replace('<div data-saved-grid>','<p data-saved-warning class="editorial-note" hidden>Trình duyệt chưa cho phép lưu mẫu lâu dài. Lựa chọn chỉ được giữ khi trang còn mở.</p><div data-saved-grid>')
-    for asset in ['assets/css/frontend.min.css','assets/js/main.js','assets/js/pages.js']:
+    for asset in ['assets/css/frontend.min.css','assets/js/main.js','assets/js/premium.js','assets/js/pages.js']:
         if not (SITE/asset).exists(): continue
         version=hashlib.sha256((SITE/asset).read_bytes()).hexdigest()[:12]
         s=re.sub(re.escape(asset)+r'(?:\?v=[^"\s]+)?',asset+'?v='+version,s)

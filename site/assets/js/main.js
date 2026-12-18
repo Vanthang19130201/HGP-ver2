@@ -93,7 +93,7 @@
         const item = samples.get(button.dataset.save);
         const saved = this.ids.has(button.dataset.save);
         button.setAttribute('aria-pressed', String(saved));
-        button.setAttribute('aria-label', `${saved ? 'Bỏ lưu' : 'Lưu'} ${item?.name || 'mẫu'}`);
+        button.setAttribute('aria-label', `${saved ? 'Bỏ lưu mẫu' : 'Lưu mẫu'} ${item?.name || 'nội thất'}`);
         if (!button.classList.contains('icon-button')) button.textContent = saved ? 'Bỏ lưu mẫu' : 'Lưu mẫu';
       });
       $$('.saved-count').forEach(count => { count.textContent = String(this.ids.size); count.hidden = !this.ids.size; });
@@ -104,11 +104,17 @@
   addEventListener('storage', event => {
     if (event.key !== SavedSamples.key && event.key !== null) return;
     SavedSamples.read(); SavedSamples.sync();
+    document.dispatchEvent(new Event('hgp:saved'));
   });
 
   // More navigation uses disclosure semantics: links/buttons retain native Tab behavior.
   let pointerMenu = null, pointerTarget = null;
+  const desktopMore = $('#more-trigger-desktop')?.closest('[data-more-menu]');
+  const canHoverMore = matchMedia('(min-width:1121px) and (hover:hover) and (pointer:fine)');
+  let moreTimer, openedByHover = false;
   function closeMoreMenu(menu = null, restoreFocus = false) {
+    clearTimeout(moreTimer);
+    openedByHover = false;
     const menus = menu ? [menu] : $$('[data-more-menu].is-open');
     menus.forEach(item => {
       const trigger = $('.more-trigger', item), panel = $('.more-panel', item);
@@ -141,11 +147,30 @@
   }
   function handleEscClose(event) {
     if (event.key !== 'Escape') return;
+    clearTimeout(moreTimer);
     const menu = $('[data-more-menu].is-open');
     if (!menu) return;
     event.preventDefault();
     closeMoreMenu(menu, true);
   }
+  desktopMore?.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || !canHoverMore.matches) return;
+    clearTimeout(moreTimer);
+    if (desktopMore.classList.contains('is-open')) return;
+    moreTimer = setTimeout(() => {
+      window.HGP?.closeNavigation();
+      openMoreMenu($('.more-trigger', desktopMore));
+      openedByHover = true;
+    }, 160);
+  });
+  desktopMore?.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    clearTimeout(moreTimer);
+    if (openedByHover) moreTimer = setTimeout(() => {
+      if (!desktopMore.querySelector('.more-panel').contains(document.activeElement) && pointerMenu !== desktopMore)
+        closeMoreMenu(desktopMore);
+    }, 220);
+  });
   document.addEventListener('click', event => {
     const trigger = event.target.closest('.more-trigger');
     // WebKit touch adjustment can retarget a tap on non-interactive panel text
@@ -179,6 +204,7 @@
   // Pointer interaction on panel labels/padding legitimately moves focus to body.
   // Do not make the panel inert before that pointer's click can finish.
   document.addEventListener('pointerdown', event => {
+    clearTimeout(moreTimer);
     pointerTarget = event.target;
     pointerMenu = event.target.closest('[data-more-menu]');
     handleOutsideClick(event);
@@ -264,15 +290,12 @@
   function HeroCarousel() {
     const root = $('.hero'), image = $('#hero-image'), count = $('#slide-count');
     if (!root || !image) return;
-    const slides = [
-      ['design21/hero-can-ho.webp','Phòng khách với hệ tủ TV gỗ'],
-      ['design21/tu-trang-tri.webp','Tủ trang trí liền vách bằng gỗ'],
-      ['design21/bep-dao.webp','Không gian bếp với đảo bếp']
-    ];
+    if(root.dataset.carouselBound)return;root.dataset.carouselBound='true';
+    const slides = data.heroSlides;
     let index = 0, shown = 0, version = 0, touch;
     const cache = new Map();
     function preload(i) {
-      const variant=i===0&&matchMedia('(max-width:520px)').matches?'design21/hero-can-ho.webp':slides[i][0];
+      const variant=matchMedia('(max-width:700px)').matches?slides[i].mobile:slides[i].image;
       if (!cache.has(variant)) cache.set(variant, new Promise((resolve, reject) => {
         const next = new Image(); next.src = new URL(`assets/images/${variant}`, document.baseURI).href;
         next.decode().then(() => resolve(next.src)).catch(error=>{cache.delete(variant);reject(error);});
@@ -286,16 +309,20 @@
       try {
         await preload(wanted);
         if (token !== version) return;
-        $('.hero-photo source')?.setAttribute('srcset',new URL(`assets/images/${wanted===0?'design21/hero-can-ho.webp':slides[wanted][0]}`,document.baseURI).href);
-        image.src = new URL(`assets/images/${slides[wanted][0]}`,document.baseURI).href; image.alt = `${slides[wanted][1]} — ảnh minh họa`;
+        const frame=$('.hero-photo'),previous=$('.hero-fade',frame);previous?.remove();
+        if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const fade=new Image();fade.className='hero-fade';fade.alt='';fade.setAttribute('aria-hidden','true');fade.src=image.currentSrc;frame.append(fade);requestAnimationFrame(()=>requestAnimationFrame(()=>fade.classList.add('is-fading')));setTimeout(()=>fade.remove(),360);}
+        $('.hero-photo source')?.setAttribute('srcset',new URL(`assets/images/${slides[wanted].mobile}`,document.baseURI).href);
+        image.src = new URL(`assets/images/${slides[wanted].image}`,document.baseURI).href; image.alt = `${slides[wanted].alt} — ảnh minh họa`;
         shown=wanted;
         root.dataset.slide=String(wanted);
         count.textContent = `0${wanted + 1} / 03`;
+        $$('[data-hero-slide]',root).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.heroSlide)===wanted)));
       } catch { if (token === version) { index = shown; announce('Chưa tải được ảnh. Vui lòng thử lại.'); } }
       finally { if (token === version) { root.removeAttribute('aria-busy'); image.classList.remove('loading'); } }
     }
     $('[data-prev]')?.addEventListener('click', () => show(-1));
     $('[data-next]')?.addEventListener('click', () => show(1));
+    $$('[data-hero-slide]',root).forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.heroSlide)-index)));
     root.addEventListener('keydown', event => { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); show(event.key === 'ArrowRight' ? 1 : -1); } });
     image.addEventListener('touchstart', event => { const point = event.changedTouches[0]; touch = {x:point.clientX,y:point.clientY}; }, {passive:true});
     image.addEventListener('touchend', event => {
@@ -380,7 +407,7 @@
     notify: (message)=>{announce(message);showFeedback(message);},
     sample: id=>samples.get(id),
     closeNavigation: () => { closeMoreMenu(); MobileNavigation.close(false); },
-    mount: () => { HeroCarousel(); SampleCollection.render(); SavedSamples.sync(); }
+    mount: () => { HeroCarousel(); SampleCollection.render(); SavedSamples.sync(); document.dispatchEvent(new Event('hgp:mount')); }
   };
   // Explicit cycling also keeps focus inside the page when the browser's native
   // dialog cycle would otherwise move it into browser chrome.

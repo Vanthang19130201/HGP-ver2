@@ -20,7 +20,6 @@
 .service-preparation li+li { margin-top:6px; }
 .product-copy .product-journey { margin-top:24px; }
 .catalog-search { display:flex; align-items:center; gap:12px; order:0; margin:0 0 24px; }
-.catalog-search:has(input:placeholder-shown):not([open]) { height:auto; overflow:visible; }
 .page-main .catalog-search #sample-query { width:100%; max-width:560px!important; min-height:48px; flex:1; }
 .catalog-tools { gap:0; }
 .catalog-reference-actions { align-items:center; justify-content:space-between; margin-top:12px; }
@@ -97,7 +96,6 @@ h3.inspiration-heading { font-size:24px; }
  body[data-page=catalog] .page-intro { margin-bottom:20px; }
  .catalog-search { margin:0; gap:10px; }
  .page-main .catalog-search #sample-query { min-width:0; width:auto; max-width:none!important; font-size:16px; }
- body[data-page=catalog] [data-filter-open]:not([hidden]) { display:inline-flex!important; flex:none; min-height:48px; font-size:13px; padding:10px 13px; }
  .catalog-filter-fields { grid-template-columns:1fr; }
  .catalog-reference-actions { margin-top:6px; }
  body[data-page=catalog] [data-result-count] { margin:8px 0 16px; font-size:13px; }
