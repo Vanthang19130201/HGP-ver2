@@ -367,6 +367,9 @@
     else {SampleCollection.filter=SampleCollection.filter===button.dataset.filter?'all':button.dataset.filter;SampleCollection.render();}
   });
   SavedSamples.sync();
+  const footerWide=matchMedia('(min-width:1001px)');
+  const mountFooter=()=>{const details=$('.footer-studio .footer-details');if(details)details.open=footerWide.matches;};
+  footerWide.addEventListener('change',mountFooter);mountFooter();
   // Shared static-page navigation keeps the header and the disclosure fix intact.
   window.HGP = {
     syncSaved: () => SavedSamples.sync(),

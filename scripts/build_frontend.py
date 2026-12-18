@@ -89,7 +89,7 @@ def choices(name, values, multiple=False):
     return '<div class="choice-grid">'+''.join(f'<label class="choice"><input type="{"checkbox" if multiple else "radio"}" name="{name}" value="{v}"><span>{esc(t)}'+(f'<small>{esc(by[v]["body"])}</small>' if v in by and by[v]['kind']=='item' and by[v]['body'] else '')+'</span></label>' for v,t in values)+'</div>'
 def fieldset(legend, contents): return f'<fieldset><legend>{legend}</legend>{contents}</fieldset>'
 
-css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css','header-footer.css','customer-experience.css']]
+css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css','header-footer.css','customer-experience.css','footer-studio.css']]
 css='\n'.join(css_parts)
 css=re.sub(r'/\*(?!\!)[\s\S]*?\*/','',css)
 css=re.sub(r'\s+',' ',css)

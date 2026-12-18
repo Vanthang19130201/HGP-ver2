@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "name": "drawer Tab and Shift-Tab containment",
+      "passed": true
+    },
+    {
+      "name": "drawer Escape and focus",
+      "passed": true
+    },
+    {
+      "name": "viewer keyboard containment",
+      "passed": true
+    },
+    {
+      "name": "viewer Escape unlocks",
+      "passed": true
+    },
+    {
+      "name": "carousel keyboard next",
+      "passed": true
+    },
+    {
+      "name": "vertical movement does not change slide",
+      "passed": true
+    },
+    {
+      "name": "skip link focuses main",
+      "passed": true
+    },
+    {
+      "name": "malformed fragment safe",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

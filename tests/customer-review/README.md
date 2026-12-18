@@ -1,6 +1,6 @@
 # Local customer review
 
-Frontend changes are local and have not been committed or pushed.
+Evidence from the customer review build, captured before the subsequent iStudio footer refinement. Fresh footer evidence is in `tests/footer-studio/`.
 
 - `before/`: the audit captures from baseline `5561e45`, preserved as before evidence.
 - `chrome-*-after.jpg` / `webkit-*-after.jpg`: current full-page captures after loading images, at 390 and 1440px. Home, catalog, projects, estimate and consultation were visually reviewed.

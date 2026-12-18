@@ -5,6 +5,7 @@ const out=process.env.HGP_QA_DIR||'tests/header-footer',company=JSON.parse(fs.re
 (async()=>{const checks=[],errors=[];fs.mkdirSync(out+'/after',{recursive:true});try{for(const engine of ['Chrome','WebKit']){
  const browser=await(engine==='Chrome'?chromium.launch({executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:true}):webkit.launch());
  try{const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));await page.emulateMedia({reducedMotion:'reduce'});
+ const footerShot=async file=>{const style=await page.addStyleTag({content:'.site-header{visibility:hidden!important}'});try{await page.locator('footer').screenshot({path:file});}finally{await style.evaluate(n=>n.remove());}};
  for(const width of [320,390,430,768,1024,1121,1280,1440,1920]){
   await page.setViewportSize({width,height:844});await page.goto('http://localhost:8080/mau-noi-that/');await page.waitForFunction(()=>getComputedStyle(document.body).fontFamily.includes('Inter'));await page.evaluate(()=>document.fonts.ready);
   const r=await page.evaluate(()=>{const a=document.querySelector('.brand').getBoundingClientRect(),b=document.querySelector('#navigation').getBoundingClientRect(),c=document.querySelector('.header-tools').getBoundingClientRect();return{overflow:document.documentElement.scrollWidth>innerWidth,overlap:b.width?(a.right>b.left||b.right>c.left):a.right>c.left};});assert.ok(!r.overflow&&!r.overlap,JSON.stringify({engine,width,...r}));
@@ -12,9 +13,10 @@ const out=process.env.HGP_QA_DIR||'tests/header-footer',company=JSON.parse(fs.re
   if(width<=1120){await page.locator('.menu-toggle').click();assert.ok(await page.locator('#mobile-drawer').evaluate(n=>n.open));await page.keyboard.press('Escape');assert.ok(await page.locator('.menu-toggle').evaluate(n=>n===document.activeElement));}
   assert.equal(await page.locator('footer .phone').getAttribute('href'),'tel:'+company.phone);assert.equal(await page.locator('footer .footer-location p').textContent(),company.address);
   assert.equal(new URL(await page.locator('.footer-map').getAttribute('href')).searchParams.get('query'),company.address);await page.locator('footer').scrollIntoViewIfNeeded();
-  if(engine==='Chrome'&&[320,390,768,1440,1920].includes(width)){await page.evaluate(()=>document.activeElement?.blur());await page.locator('header').screenshot({path:`${out}/after/header-${width}.png`});await page.locator('footer').screenshot({path:`${out}/after/footer-${width}.png`});}
-  await page.locator('.footer-details>summary').click();assert.ok(await page.locator('.footer-details nav a').first().isVisible());assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  if(engine==='Chrome'&&width===1440)await page.locator('footer').screenshot({path:`${out}/after/footer-expanded.png`});
+  assert.ok(await page.locator('.footer-socials a').evaluateAll(a=>a.length===2&&a.every(n=>n.getAttribute('aria-label')&&n.getBoundingClientRect().width>=44&&n.getBoundingClientRect().height>=44)),'named 44px social controls');
+  if(engine==='Chrome'&&[320,390,768,1440,1920].includes(width)){await page.evaluate(()=>document.activeElement?.blur());await page.locator('header').screenshot({path:`${out}/after/header-${width}.png`});await footerShot(`${out}/after/footer-${width}.png`);}
+  if(await page.locator('.footer-details>summary').isVisible())await page.locator('.footer-details>summary').click();assert.ok(await page.locator('.footer-details nav a').first().isVisible());assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(engine==='Chrome'&&width===1440)await footerShot(`${out}/after/footer-expanded.png`);
   checks.push({engine,width,...r,menuBreakpoint:true,contactLinks:true,footerAccordion:true});
  }
  await page.setViewportSize({width:1440,height:844});await page.goto('http://localhost:8080/');await page.evaluate(()=>document.fonts.ready);await page.locator('header').screenshot({path:`${out}/after/${engine}-header-home.png`});
