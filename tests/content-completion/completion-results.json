@@ -1,0 +1,837 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "name": "homepage generic consultation stays generic",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "source feature opens full four-photo page",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "header and footer preserve source project context",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "all source photographs open 0",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "photo focus restored 0",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "all source photographs open 1",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "photo focus restored 1",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "all source photographs open 2",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "photo focus restored 2",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "all source photographs open 3",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "photo focus restored 3",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "direct fourth-photo URL opens correct photo",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "source album wraps by keyboard",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "zoom remains available for real source photos",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "consultation summary contains actual source project title",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "about page connects to sourced evidence",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "specific service discussion dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "specific service discussion dich-vu/san-xuat-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "specific service discussion dich-vu/thi-cong-va-lap-dat/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "specific service discussion dich-vu/noi-that-tron-goi/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "specific service discussion dich-vu/noi-that-theo-yeu-cau/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "installation uses credited source photograph",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "three illustrated material guides clearly labelled",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "material checklists expand with keyboard",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "material guide retains catalog URL filter",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "nine practical FAQ answers",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "all FAQs expand and keep honest local-only form copy",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "contact FAQ preserves separate call and Zalo numbers",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "FAQ links reach sourced project details",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/tu-trang-tri-lien-vach/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/bep-dao-van-go-doc/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/phong-ngu-go-oc-cho/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/phong-khach-go-soi/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/tu-bep-go-soi-sang-mau/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/tu-ao-kich-tran/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/phong-khach-nau-am/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/tu-bep-lien-phong-an/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/ban-tra-va-ke-tivi-thap/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/vach-tivi-ket-hop-ke-mo/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/tu-bep-canh-vuon/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "two distinct guide links for sample mau-noi-that/sofa-tay-go-bo-cong/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "image retry is outside the gallery button",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "retry restores source image without opening gallery",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 320 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 320 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 320 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 320 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 320 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 390 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 390 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 390 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 390 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 390 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 430 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 430 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 430 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 430 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 430 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 768 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 768 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 768 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 768 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 768 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1024 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1024 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1024 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1024 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1024 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1280 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1280 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1280 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1280 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1280 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1440 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1440 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1440 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1440 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1440 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1920 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1920 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1920 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1920 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no overflow 1920 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "homepage generic consultation stays generic",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "source feature opens full four-photo page",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "header and footer preserve source project context",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "all source photographs open 0",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "photo focus restored 0",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "all source photographs open 1",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "photo focus restored 1",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "all source photographs open 2",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "photo focus restored 2",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "all source photographs open 3",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "photo focus restored 3",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "direct fourth-photo URL opens correct photo",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "source album wraps by keyboard",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "zoom remains available for real source photos",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "consultation summary contains actual source project title",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "about page connects to sourced evidence",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "specific service discussion dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "specific service discussion dich-vu/san-xuat-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "specific service discussion dich-vu/thi-cong-va-lap-dat/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "specific service discussion dich-vu/noi-that-tron-goi/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "specific service discussion dich-vu/noi-that-theo-yeu-cau/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "installation uses credited source photograph",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "three illustrated material guides clearly labelled",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "material checklists expand with keyboard",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "material guide retains catalog URL filter",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "nine practical FAQ answers",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "all FAQs expand and keep honest local-only form copy",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "contact FAQ preserves separate call and Zalo numbers",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "FAQ links reach sourced project details",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/tu-trang-tri-lien-vach/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/bep-dao-van-go-doc/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/phong-ngu-go-oc-cho/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/phong-khach-go-soi/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/tu-bep-go-soi-sang-mau/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/tu-ao-kich-tran/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/phong-khach-nau-am/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/tu-bep-lien-phong-an/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/ban-tra-va-ke-tivi-thap/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/vach-tivi-ket-hop-ke-mo/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/tu-bep-canh-vuon/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "two distinct guide links for sample mau-noi-that/sofa-tay-go-bo-cong/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "image retry is outside the gallery button",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "retry restores source image without opening gallery",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 320 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 320 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 320 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 320 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 320 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 390 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 390 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 390 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 390 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 390 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 430 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 430 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 430 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 430 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 430 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 768 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 768 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 768 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 768 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 768 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1024 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1024 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1024 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1024 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1024 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1280 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1280 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1280 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1280 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1280 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1440 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1440 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1440 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1440 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1440 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1920 du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1920 gioi-thieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1920 vat-lieu/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1920 cau-hoi/",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no overflow 1920 dich-vu/thiet-ke-noi-that/",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "routes": 48,
+  "limits": "Windows Chrome/WebKit emulation. No new verified workshop, physical material swatch or alternate product photographs were available."
+}

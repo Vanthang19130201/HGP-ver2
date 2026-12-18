@@ -120,5 +120,14 @@
         ]
       }
     ]
+  },
+  "contentCompletion": {
+    "sourceProjectPage": "du-an/noi-that-go-tu-nhien-cho-nha-pho/",
+    "projectSource": "https://noithathoanggiaphat.com/thi-cong-noi-that-go-tu-nhien-cho-nha-pho-tinh-te-tu-mat-tien-den-khong-gian-ben-trong",
+    "serviceReferences": [
+      "https://noithathoanggiaphat.com/tu-van-khach-hang",
+      "https://noithathoanggiaphat.com/thiet-ke-y-tuong"
+    ],
+    "note": "Service discussion checklists describe items to confirm, not fixed deliverables, times or policies. Existing illustrations retained where real workshop/material/product-angle photographs are unverified. No old payment percentages or schedules were imported."
   }
 }

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "engines": [
+    "Chrome",
+    "WebKit"
+  ],
+  "widths": [
+    320,
+    390,
+    1440
+  ],
+  "change": "Final guide button padding adjusted after visual review."
+}

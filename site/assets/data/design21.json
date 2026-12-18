@@ -32,7 +32,13 @@
     "title": "Gỗ óc chó",
     "body": "Vân nổi và tông nâu sâu hợp với các mảng tủ lớn. Xem mẫu dưới ánh sáng thực tế trước khi chốt màu.",
     "photos": [],
-    "fields": {},
+    "fields": {
+      "checklist": [
+        "Đối chiếu vân và màu trên mẫu vật liệu thực tế.",
+        "Thống nhất cấu tạo từng bộ phận, kích thước và chi tiết liên kết.",
+        "Xem mức hoàn thiện bề mặt dưới ánh sáng dự kiến."
+      ]
+    },
     "terms": []
   },
   {
@@ -41,7 +47,13 @@
     "title": "Gỗ sồi",
     "body": "Màu sáng, dễ kết hợp với đá và tường trung tính.",
     "photos": [],
-    "fields": {},
+    "fields": {
+      "checklist": [
+        "Đặt mẫu cạnh màu sàn, tường và các món đồ sẽ giữ lại.",
+        "Trao đổi cách hoàn thiện và cảm nhận bề mặt mong muốn.",
+        "Ghi rõ vật liệu từng bộ phận trong phương án."
+      ]
+    },
     "terms": []
   },
   {
@@ -50,7 +62,13 @@
     "title": "Gỗ công nghiệp",
     "body": "Đối chiếu loại cốt, lớp phủ và cách xử lý cạnh với vị trí sử dụng.",
     "photos": [],
-    "fields": {},
+    "fields": {
+      "checklist": [
+        "Xác nhận tên loại cốt và vị trí dự kiến sử dụng.",
+        "Đối chiếu lớp phủ, mã bề mặt và màu mẫu thực tế.",
+        "Làm rõ cách xử lý cạnh và liên kết khi lắp đặt."
+      ]
+    },
     "terms": []
   },
   {
@@ -374,7 +392,21 @@
       "tu-trang-tri"
     ],
     "fields": {
-      "label": "Thiết kế"
+      "label": "Thiết kế",
+      "discussion": [
+        {
+          "title": "Hiện trạng và công năng",
+          "text": "Trao đổi mặt bằng, thói quen sinh hoạt và các món đồ muốn giữ lại để làm rõ cách bố trí."
+        },
+        {
+          "title": "Hình thức và vật liệu",
+          "text": "Đối chiếu ảnh tham khảo, màu sắc và mẫu bề mặt. Ghi lại phần đã chọn và phần cần xem thêm."
+        },
+        {
+          "title": "Hồ sơ và phạm vi thiết kế",
+          "text": "Xác nhận loại bản vẽ, mức độ chi tiết, hạng mục và cách trao đổi điều chỉnh trước khi thống nhất phương án."
+        }
+      ]
     },
     "terms": []
   },
@@ -387,7 +419,21 @@
       "xuong"
     ],
     "fields": {
-      "label": "Sản xuất"
+      "label": "Sản xuất",
+      "discussion": [
+        {
+          "title": "Bản vẽ và kích thước",
+          "text": "Đối chiếu bản vẽ với hiện trạng, cách chia khoang và kích thước cần xác nhận trước khi sản xuất."
+        },
+        {
+          "title": "Vật liệu và phụ kiện",
+          "text": "Ghi rõ vật liệu từng bộ phận, mẫu bề mặt và loại phụ kiện được lựa chọn cho từng hạng mục."
+        },
+        {
+          "title": "Phạm vi sản xuất và bàn giao",
+          "text": "Trao đổi phần gia công, vận chuyển, lắp đặt và các nội dung cần kiểm tra khi nhận bàn giao."
+        }
+      ]
     },
     "terms": []
   },
@@ -397,10 +443,27 @@
     "title": "Thi công và lắp đặt",
     "body": "Đo lại hiện trạng, kiểm tra lối vận chuyển và vị trí điện nước. Lắp đặt, căn chỉnh và nghiệm thu từng hạng mục.",
     "photos": [
-      "bep-lien-phong"
+      "source-house-3"
     ],
     "fields": {
-      "label": "Thi công và lắp đặt"
+      "label": "Thi công và lắp đặt",
+      "discussion": [
+        {
+          "title": "Điều kiện hiện trường",
+          "text": "Kiểm tra đường vận chuyển, vị trí tập kết và các điểm cần phối hợp với hiện trạng điện nước."
+        },
+        {
+          "title": "Phương án lắp đặt",
+          "text": "Thống nhất vị trí, thứ tự hạng mục và cách xử lý các điểm giao với tường, sàn hoặc thiết bị."
+        },
+        {
+          "title": "Kiểm tra và bàn giao",
+          "text": "Đối chiếu hạng mục thực hiện, thao tác đóng mở và các điểm cần hoàn thiện trước khi xác nhận bàn giao."
+        }
+      ],
+      "photoCredit": "Ảnh tham khảo từ website Hoàng Gia Phát",
+      "imageSource": "https://noithathoanggiaphat.com/thi-cong-noi-that-go-tu-nhien-cho-nha-pho-tinh-te-tu-mat-tien-den-khong-gian-ben-trong",
+      "photoDescription": "Vách gỗ và khu vực thang máy trong tư liệu công trình Hoàng Gia Phát"
     },
     "terms": []
   },
@@ -413,7 +476,21 @@
       "can-ho"
     ],
     "fields": {
-      "label": "Thiết kế, sản xuất và thi công"
+      "label": "Thiết kế, sản xuất và thi công",
+      "discussion": [
+        {
+          "title": "Danh sách hạng mục",
+          "text": "Chia rõ từng không gian, món đồ làm mới và phần giữ lại để cùng đối chiếu phạm vi công việc."
+        },
+        {
+          "title": "Phương án đồng bộ",
+          "text": "Trao đổi bố trí, vật liệu và chi tiết giữa các phòng để có một định hướng chung."
+        },
+        {
+          "title": "Kế hoạch phối hợp",
+          "text": "Xác nhận các mốc trao đổi, phần việc của từng bên và nội dung cần làm rõ trước khi triển khai."
+        }
+      ]
     },
     "terms": []
   },
@@ -426,7 +503,21 @@
       "ban-tra"
     ],
     "fields": {
-      "label": "Sản xuất theo yêu cầu"
+      "label": "Sản xuất theo yêu cầu",
+      "discussion": [
+        {
+          "title": "Món đồ và cách sử dụng",
+          "text": "Mô tả món đồ cần làm, vật dụng cần cất và những bất tiện muốn cải thiện trong không gian hiện tại."
+        },
+        {
+          "title": "Kích thước và mẫu tham khảo",
+          "text": "Chuẩn bị vị trí đặt, số đo đã có và vài ảnh ghi rõ chi tiết yêu thích; số đo cuối cần được đối chiếu."
+        },
+        {
+          "title": "Chi tiết cần chốt",
+          "text": "Thống nhất cấu tạo, bề mặt, cách mở và phụ kiện của món đồ trước khi xác nhận phương án."
+        }
+      ]
     },
     "terms": []
   },
@@ -603,27 +694,56 @@
     "kind": "faq",
     "code": "faq0",
     "title": "Có thể chỉ đặt một chiếc tủ bếp?",
-    "body": "Có. Chọn Sản xuất, chọn Từng hạng mục và thêm Tủ bếp. Ghi lại kích thước dự kiến nếu có.",
+    "body": "Bạn có thể trao đổi từng hạng mục riêng. Hãy chuẩn bị ảnh hiện trạng, kích thước đã có và nhu cầu sử dụng, rồi thống nhất phạm vi sản xuất, vận chuyển và lắp đặt.",
     "photos": [],
-    "fields": {},
+    "fields": {
+      "links": [
+        {
+          "title": "Chọn dịch vụ",
+          "url": "dich-vu/"
+        },
+        {
+          "title": "Đo bếp trước khi đặt tủ",
+          "url": "kien-thuc/do-bep-truoc-khi-dat-tu/"
+        }
+      ]
+    },
     "terms": []
   },
   {
     "kind": "faq",
     "code": "faq1",
     "title": "Đã có bản vẽ thì bắt đầu ở đâu?",
-    "body": "Chọn sản xuất hoặc thi công. Hãy chuẩn bị bản vẽ và ghi chú vật liệu cần dùng.",
+    "body": "Bạn có thể bắt đầu từ dịch vụ sản xuất hoặc thi công. Chuẩn bị hồ sơ bản vẽ, danh sách hạng mục, vật liệu đã chọn và các điểm còn cần đối chiếu với hiện trạng.",
     "photos": [],
-    "fields": {},
+    "fields": {
+      "links": [
+        {
+          "title": "Sản xuất nội thất",
+          "url": "dich-vu/san-xuat-noi-that/"
+        },
+        {
+          "title": "Thi công và lắp đặt",
+          "url": "dich-vu/thi-cong-va-lap-dat/"
+        }
+      ]
+    },
     "terms": []
   },
   {
     "kind": "faq",
     "code": "faq2",
-    "title": "Giá trên web có cố định không?",
-    "body": "Không. Giá tham khảo có thể thay đổi theo nhà cung cấp. Hoàng Gia Phát sẽ báo giá trực tiếp.",
+    "title": "Website có tính giá hoặc báo giá tự động không?",
+    "body": "Trang dự toán hiện giúp chuẩn bị thông số để trao đổi, chưa tính chi phí hoặc đưa ra báo giá. Chi phí cần được Hoàng Gia Phát xác nhận theo hạng mục, kích thước, vật liệu và phụ kiện cụ thể.",
     "photos": [],
-    "fields": {},
+    "fields": {
+      "links": [
+        {
+          "title": "Chuẩn bị dự toán",
+          "url": "du-toan/"
+        }
+      ]
+    },
     "terms": []
   },
   {
@@ -700,7 +820,29 @@
         "Cầu thang hoàn thiện tông gỗ",
         "Mặt tiền nhà phố"
       ],
-      "publicationDate": "2026-09-22"
+      "publicationDate": "2026-09-22",
+      "detailSections": [
+        {
+          "title": "Vách gỗ và khu vực thang máy",
+          "text": "Tư liệu thể hiện phần ốp gỗ quanh khu vực thang máy và mảng tường liền kề. Đây là một góc nhìn để trao đổi về sự liên kết giữa các hạng mục trong nhà phố.",
+          "photo": "source-house-3"
+        },
+        {
+          "title": "Hệ ô gỗ trang trí",
+          "text": "Các ô gỗ tạo thành một mảng bố trí vật dụng trên tường. Khi tham khảo, cần đối chiếu kích thước, cách sử dụng và hiện trạng của không gian riêng.",
+          "photo": "source-house-2"
+        },
+        {
+          "title": "Cầu thang và tay vịn",
+          "text": "Cầu thang trong bộ ảnh tiếp nối tông gỗ của không gian. Phương án cho một công trình khác cần được kiểm tra theo hiện trạng, kết cấu và nhu cầu sử dụng cụ thể.",
+          "photo": "source-house-4"
+        },
+        {
+          "title": "Mặt tiền nhà phố",
+          "text": "Ảnh mặt tiền giúp nhìn các chi tiết gỗ trong tổng thể kiến trúc của tư liệu được công bố. Bạn có thể tham khảo cách liên kết mảng gỗ và khoảng sáng để trao đổi phương án cho mặt tiền hiện có.",
+          "photo": "source-house-1"
+        }
+      ]
     },
     "terms": []
   },
@@ -898,6 +1040,106 @@
       "photoDescription": "Cầu thang và tay vịn gỗ trong tư liệu website Hoàng Gia Phát",
       "sources": [
         "https://noithathoanggiaphat.com/tu-van-khach-hang"
+      ]
+    },
+    "terms": []
+  },
+  {
+    "kind": "faq",
+    "code": "faq3",
+    "title": "Hoàng Gia Phát nhận thực hiện ở khu vực nào?",
+    "body": "Website gốc giới thiệu phạm vi TP.HCM và khu vực phía Nam. Với địa điểm cụ thể, bạn nên trao đổi trực tiếp để xác nhận việc khảo sát và thực hiện phù hợp.",
+    "photos": [],
+    "fields": {
+      "links": [
+        {
+          "title": "Trao đổi tư vấn",
+          "url": "tu-van/"
+        }
+      ]
+    },
+    "terms": []
+  },
+  {
+    "kind": "faq",
+    "code": "faq4",
+    "title": "Ảnh mẫu có phải hồ sơ công trình đã bàn giao không?",
+    "body": "Nhiều ảnh trên website là phối cảnh hoặc ảnh tham khảo và được ghi chú tại vị trí hiển thị. Bộ ảnh nhà phố có nguồn bài đăng từ website Hoàng Gia Phát. Ảnh không thay thế hồ sơ kích thước, vật liệu hoặc xác nhận phương án cho công trình của bạn.",
+    "photos": [],
+    "fields": {
+      "links": [
+        {
+          "title": "Xem tư liệu nhà phố",
+          "url": "du-an/noi-that-go-tu-nhien-cho-nha-pho/"
+        }
+      ]
+    },
+    "terms": []
+  },
+  {
+    "kind": "faq",
+    "code": "faq5",
+    "title": "Liên hệ qua số điện thoại hay Zalo nào?",
+    "body": "Số gọi hiện tại là 0373837537. Kênh Zalo được xác nhận riêng là 0977931899. Địa chỉ liên hệ: 30/5 Vĩnh Phú 17a Thuận An Bình Dương.",
+    "photos": [],
+    "fields": {
+      "links": [
+        {
+          "title": "Gọi 0373837537",
+          "url": "tel:0373837537"
+        },
+        {
+          "title": "Zalo 0977931899",
+          "url": "https://zalo.me/0977931899"
+        }
+      ]
+    },
+    "terms": []
+  },
+  {
+    "kind": "faq",
+    "code": "faq6",
+    "title": "Điền biểu mẫu tư vấn đã gửi yêu cầu chưa?",
+    "body": "Chưa. Biểu mẫu hiện chỉ chuẩn bị nội dung trên thiết bị và hiển thị bước xem lại. Hoàng Gia Phát chưa nhận nội dung này qua website. Bạn có thể chủ động gọi điện, mở Zalo hoặc email để trao đổi.",
+    "photos": [],
+    "fields": {
+      "links": [
+        {
+          "title": "Chuẩn bị nội dung tư vấn",
+          "url": "tu-van/"
+        }
+      ]
+    },
+    "terms": []
+  },
+  {
+    "kind": "faq",
+    "code": "faq7",
+    "title": "Thời hạn và điều kiện bảo hành như thế nào?",
+    "body": "Thời hạn, phạm vi và điều kiện bảo hành cần được Hoàng Gia Phát xác nhận theo hạng mục và thỏa thuận cụ thể. Nội dung chính sách trên bản trải nghiệm hiện vẫn là dự thảo chờ phê duyệt.",
+    "photos": [],
+    "fields": {
+      "links": [
+        {
+          "title": "Xem bản chính sách hiện tại",
+          "url": "bao-hanh/"
+        }
+      ]
+    },
+    "terms": []
+  },
+  {
+    "kind": "faq",
+    "code": "faq8",
+    "title": "Lưu mẫu có cần đăng nhập không?",
+    "body": "Không cần đăng nhập trong bản trải nghiệm hiện tại. Mẫu đã lưu được giữ trên trình duyệt của thiết bị đang dùng khi được cho phép. Bạn có thể bỏ lưu từng mẫu hoặc xóa toàn bộ tại trang đã lưu; danh sách chưa đồng bộ sang thiết bị khác.",
+    "photos": [],
+    "fields": {
+      "links": [
+        {
+          "title": "Mẫu đã lưu",
+          "url": "da-luu/"
+        }
       ]
     },
     "terms": []

@@ -231,7 +231,7 @@
     const context=new URL(location.href).searchParams.get('context');if(by.has(context)&&['product','project','service','reference','article'].includes(by.get(context).kind))contextCode=context;
     const pageContext=$('main a[href*="tu-van/?context="]');
     const candidate=pageContext?new URL(pageContext.href).searchParams.get('context'):null;
-    const contextual=['product','service','project','article'].includes(by.get(candidate)?.kind)?candidate:null;
+    const contextual=['product','service','project','article'].includes(by.get(candidate)?.kind)||(page==='project'&&by.get(candidate)?.kind==='reference')?candidate:null;
     if(contextual&&by.has(contextual))contextCode=contextual;else if(!['scope','plan','review','download','estimate','contact'].includes(page))contextCode='';
     const consultation=contextual?'tu-van/?context='+contextual:'tu-van/';$('.header-tools .consult').href=url(consultation);$('[data-mobile-consult]').href=url(consultation);$('.footer-consult')?.setAttribute('href',url(consultation).href);
     activeNav();renderSummary();renderSaved();window.HGP?.syncSaved();arrangeCatalogFilters();
@@ -348,7 +348,7 @@
     const message=text('span','Chưa tải được ảnh. ','image-error');
     const retry=text('button','Thử tải lại','text-link');retry.type='button';
     retry.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();delete image.dataset.failed;image.classList.remove('image-unavailable');message.remove();const u=new URL(image.currentSrc||image.src,root);u.searchParams.set('retry',Date.now());image.removeAttribute('srcset');image.src=u.href;});
-    message.append(retry);(image.closest('.detail-photo,.card-image,.image-button')||image).after(message);
+    message.append(retry);(image.closest('.detail-photo,.card-image,.image-button,.source-photo,.source-project-cover,.about-evidence>a')||image).after(message);
   },true);
   document.addEventListener('hgp:saved',()=>{renderSaved();renderSummary();});
   document.addEventListener('storage',()=>{renderSaved();renderSummary();});
