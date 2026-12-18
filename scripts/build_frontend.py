@@ -53,7 +53,10 @@ medium_sizes={p.stem:image_dimensions(p) for p in (SITE/'assets/images/design21/
 for entry in home_config['rooms']+home_config['materials']:
     assert by[entry['sample']]['kind']=='product' and entry['code'] in by[entry['sample']]['terms'],entry
 seen_hotspots=set()
-for scene in home_config['scenes']:
+assert len(home_config['rooms'])==len(home_config['scenes'])
+for room,scene in zip(home_config['rooms'],home_config['scenes']):
+    product=by[scene['sample']]
+    assert room['code'] in product['terms'] and scene['image'] in product['photos'],scene['id']
     assert scene['image'] in image_sizes,scene['image']
     for hotspot in scene['hotspots']:
         key=scene['id']+'-'+hotspot['id']
@@ -146,6 +149,9 @@ def fieldset(legend, contents): return f'<fieldset><legend>{legend}</legend>{con
 
 css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css','header-footer.css','customer-experience.css','footer-studio.css','knowledge.css','content-completion.css','final-refinement.css','premium-home.css']]
 css='\n'.join(css_parts)
+for material in home_config['materials']:
+    photo=by[material['sample']]['photos'][0]
+    css+=f'\n[data-material="{material["code"]}"]{{--grain:url(../images/design21/small/{photo}.webp)}}'
 css=re.sub(r'/\*(?!\!)[\s\S]*?\*/','',css)
 css=re.sub(r'\s+',' ',css)
 css=re.sub(r'\s*([{}:;,])\s*',r'\1',css)

@@ -5,15 +5,36 @@
     {"image":"design21/bep-dao.webp","mobile":"design21/medium/bep-dao.webp","alt":"Không gian bếp với đảo bếp"}
   ],
   "rooms":[{"code":"room0","sample":"item3"},{"code":"room1","sample":"item4"},{"code":"room2","sample":"item2"}],
-  "materials":[{"code":"wood0","sample":"item10"},{"code":"wood1","sample":"item3"},{"code":"wood2","sample":"item5"}],
+  "materials":[
+    {"code":"wood0","sample":"item10","crop":"5% 22%"},
+    {"code":"wood1","sample":"item3","crop":"78% 12%"},
+    {"code":"wood2","sample":"item5","crop":"28% 42%"}
+  ],
   "scenes":[{
     "id":"living-room",
+    "title":"Phòng khách","sample":"item6",
     "image":"can-ho",
     "alt":"Phòng khách minh họa với sofa, bàn trà và hệ tủ TV",
     "hotspots":[
       {"id":"sofa","label":"Sofa","x":23,"y":61,"sample":"item11","similar":true},
       {"id":"coffee-table","label":"Bàn trà","x":53,"y":79,"sample":"item8","similar":true},
-      {"id":"tv-wall","label":"Hệ tủ TV","x":79,"y":44,"sample":"item6","similar":false}
+      {"id":"tv-wall","label":"Kệ tivi","x":78,"y":61,"sample":"item9","similar":true}
+    ]
+  },{
+    "id":"kitchen","title":"Phòng bếp","sample":"item1",
+    "image":"bep-dao","alt":"Bếp chữ L với đảo bếp vân gỗ và dãy tủ sát tường",
+    "hotspots":[
+      {"id":"island","label":"Đảo bếp","x":44,"y":69,"sample":"item1","similar":false},
+      {"id":"upper","label":"Tủ bếp trên","x":61,"y":33,"sample":"item1","similar":false,"description":"Dãy tủ ngang phía trên mặt bếp nối liền hai bên góc tường."},
+      {"id":"lower","label":"Tủ bếp dưới","x":87,"y":65,"sample":"item1","similar":false,"description":"Các ngăn kéo cạnh lò nướng nằm ngay dưới mặt bàn bếp."}
+    ]
+  },{
+    "id":"bedroom","title":"Phòng ngủ","sample":"item2",
+    "image":"ngu-oc-cho","alt":"Giường ngủ cạnh tủ áo gỗ óc chó và kệ mở",
+    "hotspots":[
+      {"id":"bed","label":"Giường ngủ","x":26,"y":83,"sample":"item2","similar":false,"description":"Đầu giường gỗ thấp kết hợp với đệm và gối màu kem."},
+      {"id":"wardrobe","label":"Tủ quần áo","x":60,"y":46,"sample":"item5","similar":true},
+      {"id":"shelf","label":"Kệ trang trí","x":91,"y":50,"sample":"item2","similar":false,"description":"Kệ mở có đèn hắt ở cuối dãy tủ áo tạo chỗ đặt sách và cây nhỏ."}
     ]
   }]
 }

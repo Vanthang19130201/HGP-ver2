@@ -2,6 +2,18 @@
 (() => {
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const narrow=matchMedia('(max-width:700px)'), desktop=matchMedia('(min-width:1121px)'), hover=matchMedia('(hover:hover) and (pointer:fine)');
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  function fadePhoto(previous, current){
+    if(!previous?.naturalWidth||reduced.matches||previous.src===current.src)return;
+    const cover=previous.cloneNode();
+    cover.alt='';cover.className='outgoing';cover.loading='eager';
+    current.after(cover);
+    current.loading='eager';
+    current.decode().then(()=>{
+      if(!cover.isConnected)return;
+      cover.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-out'}).finished.then(()=>cover.remove());
+    }).catch(()=>cover.remove());
+  }
   let activeMega=null,megaTimer,megaPointer=null;
   function closeMega(restore=false){
     clearTimeout(megaTimer);if(!activeMega)return;
@@ -26,10 +38,15 @@
       }
     });
     group.addEventListener('focusout',e=>{if(megaPointer!==group&&e.relatedTarget&&!group.contains(e.relatedTarget))closeMega()});
+    const figure=$('[data-mega-image]',group);
     const preview=e=>{
-      const link=e.target.closest('[data-mega-preview]');if(!link||link.contains(e.relatedTarget))return;
+      const link=e.target.closest('[data-mega-preview]');if(!link||link.contains(e.relatedTarget)||link.matches('.is-preview'))return;
       const template=$('[data-mega-template="'+link.dataset.megaPreview+'"]',group);if(!template)return;
-      $('[data-mega-image]',group).replaceChildren(template.content.cloneNode(true));
+      $('.is-preview',group)?.classList.remove('is-preview');
+      link.classList.add('is-preview');
+      const old=$('img.outgoing',figure)||$('img',figure);
+      figure.replaceChildren(template.content.cloneNode(true));
+      fadePhoto(old,$('img',figure));
     };
     group.addEventListener('pointerover',preview);group.addEventListener('focusin',preview);
   }
@@ -79,19 +96,75 @@
   narrow.addEventListener('change',()=>{closeHotspot(true);configureMarkers()});
   addEventListener('resize',positionHotspot);
   function configureMarkers(){$$('[data-hotspot]').forEach(n=>{n.setAttribute('aria-controls',narrow.matches?'hotspot-sheet':'hotspot-popover-'+n.closest('[data-scene]').dataset.scene);if(narrow.matches)n.setAttribute('aria-haspopup','dialog');else n.removeAttribute('aria-haspopup')})}
+  function setupViews(main,signal){
+    const section=$('#chi-tiet',main),picker=$('.scene-picker',section);
+    const buttons=$$('[data-room-view]',picker),title=$('h2',section),original=title.textContent;
+    const first=$('[data-scene]',section);
+    const views=new Map([[first.dataset.scene,first]]);
+    let current=first;
+    function viewFor(button){
+      const id=button.dataset.roomView;
+      if(!views.has(id)){
+        const view=$('template[data-view="'+id+'"]',section).content.firstElementChild.cloneNode(true);
+        const img=$('img',view);
+        // Match the centred 3:2 cover crop without reading rendered dimensions.
+        const ratio=Number(img.getAttribute('width'))/Number(img.getAttribute('height'))/1.5;
+        for(const point of $$('[data-hotspot]',view)){
+          point.hidden=false;
+          for(const [key,scale] of [['--x',Math.max(1,ratio)],['--y',Math.max(1,1/ratio)]]){
+            const coordinate=parseFloat(point.style.getPropertyValue(key));
+            point.style.setProperty(key,50+(coordinate-50)*scale+'%');
+          }
+        }
+        views.set(id,view);
+      }
+      return views.get(id);
+    }
+    function choose(button){
+      const next=viewFor(button);
+      if(next===current)return;
+      closeHotspot();
+      const previous=$('img.outgoing',current)||$('img',current);
+      current.replaceWith(next);
+      current=next;
+      $('img.outgoing',next)?.remove();
+      fadePhoto(previous,$('img',next));
+      $('.p-heading a',section).setAttribute('href',button.dataset.url);
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    }
+    function layout(){
+      picker.hidden=!desktop.matches;
+      title.textContent=desktop.matches?'Khám phá từng không gian.':original;
+      if(!desktop.matches)choose(buttons[0]);
+      configureMarkers();
+    }
+    layout();
+    desktop.addEventListener('change',layout,{signal});
+    picker.addEventListener('click',e=>{
+      const button=e.target.closest('[data-room-view]');
+      if(button)choose(button);
+    },{signal});
+    function preload(e){
+      const button=e.target.closest('[data-room-view]');
+      if(button&&desktop.matches)$('img',viewFor(button)).loading='eager';
+    }
+    picker.addEventListener('pointerover',preload,{signal});
+    picker.addEventListener('focusin',preload,{signal});
+  }
   let mounted=null,controller=null,observer=null;
   function mount(){
     const main=$('main');if(main===mounted)return;
     controller?.abort();observer?.disconnect();closeHotspot();closeMega();mounted=main;
     if(document.body.dataset.page!=='home')return;
     controller=new AbortController();const signal=controller.signal;
-    $$('[data-hotspot]',main).forEach(n=>n.hidden=false);$$('.hotspot-fallback',main).forEach(n=>n.hidden=true);configureMarkers();
+    $$('[data-hotspot]',main).forEach(n=>n.hidden=false);$$('.hotspot-fallback',main).forEach(n=>n.hidden=true);
+    setupViews(main,signal);
     main.addEventListener('click',e=>{
       const next=e.target.closest('[data-hotspot]');if(next){if(marker===next&&pinned)closeHotspot(true);else openHotspot(next,true,e.detail===0);}
       const choice=e.target.closest('[data-material]');if(choice){e.preventDefault();selectMaterial(choice,true);}
     },{signal});
-    main.addEventListener('pointerover',e=>{const next=e.target.closest('[data-hotspot]');if(next&&!next.contains(e.relatedTarget)&&!narrow.matches&&e.pointerType==='mouse')openHotspot(next)},{signal});
-    main.addEventListener('focusin',e=>{const next=e.target.closest('[data-hotspot]');if(next&&!narrow.matches&&!restoringHotspot)openHotspot(next)},{signal});
+    main.addEventListener('pointerover',e=>{const next=e.target.closest('[data-hotspot]');if(next&&!next.contains(e.relatedTarget)&&!desktop.matches&&!narrow.matches&&e.pointerType==='mouse')openHotspot(next)},{signal});
+    main.addEventListener('focusin',e=>{const next=e.target.closest('[data-hotspot]');if(next&&!narrow.matches&&!restoringHotspot&&(!desktop.matches||next.matches(':focus-visible')))openHotspot(next)},{signal});
     main.addEventListener('keydown',e=>{
       const choice=e.target.closest('[data-material]');if(choice&&[' ','ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
         e.preventDefault();const choices=$$('[data-material]',main),i=choices.indexOf(choice),index=e.key==='Home'?0:e.key==='End'?choices.length-1:e.key==='ArrowLeft'?(i+choices.length-1)%choices.length:e.key==='ArrowRight'?(i+1)%choices.length:i;
