@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "suite": "refinement_check.cjs",
+      "passed": true,
+      "elapsedMs": 450399
+    },
+    {
+      "suite": "header_check.cjs",
+      "passed": true,
+      "elapsedMs": 5575
+    },
+    {
+      "suite": "keyboard_check.cjs",
+      "passed": true,
+      "elapsedMs": 6369
+    },
+    {
+      "suite": "premium_check.cjs",
+      "passed": true,
+      "elapsedMs": 84427
+    },
+    {
+      "suite": "phase3_extra.cjs",
+      "passed": true,
+      "elapsedMs": 8265,
+      "retestReason": "New medium srcset variant also needs to be blocked in the deliberate image failure fixture."
+    },
+    {
+      "suite": "phase4_stability.cjs",
+      "passed": true,
+      "elapsedMs": 3249,
+      "retestReason": "Wait for decoded carousel recovery within a bounded deadline instead of assuming the image decodes in 200 ms."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "engine": "Chrome",
+      "width": 390,
+      "restoredHero": true,
+      "carousel": true,
+      "otherSectionsRetained": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1440,
+      "restoredHero": true,
+      "carousel": true,
+      "otherSectionsRetained": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 390,
+      "restoredHero": true,
+      "carousel": true,
+      "otherSectionsRetained": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1440,
+      "restoredHero": true,
+      "carousel": true,
+      "otherSectionsRetained": true
+    },
+    {
+      "engine": "Firefox",
+      "width": 390,
+      "restoredHero": true,
+      "carousel": true,
+      "otherSectionsRetained": true
+    },
+    {
+      "engine": "Firefox",
+      "width": 1440,
+      "restoredHero": true,
+      "carousel": true,
+      "otherSectionsRetained": true
+    }
+  ],
+  "nonHeroMarkupUnchanged": true
+}

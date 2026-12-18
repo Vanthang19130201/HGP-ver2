@@ -1,0 +1,285 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "name": "catalog accent-insensitive keyword matches",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "keyword and room combine to empty",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "clear restores all 12 and keyword",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile photo and title follow the selected reference layout",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "main photo opens real viewer",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "viewer restores image trigger focus",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "viewer image failure exposes a visible retry",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "viewer retry restores the supplied image",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "choice fields available without long summary",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "previous selections can be expanded",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile consultation summary initially compact",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "invalid field is focused",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "editing clears stale error state",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "edit returns focus and preserves memory draft",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no contact data stored",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "contacts and attribution remain visible while collapsed",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "footer expands with real navigation",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "short-height menu last link reachable 844",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "short-height menu last link reachable 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hero slide 1 at 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hero slide 2 at 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hero slide 3 at 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hero slide 1 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hero slide 2 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hero slide 3 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "Back and Forward restore route and consultation context",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "More disclosure internal touch and Escape across all 48 routes at 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "More disclosure internal touch and Escape across all 48 routes at 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "catalog accent-insensitive keyword matches",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "keyword and room combine to empty",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "clear restores all 12 and keyword",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile photo and title follow the selected reference layout",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "main photo opens real viewer",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "viewer restores image trigger focus",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "viewer image failure exposes a visible retry",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "viewer retry restores the supplied image",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "choice fields available without long summary",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "previous selections can be expanded",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile consultation summary initially compact",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "invalid field is focused",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "editing clears stale error state",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "edit returns focus and preserves memory draft",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no contact data stored",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "contacts and attribution remain visible while collapsed",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "footer expands with real navigation",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "short-height menu last link reachable 844",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "short-height menu last link reachable 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hero slide 1 at 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hero slide 2 at 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hero slide 3 at 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hero slide 1 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hero slide 2 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hero slide 3 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "Back and Forward restore route and consultation context",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "More disclosure internal touch and Escape across all 48 routes at 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "More disclosure internal touch and Escape across all 48 routes at 1280",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

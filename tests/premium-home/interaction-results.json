@@ -1,0 +1,786 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "name": "keyboard opens room/material mega menu",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "focused category changes preview from real data",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mega menu fits viewport",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "Escape restores mega trigger focus",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "all five actual services available",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "outside click closes mega menu",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "carousel keyboard updates count and position",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hotspot opens on keyboard focus",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hotspot links reachable by keyboard",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "Escape closes without focus reopening hotspot",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mouse hover opens one hotspot",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "second hotspot replaces first",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "popover remains inside desktop viewport",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hotspot uses existing bookmark store",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "material switches image description and real catalog CTA",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "material keyboard moves selection",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "workflow uses six sourced steps and one open panel",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "project thumbnail opens correct fullscreen photo",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "smart consultation maps service and scope",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "home interactions survive Back and remount",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "responsive header and home 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile accordion shows six filter links 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile category routes to matching filter 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile hotspot opens bottom sheet 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile hotspot closes and restores exact trigger 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hotspot coordinates and 44px targets stay accurate 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "responsive header and home 360",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile accordion shows six filter links 360",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile category routes to matching filter 360",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile hotspot opens bottom sheet 360",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile hotspot closes and restores exact trigger 360",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hotspot coordinates and 44px targets stay accurate 360",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "responsive header and home 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile accordion shows six filter links 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile category routes to matching filter 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile hotspot opens bottom sheet 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile hotspot closes and restores exact trigger 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hotspot coordinates and 44px targets stay accurate 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "responsive header and home 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile accordion shows six filter links 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile category routes to matching filter 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile hotspot opens bottom sheet 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "mobile hotspot closes and restores exact trigger 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hotspot coordinates and 44px targets stay accurate 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "responsive header and home 768",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "responsive header and home 1024",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "responsive header and home 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "responsive header and home 1440",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "responsive header and home 1920",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "short-height drawer services remain reachable",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no-JS hotspot fallback and material links remain real",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "no-JS has no dead hotspot markers",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "keyboard opens room/material mega menu",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "focused category changes preview from real data",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mega menu fits viewport",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "Escape restores mega trigger focus",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "all five actual services available",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "outside click closes mega menu",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "carousel keyboard updates count and position",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hotspot opens on keyboard focus",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hotspot links reachable by keyboard",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "Escape closes without focus reopening hotspot",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mouse hover opens one hotspot",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "second hotspot replaces first",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "popover remains inside desktop viewport",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hotspot uses existing bookmark store",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "material switches image description and real catalog CTA",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "material keyboard moves selection",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "workflow uses six sourced steps and one open panel",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "project thumbnail opens correct fullscreen photo",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "smart consultation maps service and scope",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "home interactions survive Back and remount",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "responsive header and home 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile accordion shows six filter links 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile category routes to matching filter 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile hotspot opens bottom sheet 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile hotspot closes and restores exact trigger 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hotspot coordinates and 44px targets stay accurate 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "responsive header and home 360",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile accordion shows six filter links 360",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile category routes to matching filter 360",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile hotspot opens bottom sheet 360",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile hotspot closes and restores exact trigger 360",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hotspot coordinates and 44px targets stay accurate 360",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "responsive header and home 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile accordion shows six filter links 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile category routes to matching filter 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile hotspot opens bottom sheet 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile hotspot closes and restores exact trigger 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hotspot coordinates and 44px targets stay accurate 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "responsive header and home 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile accordion shows six filter links 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile category routes to matching filter 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile hotspot opens bottom sheet 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "mobile hotspot closes and restores exact trigger 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hotspot coordinates and 44px targets stay accurate 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "responsive header and home 768",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "responsive header and home 1024",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "responsive header and home 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "responsive header and home 1440",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "responsive header and home 1920",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "short-height drawer services remain reachable",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no-JS hotspot fallback and material links remain real",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "no-JS has no dead hotspot markers",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "keyboard opens room/material mega menu",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "focused category changes preview from real data",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mega menu fits viewport",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "Escape restores mega trigger focus",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "all five actual services available",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "outside click closes mega menu",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "carousel keyboard updates count and position",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "hotspot opens on keyboard focus",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "hotspot links reachable by keyboard",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "Escape closes without focus reopening hotspot",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mouse hover opens one hotspot",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "second hotspot replaces first",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "popover remains inside desktop viewport",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "hotspot uses existing bookmark store",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "material switches image description and real catalog CTA",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "material keyboard moves selection",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "workflow uses six sourced steps and one open panel",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "project thumbnail opens correct fullscreen photo",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "smart consultation maps service and scope",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "home interactions survive Back and remount",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "responsive header and home 320",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile accordion shows six filter links 320",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile category routes to matching filter 320",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile hotspot opens bottom sheet 320",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile hotspot closes and restores exact trigger 320",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "hotspot coordinates and 44px targets stay accurate 320",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "responsive header and home 360",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile accordion shows six filter links 360",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile category routes to matching filter 360",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile hotspot opens bottom sheet 360",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile hotspot closes and restores exact trigger 360",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "hotspot coordinates and 44px targets stay accurate 360",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "responsive header and home 390",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile accordion shows six filter links 390",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile category routes to matching filter 390",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile hotspot opens bottom sheet 390",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile hotspot closes and restores exact trigger 390",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "hotspot coordinates and 44px targets stay accurate 390",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "responsive header and home 430",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile accordion shows six filter links 430",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile category routes to matching filter 430",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile hotspot opens bottom sheet 430",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "mobile hotspot closes and restores exact trigger 430",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "hotspot coordinates and 44px targets stay accurate 430",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "responsive header and home 768",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "responsive header and home 1024",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "responsive header and home 1280",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "responsive header and home 1440",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "responsive header and home 1920",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "short-height drawer services remain reachable",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "no-JS hotspot fallback and material links remain real",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "no-JS has no dead hotspot markers",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "limits": "Windows browser engines with touch emulation, not physical mobile/iOS or OS app verification."
+}

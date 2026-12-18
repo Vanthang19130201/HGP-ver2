@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "suite": "refinement_check.cjs",
+      "passed": true,
+      "elapsedMs": 239218
+    },
+    {
+      "suite": "header_check.cjs",
+      "passed": true,
+      "elapsedMs": 6363
+    },
+    {
+      "suite": "keyboard_check.cjs",
+      "passed": true,
+      "elapsedMs": 7362
+    },
+    {
+      "suite": "premium_check.cjs",
+      "passed": true,
+      "elapsedMs": 78314
+    },
+    {
+      "suite": "phase3_extra.cjs",
+      "passed": true,
+      "elapsedMs": 7864
+    },
+    {
+      "suite": "phase4_stability.cjs",
+      "passed": true,
+      "elapsedMs": 3267
+    }
+  ]
+}

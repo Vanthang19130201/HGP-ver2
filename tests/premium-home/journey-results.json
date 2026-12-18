@@ -1,0 +1,411 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "name": "building and selections survive step house",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "building and selections survive step town",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "building and selections survive step flat",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "building and selections survive step office",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "building and selections survive step other",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "invalid area rejected: -1",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "invalid area rejected: 0",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "invalid area rejected: 100001",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "invalid area rejected: 1.23",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "empty dimensions rejected",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "zero quantity rejected",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "quantity-only estimate has truthful result",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "editing estimate retains decimal quantity",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "real UTF-8 download retains office alternative and no submission claim",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "empty contact focuses first inline error",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "malformed phone rejected",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "explicit consent required",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "copy prepares actual contact text with sample context",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "private fields never enter URL or storage",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "forms make no network writes",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "save synchronizes to another tab",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "remove synchronizes to another tab",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "return home cancels stale delayed navigation",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "repeated mounting registers carousel once",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "failed navigation keeps current page and private draft",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "failure dialog closes with usable focus",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "retry succeeds after network recovers",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "building and selections survive step house",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "building and selections survive step town",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "building and selections survive step flat",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "building and selections survive step office",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "building and selections survive step other",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "invalid area rejected: -1",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "invalid area rejected: 0",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "invalid area rejected: 100001",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "invalid area rejected: 1.23",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "empty dimensions rejected",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "zero quantity rejected",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "quantity-only estimate has truthful result",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "editing estimate retains decimal quantity",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "real UTF-8 download retains office alternative and no submission claim",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "empty contact focuses first inline error",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "malformed phone rejected",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "explicit consent required",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "copy prepares actual contact text with sample context",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "private fields never enter URL or storage",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "forms make no network writes",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "save synchronizes to another tab",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "remove synchronizes to another tab",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "return home cancels stale delayed navigation",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "repeated mounting registers carousel once",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "failed navigation keeps current page and private draft",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "failure dialog closes with usable focus",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "retry succeeds after network recovers",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "building and selections survive step house",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "building and selections survive step town",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "building and selections survive step flat",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "building and selections survive step office",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "building and selections survive step other",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "invalid area rejected: -1",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "invalid area rejected: 0",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "invalid area rejected: 100001",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "invalid area rejected: 1.23",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "empty dimensions rejected",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "zero quantity rejected",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "quantity-only estimate has truthful result",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "editing estimate retains decimal quantity",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "real UTF-8 download retains office alternative and no submission claim",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "empty contact focuses first inline error",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "malformed phone rejected",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "explicit consent required",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "copy prepares actual contact text with sample context",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "private fields never enter URL or storage",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "forms make no network writes",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "save synchronizes to another tab",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "remove synchronizes to another tab",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "return home cancels stale delayed navigation",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "repeated mounting registers carousel once",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "failed navigation keeps current page and private draft",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "failure dialog closes with usable focus",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "retry succeeds after network recovers",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "limits": "Clipboard permission is stubbed for content verification; native OS clipboard, keyboards and physical iOS are not established."
+}

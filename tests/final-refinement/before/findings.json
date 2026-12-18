@@ -1,0 +1,13 @@
+{
+  "liveSearchURL": "http://localhost:8080/tim-kiem/",
+  "suggestionURL": "http://localhost:8080/tim-kiem/",
+  "backAfterClosingGallery": {
+    "url": "http://localhost:8080/mau-noi-that/tu-trang-tri-lien-vach/",
+    "page": "product"
+  },
+  "menuStyle": {
+    "background": "rgba(0, 0, 0, 0)",
+    "radius": "0px",
+    "width": "43.8125px"
+  }
+}

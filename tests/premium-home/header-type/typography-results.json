@@ -1,0 +1,964 @@
+{
+  "results": [
+    {
+      "engine": "Chrome",
+      "width": 320,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 0,
+          "dy": 0
+        },
+        {
+          "gap": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "Chrome",
+      "width": 390,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 0,
+          "dy": 0
+        },
+        {
+          "gap": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "Chrome",
+      "width": 768,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 0,
+          "dy": 0
+        },
+        {
+          "gap": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "Chrome",
+      "width": 1024,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 0,
+          "dy": 0
+        },
+        {
+          "gap": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "Chrome",
+      "width": 1121,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 3.9999847412109375,
+          "dy": 0
+        },
+        {
+          "gap": 3.999988555908203,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "Chrome",
+      "width": 1280,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 3.9999847412109375,
+          "dy": 0
+        },
+        {
+          "gap": 3.999988555908203,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "Chrome",
+      "width": 1440,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 4.0000152587890625,
+          "dy": 0
+        },
+        {
+          "gap": 3.999988555908203,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "Chrome",
+      "width": 1920,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 3.9999847412109375,
+          "dy": 0
+        },
+        {
+          "gap": 3.999988555908203,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "WebKit",
+      "width": 320,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 0,
+          "dy": 0
+        },
+        {
+          "gap": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "WebKit",
+      "width": 390,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 0,
+          "dy": 0
+        },
+        {
+          "gap": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "WebKit",
+      "width": 768,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 0,
+          "dy": 0
+        },
+        {
+          "gap": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "WebKit",
+      "width": 1024,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 0,
+          "dy": 0
+        },
+        {
+          "gap": 0,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "WebKit",
+      "width": 1121,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 4,
+          "dy": 0
+        },
+        {
+          "gap": 4,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "WebKit",
+      "width": 1280,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 4,
+          "dy": 0
+        },
+        {
+          "gap": 4,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "WebKit",
+      "width": 1440,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 4,
+          "dy": 0
+        },
+        {
+          "gap": 4,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "engine": "WebKit",
+      "width": 1920,
+      "overflow": false,
+      "overlap": false,
+      "fonts": [
+        {
+          "text": "Trang chủ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Mẫu nội thất",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dịch vụ",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự án",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Dự toán",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        },
+        {
+          "text": "Thêm",
+          "font": "Inter, Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "transform": "none"
+        }
+      ],
+      "arrows": [
+        {
+          "gap": 4,
+          "dy": 0
+        },
+        {
+          "gap": 4,
+          "dy": 0
+        }
+      ]
+    }
+  ]
+}

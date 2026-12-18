@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "name": "failed image → next photo clears stale error → second failure has working retry",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "failed image → next photo clears stale error → second failure has working retry",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

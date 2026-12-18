@@ -1,0 +1,298 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "width": 320,
+      "overflow": false,
+      "gap": -231.53750610351562,
+      "newLine": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 360,
+      "overflow": false,
+      "gap": -240.72500228881836,
+      "newLine": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 375,
+      "overflow": false,
+      "gap": -250.9375,
+      "newLine": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 390,
+      "overflow": false,
+      "gap": -261.10000228881836,
+      "newLine": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 414,
+      "overflow": false,
+      "gap": -274.3999938964844,
+      "newLine": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 430,
+      "overflow": false,
+      "gap": -274.3999938964844,
+      "newLine": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 768,
+      "overflow": false,
+      "gap": 9.75,
+      "newLine": false
+    },
+    {
+      "engine": "Chrome",
+      "width": 820,
+      "overflow": false,
+      "gap": 9.75,
+      "newLine": false
+    },
+    {
+      "engine": "Chrome",
+      "width": 1024,
+      "overflow": false,
+      "gap": 11,
+      "newLine": false
+    },
+    {
+      "engine": "Chrome",
+      "width": 1280,
+      "overflow": false,
+      "gap": 13.750015258789062,
+      "newLine": false
+    },
+    {
+      "engine": "Chrome",
+      "width": 1366,
+      "overflow": false,
+      "gap": 14.687484741210938,
+      "newLine": false
+    },
+    {
+      "engine": "Chrome",
+      "width": 1440,
+      "overflow": false,
+      "gap": 15.475021362304688,
+      "newLine": false
+    },
+    {
+      "engine": "Chrome",
+      "width": 1536,
+      "overflow": false,
+      "gap": 16.5,
+      "newLine": false
+    },
+    {
+      "engine": "Chrome",
+      "width": 1920,
+      "overflow": false,
+      "gap": 17,
+      "newLine": false
+    },
+    {
+      "engine": "WebKit",
+      "width": 320,
+      "overflow": false,
+      "gap": -231.53125,
+      "newLine": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 360,
+      "overflow": false,
+      "gap": -240.796875,
+      "newLine": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 375,
+      "overflow": false,
+      "gap": -250.828125,
+      "newLine": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 390,
+      "overflow": false,
+      "gap": -260.859375,
+      "newLine": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 414,
+      "overflow": false,
+      "gap": -274.40625,
+      "newLine": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 430,
+      "overflow": false,
+      "gap": -274.40625,
+      "newLine": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 768,
+      "overflow": false,
+      "gap": 9.75,
+      "newLine": false
+    },
+    {
+      "engine": "WebKit",
+      "width": 820,
+      "overflow": false,
+      "gap": 9.75,
+      "newLine": false
+    },
+    {
+      "engine": "WebKit",
+      "width": 1024,
+      "overflow": false,
+      "gap": 11,
+      "newLine": false
+    },
+    {
+      "engine": "WebKit",
+      "width": 1280,
+      "overflow": false,
+      "gap": 13.75,
+      "newLine": false
+    },
+    {
+      "engine": "WebKit",
+      "width": 1366,
+      "overflow": false,
+      "gap": 14.671875,
+      "newLine": false
+    },
+    {
+      "engine": "WebKit",
+      "width": 1440,
+      "overflow": false,
+      "gap": 15.46875,
+      "newLine": false
+    },
+    {
+      "engine": "WebKit",
+      "width": 1536,
+      "overflow": false,
+      "gap": 16.5,
+      "newLine": false
+    },
+    {
+      "engine": "WebKit",
+      "width": 1920,
+      "overflow": false,
+      "gap": 17,
+      "newLine": false
+    },
+    {
+      "engine": "Firefox",
+      "width": 320,
+      "overflow": false,
+      "gap": -231.51666259765625,
+      "newLine": true
+    },
+    {
+      "engine": "Firefox",
+      "width": 360,
+      "overflow": false,
+      "gap": -240.68333435058594,
+      "newLine": true
+    },
+    {
+      "engine": "Firefox",
+      "width": 375,
+      "overflow": false,
+      "gap": -250.8333282470703,
+      "newLine": true
+    },
+    {
+      "engine": "Firefox",
+      "width": 390,
+      "overflow": false,
+      "gap": -260.8333282470703,
+      "newLine": true
+    },
+    {
+      "engine": "Firefox",
+      "width": 414,
+      "overflow": false,
+      "gap": -274.4166717529297,
+      "newLine": true
+    },
+    {
+      "engine": "Firefox",
+      "width": 430,
+      "overflow": false,
+      "gap": -274.4166717529297,
+      "newLine": true
+    },
+    {
+      "engine": "Firefox",
+      "width": 768,
+      "overflow": false,
+      "gap": 9.750015258789062,
+      "newLine": false
+    },
+    {
+      "engine": "Firefox",
+      "width": 820,
+      "overflow": false,
+      "gap": 9.750015258789062,
+      "newLine": false
+    },
+    {
+      "engine": "Firefox",
+      "width": 1024,
+      "overflow": false,
+      "gap": 11.000015258789062,
+      "newLine": false
+    },
+    {
+      "engine": "Firefox",
+      "width": 1280,
+      "overflow": false,
+      "gap": 13.766677856445312,
+      "newLine": false
+    },
+    {
+      "engine": "Firefox",
+      "width": 1366,
+      "overflow": false,
+      "gap": 14.683349609375,
+      "newLine": false
+    },
+    {
+      "engine": "Firefox",
+      "width": 1440,
+      "overflow": false,
+      "gap": 15.483352661132812,
+      "newLine": false
+    },
+    {
+      "engine": "Firefox",
+      "width": 1536,
+      "overflow": false,
+      "gap": 16.516647338867188,
+      "newLine": false
+    },
+    {
+      "engine": "Firefox",
+      "width": 1920,
+      "overflow": false,
+      "gap": 16.99993896484375,
+      "newLine": false
+    }
+  ]
+}

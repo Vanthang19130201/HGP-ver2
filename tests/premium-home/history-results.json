@@ -1,0 +1,260 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "name": "live search replaces URL without history per character",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "suggestion synchronizes Vietnamese keyword",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "Back restores search keyword and results",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "refresh preserves search query",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "four gallery closes leave only one Back to catalog",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "browser Back closes gallery with original focus",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "Forward restores gallery without adding history",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "close after refresh restores original product URL",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "direct photo URL closes in place",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "Escape restores exact gallery trigger",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "direct sample need keeps public context after refresh",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "confirmation preserves public sample context",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "refresh clears PII but retains sample context",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "invalid context does not reuse previous sample",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "personal data never enters URL or storage",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "all eight filter choices visible on mobile",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "inline filters combine and count applied selections",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "live search replaces URL without history per character",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "suggestion synchronizes Vietnamese keyword",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "Back restores search keyword and results",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "refresh preserves search query",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "four gallery closes leave only one Back to catalog",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "browser Back closes gallery with original focus",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "Forward restores gallery without adding history",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "close after refresh restores original product URL",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "direct photo URL closes in place",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "Escape restores exact gallery trigger",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "direct sample need keeps public context after refresh",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "confirmation preserves public sample context",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "refresh clears PII but retains sample context",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "invalid context does not reuse previous sample",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "personal data never enters URL or storage",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "all eight filter choices visible on mobile",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "inline filters combine and count applied selections",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "live search replaces URL without history per character",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "suggestion synchronizes Vietnamese keyword",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "Back restores search keyword and results",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "refresh preserves search query",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "four gallery closes leave only one Back to catalog",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "browser Back closes gallery with original focus",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "Forward restores gallery without adding history",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "close after refresh restores original product URL",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "direct photo URL closes in place",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "Escape restores exact gallery trigger",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "direct sample need keeps public context after refresh",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "confirmation preserves public sample context",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "refresh clears PII but retains sample context",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "invalid context does not reuse previous sample",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "personal data never enters URL or storage",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "all eight filter choices visible on mobile",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "inline filters combine and count applied selections",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

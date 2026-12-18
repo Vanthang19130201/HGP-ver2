@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "name": "query selection is visibly hydrated",
+      "passed": true
+    },
+    {
+      "name": "clear choices does not reapply consumed URL values",
+      "passed": true
+    },
+    {
+      "name": "partial building choice survives refresh without changing type",
+      "passed": true
+    },
+    {
+      "name": "validation focuses first genuinely missing group",
+      "passed": true
+    },
+    {
+      "name": "carousel failure preserves current slide",
+      "passed": true
+    },
+    {
+      "name": "carousel retries after network recovery",
+      "passed": true
+    },
+    {
+      "name": "hero keeps full-resolution desktop fallback after mobile return",
+      "passed": true
+    },
+    {
+      "name": "download has truthful inline feedback",
+      "passed": true
+    },
+    {
+      "name": "single-photo viewer hides meaningless navigation",
+      "passed": true
+    },
+    {
+      "name": "no unexpected browser errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

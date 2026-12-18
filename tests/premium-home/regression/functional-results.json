@@ -1,0 +1,218 @@
+{
+  "checks": [
+    {
+      "name": "menu internal padding remains interactive 0",
+      "passed": true
+    },
+    {
+      "name": "menu internal padding remains interactive 1",
+      "passed": true
+    },
+    {
+      "name": "menu internal padding remains interactive 2",
+      "passed": true
+    },
+    {
+      "name": "menu keyboard first row",
+      "passed": true
+    },
+    {
+      "name": "menu Escape restores focus",
+      "passed": true
+    },
+    {
+      "name": "real menu row navigates and FAQ expands",
+      "passed": true
+    },
+    {
+      "name": "REG-VP office and multiple categories retained",
+      "passed": true
+    },
+    {
+      "name": "free text never persisted",
+      "passed": true
+    },
+    {
+      "name": "back to edit retains checks and memory-only note",
+      "passed": true
+    },
+    {
+      "name": "download preview includes office and note",
+      "passed": true
+    },
+    {
+      "name": "real UTF-8 text download",
+      "passed": true
+    },
+    {
+      "name": "estimate has parameters without fake price",
+      "passed": true
+    },
+    {
+      "name": "REG-VP reaches contact as office",
+      "passed": true
+    },
+    {
+      "name": "contact validation focuses invalid field",
+      "passed": true
+    },
+    {
+      "name": "contact confirmation is a separate state",
+      "passed": true
+    },
+    {
+      "name": "consent required",
+      "passed": true
+    },
+    {
+      "name": "honest local ending",
+      "passed": true
+    },
+    {
+      "name": "no contact data in browser storage or URL",
+      "passed": true
+    },
+    {
+      "name": "refresh clears contact PII and cannot show fake success",
+      "passed": true
+    },
+    {
+      "name": "all twelve save IDs supported",
+      "passed": true
+    },
+    {
+      "name": "bulk deletion requires confirmation",
+      "passed": true
+    },
+    {
+      "name": "saved empty state",
+      "passed": true
+    },
+    {
+      "name": "accent-insensitive search matches real content",
+      "passed": true
+    },
+    {
+      "name": "search empty state",
+      "passed": true
+    },
+    {
+      "name": "combined filters empty state",
+      "passed": true
+    },
+    {
+      "name": "clear filters restores twelve",
+      "passed": true
+    },
+    {
+      "name": "project viewer opens",
+      "passed": true
+    },
+    {
+      "name": "viewer next by keyboard",
+      "passed": true
+    },
+    {
+      "name": "image zoom has real transform",
+      "passed": true
+    },
+    {
+      "name": "viewer Escape returns focus",
+      "passed": true
+    },
+    {
+      "name": "mobile touch internal menu survives focusout",
+      "passed": true
+    },
+    {
+      "name": "touch row routes and drawer closes",
+      "passed": true
+    },
+    {
+      "name": "project album horizontal touch swipe",
+      "passed": true
+    },
+    {
+      "name": "stable base and contextual product consultation across route depths",
+      "passed": true
+    },
+    {
+      "name": "browser Back restores product route",
+      "passed": true
+    },
+    {
+      "name": "per-item units without applying another category price",
+      "passed": true
+    },
+    {
+      "name": "live suggestions use Vietnamese source content",
+      "passed": true
+    },
+    {
+      "name": "clear search restores initial state",
+      "passed": true
+    },
+    {
+      "name": "search input is text, never markup",
+      "passed": true
+    },
+    {
+      "name": "malformed saved data degrades to empty safely",
+      "passed": true
+    },
+    {
+      "name": "48 static routes at width 320",
+      "passed": true
+    },
+    {
+      "name": "48 static routes at width 360",
+      "passed": true
+    },
+    {
+      "name": "48 static routes at width 390",
+      "passed": true
+    },
+    {
+      "name": "48 static routes at width 430",
+      "passed": true
+    },
+    {
+      "name": "48 static routes at width 768",
+      "passed": true
+    },
+    {
+      "name": "48 static routes at width 1024",
+      "passed": true
+    },
+    {
+      "name": "48 static routes at width 1280",
+      "passed": true
+    },
+    {
+      "name": "48 static routes at width 1440",
+      "passed": true
+    },
+    {
+      "name": "48 static routes at width 1920",
+      "passed": true
+    },
+    {
+      "name": "zoom CSS equivalent 1.25",
+      "passed": true
+    },
+    {
+      "name": "zoom CSS equivalent 1.5",
+      "passed": true
+    },
+    {
+      "name": "no-JS contact cannot leak through native form GET",
+      "passed": true
+    },
+    {
+      "name": "no JavaScript or asset errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "zoom": "CSS viewport/device-scale equivalents, not toolbar zoom."
+}
