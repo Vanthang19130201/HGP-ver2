@@ -286,11 +286,13 @@
   function mount(){
     const main=$('main');if(main===mounted)return;
     controller?.abort();observer?.disconnect();closeHotspot();closeMega();mounted=main;
-    if(document.body.dataset.page!=='home')return;
+    const home=document.body.dataset.page==='home';
+    if(!home&&!$('.workshop',main))return;
     controller=new AbortController();const signal=controller.signal;
+    setupEvidence(main,signal);
+    if(!home)return;
     $$('[data-hotspot]',main).forEach(n=>n.hidden=false);$$('.hotspot-fallback',main).forEach(n=>n.hidden=true);
     setupViews(main,signal);
-    setupEvidence(main,signal);
     main.addEventListener('click',e=>{
       const next=e.target.closest('[data-hotspot]');if(next){if(marker===next&&pinned)closeHotspot(true);else openHotspot(next,true,e.detail===0);}
       const choice=e.target.closest('[data-material]');if(choice){e.preventDefault();selectMaterial(choice,true);}

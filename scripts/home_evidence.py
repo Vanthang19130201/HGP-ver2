@@ -22,7 +22,7 @@ def reel_link(video):
     return ''
 
 
-def workshop(group, label):
+def workshop(group, label, portfolio=False):
     if not group['enabled']:
         return ''
     clips, thumbs = [], []
@@ -36,15 +36,33 @@ def workshop(group, label):
             continue
         index = len(clips)
         title, description = esc(v['title']), esc(v['description'])
+        heading = 'Mỗi chi tiết,<br>một sự tận tâm.'
+        intro = 'Theo chân đội ngũ Hoàng Gia Phát trong quá trình thi công và hoàn thiện từng không gian sống, từ những chi tiết nhỏ đến tổng thể công trình.'
+        target, action = 'du-an/', 'Khám phá công trình'
+        if portfolio:
+            heading, intro = esc(v['project']), esc(v['summary'])
+            target, action = 'tu-van/', 'Nhận tư vấn'
         link = f'href="{full}"' if full else f'href="{reel}" target="_blank" rel="noopener noreferrer"'
         thumb = asset(v['poster'].replace('/design21/', '/design21/small/')) or poster
+        caption = esc(v.get('chapter',v['category'])) if portfolio else title
         thumbs.append(f'''<a {link} data-clip="{index}" class="clip-thumb">
           <img loading="lazy" width="72" height="54" src="{thumb}" alt="{esc(v['posterAlt'])}" aria-hidden="true">
-          <span><small>{index+1:02}</small>{title}</span></a>''')
+          <span><small>{index+1:02}</small>{caption}</span></a>''')
         fields = [('Khu vực',v['location']),('Hạng mục',v['category'])]
         if v.get('material'):
             fields.append(('Vật liệu',v['material']))
         facts = ''.join(f'<div><dt>{key}</dt><dd>{esc(value)}</dd></div>' for key,value in fields)
+        copy = f'''<div class="film-copy">
+            {label}<h2>{heading}</h2>
+            <p>{intro}</p>
+            <div class="film-facts"><h3>{title}</h3><p>{description}</p><dl>{facts}</dl></div>'''
+        actions = f'''<div class="film-actions"><a class="pill primary" {link} data-watch>Xem video thi công</a>
+            <a class="text-link" href="{target}">{action} <span aria-hidden="true">↗</span></a></div>
+            <small>Nguồn video · {esc(v['sourceCredit'])}</small>'''
+        if portfolio:
+            copy = f'''<div class="film-copy"><div class="project-title"><h2>{heading}</h2>{label}</div>
+              <p>{intro}</p><h3 class="visually-hidden">{title}</h3></div>
+              <div class="portfolio-actions">'''
         credit = f'<p class="film-credit">{esc(v["posterCredit"])}</p>' if v.get('posterCredit') else ''
         clips.append(f'''<article class="workshop-clip" data-film="{esc(v['id'])}" data-full="{full}" data-preview="{preview}" data-selected="{'false' if index else 'true'}">
           <div class="film-stage">
@@ -54,14 +72,7 @@ def workshop(group, label):
             </a>
           </div>
           {credit}
-          <div class="film-copy">
-            {label}<h2>Mỗi chi tiết,<br>một sự tận tâm.</h2>
-            <p>Theo chân đội ngũ Hoàng Gia Phát trong quá trình thi công và hoàn thiện từng không gian sống, từ những chi tiết nhỏ đến tổng thể công trình.</p>
-            <div class="film-facts"><h3>{title}</h3><p>{description}</p><dl>{facts}</dl></div>
-            <div class="film-actions"><a class="pill primary" {link} data-watch>Xem video thi công</a>
-            <a class="text-link" href="du-an/">Khám phá công trình <span aria-hidden="true">↗</span></a></div>
-            <small>Nguồn video · {esc(v['sourceCredit'])}</small>
-          </div>
+          {copy}{actions}</div>
         </article>''')
     if not clips:
         return ''

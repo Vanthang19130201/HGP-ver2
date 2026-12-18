@@ -1,0 +1,74 @@
+/* Both rows share the same photo and caption columns. */
+.page-main:has(.portfolio-head) { --portfolio-gap:clamp(22px,3vw,48px); padding-block:clamp(28px,3vw,52px) 72px; }
+.portfolio-head,.portfolio-caption { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; }
+.portfolio-head h1,.portfolio-caption h2 { margin:0; font:400 clamp(36px,3.6vw,54px)/1.15 var(--heading-font); letter-spacing:-.035em; }
+.portfolio-head nav { display:flex; align-items:center; gap:24px; }
+.portfolio-head a,.portfolio-caption a { display:inline-flex; align-items:center; min-height:44px; font-size:14px; }
+.portfolio-head a:hover,.portfolio-caption a:hover,.portfolio-album h3 a:hover { text-decoration:underline; text-underline-offset:5px; }
+.built-projects,.portfolio-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 var(--portfolio-gap); }
+.built-projects>.workshop,#nha-pho { display:grid; grid-row:span 5; grid-template-rows:subgrid; gap:0 10px; width:100%; margin:0; padding:0; max-width:none; min-width:0; align-items:start; }
+.built-projects>.workshop { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.built-projects .workshop-clip .film-stage { display:block; grid-area:2/1; width:100%; align-self:start; }
+.built-projects .workshop-clip:nth-child(2) .film-stage { grid-column:2; }
+.built-projects .film-cover span { width:56px; height:56px; }
+.built-projects .clip-list { grid-area:3/1/4/3; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0; padding:10px 0 0; }
+.built-projects .clip-thumb { gap:10px; height:64px; padding:0 12px; flex-direction:row; align-items:center; font-size:14px; color:var(--muted); border:0; border-bottom:1px solid var(--line); }
+.built-projects .clip-thumb img { display:none; }
+.built-projects .clip-thumb small { display:inline; margin-right:12px; }
+.built-projects .clip-thumb::after { content:'▷'; margin-left:auto; }
+.built-projects .clip-thumb[aria-pressed=true] { color:var(--brown); font-weight:600; background:var(--panel); box-shadow:none; border-bottom-color:currentColor; }
+.built-projects .clip-thumb[aria-pressed=true]::after { content:'▶'; font-size:12px; }
+#nha-pho { grid-template-columns:1fr; }
+#nha-pho .project-images { display:contents; }
+#nha-pho .source-project-cover { grid-row:2; height:100%; min-height:0; border-radius:0; }
+#nha-pho .source-project-cover img { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; object-position:left center; }
+#nha-pho .project-thumbnails { grid-row:3; margin-top:10px; }
+#nha-pho .project-thumbnails img { object-fit:cover; height:64px; width:100%; }
+#nha-pho .source-project-copy { display:contents; }
+#nha-pho .house-actions { grid-row:5; }
+.built-projects .workshop-clip[data-selected=true]>.film-copy { display:contents; }
+.built-projects .project-title { grid-row:1; grid-column:1/-1; display:flex; align-items:baseline; justify-content:space-between; gap:8px; border-top:1px solid var(--line); padding:18px 0; }
+.built-projects .project-title span { font:500 13px var(--body-font); white-space:nowrap; color:var(--muted); }
+.built-projects .film-copy,.built-projects .source-project-copy { min-width:0; }
+.portfolio-caption .p-label { font:600 11px/1.6 var(--body-font); color:var(--muted); letter-spacing:.12em; margin:0 0 10px; }
+.built-projects h2 { margin:0; font:400 clamp(21px,2.15vw,34px)/1.2 var(--heading-font); letter-spacing:-.025em; }
+.built-projects .film-copy>p:last-of-type,#nha-pho .source-project-copy>p:not(.meta,.p-label) { grid-row:4; grid-column:1/-1; padding-top:18px; font:400 15px/1.75 var(--body-font); color:var(--muted); max-width:60ch; margin:0; text-wrap:pretty; }
+.portfolio-actions { grid-area:5/1/6/3; }
+[data-selected=false]>.portfolio-actions { display:none; }
+.built-projects .film-actions,#nha-pho .actions { display:flex; align-items:center; gap:8px 24px; flex-wrap:wrap; margin:22px 0 10px; }
+.built-projects .actions a,.built-projects .film-actions a { font-size:14px; min-height:46px; }
+.portfolio-actions small,#nha-pho .meta { color:var(--muted); font:400 12px/1.6 var(--body-font); margin:0; }
+#phoi-canh { margin-top:56px; padding-top:44px; border-top:1px solid var(--line); }
+.portfolio-caption h2 { font-size:clamp(28px,2.8vw,42px); }
+.portfolio-mosaic { display:grid; grid-template-columns:2fr 1fr; grid-template-rows:1fr 1fr; gap:6px; aspect-ratio:1.7; }
+.portfolio-mosaic a { min-height:0; overflow:hidden; position:relative; }
+.portfolio-mosaic a:first-child { grid-row:1/3; }
+.portfolio-mosaic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 260ms; }
+.portfolio-mosaic a:hover img { transform:scale(1.035); }
+.portfolio-album h3 { margin:20px 0 8px; font:400 clamp(21px,1.8vw,28px)/1.35 var(--heading-font); }
+.portfolio-album h3 a { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.portfolio-album h3 span { font:400 20px var(--body-font); }
+
+@media(min-width:901px) {
+ .portfolio-head nav a:not(:last-child) { display:none; }
+}
+@media(max-width:1100px) {
+ .built-projects .clip-thumb { font-size:13px; padding:0 6px; }
+ .built-projects .clip-thumb small { display:none; }
+}
+@media(max-width:900px) {
+ .built-projects,.portfolio-pair { grid-template-columns:1fr; gap:40px; }
+ .built-projects>.workshop,#nha-pho { grid-template-rows:auto; grid-row:auto; }
+ #nha-pho .source-project-cover { aspect-ratio:1.36; }
+ .portfolio-head,.portfolio-caption { align-items:flex-start; flex-direction:column; gap:8px; margin-bottom:14px; }
+ .portfolio-head nav { width:100%; justify-content:space-between; gap:6px; }
+ .portfolio-head a { font-size:13px; }
+ .built-projects .film-cover span { width:46px; height:46px; }
+ .built-projects .film-toggle { left:5px; bottom:6px; }
+ .built-projects .clip-thumb { height:48px; font-size:12px; gap:3px; }
+ .built-projects .film-actions,#nha-pho .actions { gap:6px 14px; }
+ #nha-pho .project-thumbnails img { height:auto; aspect-ratio:1.35; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .portfolio-mosaic a:hover img { transform:none; }
+}

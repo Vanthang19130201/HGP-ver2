@@ -4,6 +4,9 @@
     "items": [
       {
         "id": "villa-q9-ground",
+        "chapter": "Thi công tầng trệt",
+        "project": "Villa Quận 9",
+        "summary": "Từ hệ kệ hai bên vách trang trí đến quầy bếp, các mảng gỗ óc chó nối tiếp nhau dọc không gian tầng trệt.",
         "enabled": true,
         "title": "Thi công nội thất Villa Quận 9",
         "description": "Thi công nội thất tầng trệt",
@@ -19,6 +22,9 @@
       },
       {
         "id": "villa-q9-kitchen",
+        "chapter": "Lắp đặt tủ bếp",
+        "project": "Villa Quận 9",
+        "summary": "Theo dõi một cánh tủ từ lúc gia công tại xưởng đến khi lắp vào hệ bếp, cùng những góc nhìn cận cảnh khoang tủ và phụ kiện.",
         "enabled": true,
         "title": "Lắp đặt tủ bếp gỗ óc chó",
         "description": "Lắp đặt tủ bếp tại Villa Quận 9",

@@ -1,7 +1,8 @@
 """Build portable static customer pages. No application server or build step on hosting."""
 from pathlib import Path
 import html, json, re, unicodedata, hashlib, os, tempfile
-from home_components import render_home, render_navigation
+from home_components import render_home, render_navigation, house_gallery
+from home_evidence import workshop
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
@@ -118,7 +119,36 @@ def product_guides(r):
     return '<nav class="product-guides" aria-label="Hướng dẫn cho mẫu nội thất"><p>Đọc trước khi đặt làm</p>'+''.join(f'<a href="{x["url"]}">{esc(x["title"])} <span aria-hidden="true">↗</span></a>' for x in unique[:2])+'</nav>'
 def source_feature():
     r=by['source-house']
-    return '<article class="source-project-feature"><button class="source-project-cover" type="button" data-album="source-house" data-photo="0" aria-label="Xem album 4 ảnh nội thất gỗ tự nhiên cho nhà phố">'+picture(r['photos'][0],'Vách gỗ và khu vực thang máy',photo_note='ảnh từ website Hoàng Gia Phát')+'<span>Xem album 4 ảnh ↗</span></button><div class="source-project-copy"><p class="eyebrow">TƯ LIỆU TỪ HOÀNG GIA PHÁT</p><h3>'+esc(r['title'])+'</h3><p>'+esc(r['body'])+'</p><p class="meta">Ảnh từ website Hoàng Gia Phát. <a href="'+esc(r['fields']['source'])+'" target="_blank" rel="noopener noreferrer">Xem nguồn ↗</a></p><div class="actions">'+link('Tư vấn hạng mục tương tự','tu-van/?context=source-house',True)+'<a class="text-link" href="'+r['url']+'">Xem chi tiết ↗</a>'+'</div></div></article>'
+    return f'''<article id="nha-pho" class="source-project-feature">
+      {house_gallery(r,picture,cover=2)}
+      <div class="source-project-copy"><div class="project-title">
+      <h2><a href="{r['url']}">Nhà phố gỗ tự nhiên</a></h2><span>04 ảnh</span></div>
+      <p>Từ lối vào đến cầu thang, những mảng gỗ sáng màu bao quanh thang máy và mở ra thành từng ô trang trí.</p></div>
+      <div class="house-actions">
+      <div class="actions">{link('Xem công trình',r['url'],True)}<a class="text-link" href="tu-van/?context=source-house">Nhận tư vấn ↗</a></div>
+      <p class="meta"><a href="{esc(r['fields']['source'])}" target="_blank" rel="noopener noreferrer">Nguồn ảnh · Nội thất Hoàng Gia Phát ↗</a></p></div>
+    </article>'''
+
+def portfolio():
+    films=workshop(home_config['workshopVideos'],'<span>02 video</span>',portfolio=True)
+    jump='<a href="du-an/#hanh-trinh-thi-cong">Biệt thự</a>' if films else ''
+    heading=f'''<header class="portfolio-head">
+      <h1 tabindex="-1">Dự án nội thất</h1>
+      <nav aria-label="Danh mục dự án">{jump}<a href="du-an/#nha-pho">Nhà phố</a><a href="du-an/#phoi-canh">Xem phối cảnh ↓</a></nav>
+    </header>'''
+    albums=''
+    for r in group('project'):
+        title=esc(r['title'])
+        images=''.join(f'<a href="{r["url"]}?photo={i}" aria-label="{title} · Xem ảnh {i+1}">{picture(photo,title,columns=3)}</a>' for i,photo in enumerate(r['photos']))
+        albums+=f'''<article class="portfolio-album">
+          <div class="portfolio-mosaic">{images}</div>
+          <h3><a href="{r['url']}">{title} <span aria-hidden="true">↗</span></a></h3>
+          <p class="meta">Phối cảnh minh họa · {len(r['photos'])} ảnh</p>
+        </article>'''
+    return heading+'<div class="built-projects">'+films+source_feature()+'</div>'+f'''<section class="grid-project" id="phoi-canh">
+        <div class="portfolio-caption"><div><p class="p-label">Phối cảnh minh họa</p><h2>Cảm hứng cho không gian sống</h2></div><a class="text-link" href="mau-noi-that/">Xem mẫu nội thất ↗</a></div>
+        <div class="portfolio-pair">{albums}</div>
+      </section>'''
 def source_project_page():
     r=by['source-house'];f=r['fields'];parts=f['detailSections']
     credit=f'<a href="{esc(f["source"])}" target="_blank" rel="noopener noreferrer">Ảnh từ website Hoàng Gia Phát · Xem bài đăng gốc ↗</a>'
@@ -147,7 +177,7 @@ def choices(name, values, multiple=False):
     return '<div class="choice-grid">'+''.join(f'<label class="choice"><input type="{"checkbox" if multiple else "radio"}" name="{name}" value="{v}"><span>{esc(t)}'+(f'<small>{esc(by[v]["body"])}</small>' if v in by and by[v]['kind']=='item' and by[v]['body'] else '')+'</span></label>' for v,t in values)+'</div>'
 def fieldset(legend, contents): return f'<fieldset><legend>{legend}</legend>{contents}</fieldset>'
 
-css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css','header-footer.css','customer-experience.css','footer-studio.css','knowledge.css','content-completion.css','final-refinement.css','premium-home.css','workshop.css']]
+css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css','header-footer.css','customer-experience.css','footer-studio.css','knowledge.css','content-completion.css','final-refinement.css','premium-home.css','workshop.css','portfolio.css']]
 css='\n'.join(css_parts)
 for material in home_config['materials']:
     photo=by[material['sample']]['photos'][0]
@@ -247,7 +277,9 @@ for kind in ['service','project','article']:
     title={'service':'Dịch vụ nội thất','project':'Cảm hứng không gian','article':'Kiến thức nội thất'}[kind]
     description={'service':'Từ bản vẽ đến lắp đặt. Chọn một dịch vụ hoặc bắt đầu với phương án trọn gói.','project':'Khám phá cách chất liệu và bố cục kết nối từng góc trong ngôi nhà.','article':'Những điều cần quan sát, đo đạc và cân nhắc trước khi đặt làm nội thất.'}[kind]
     listing=intro(title,description)+'<p class="listing-disclaimer meta" data-listing-note></p>'+grid(group(kind))
-    if kind=='project':listing=intro('Dự án và cảm hứng nội thất','Tư liệu từ Hoàng Gia Phát và những gợi ý để bắt đầu không gian của bạn.')+source_feature()+'<div class="inspiration-heading"><h2>Cảm hứng bố trí không gian</h2><p class="meta">Các phối cảnh bên dưới là hình minh họa, dùng để trao đổi ý tưởng.</p></div>'+grid(group(kind))
+    if kind=='project':
+        title='Dự án nội thất'
+        listing=portfolio()
     if kind=='article':listing=intro('Kiến thức cho không gian sống','Từ cách đo đạc đến lựa chọn vật liệu: những hướng dẫn để bạn chuẩn bị rõ ràng hơn trước khi làm nội thất.','GÓC KIẾN THỨC')+f'<p class="journal-intro-note">{len(group(kind))} bài hướng dẫn · Ảnh tham khảo từ website Hoàng Gia Phát</p>'+grid(group(kind),priority=True)+'<aside class="journal-help"><h2>Bắt đầu từ hiện trạng của bạn</h2><p>Lưu vài ảnh yêu thích và ghi lại điều bạn muốn cải thiện. Không cần có sẵn một phương án hoàn chỉnh trước buổi trao đổi.</p>'+link('Chuẩn bị nhu cầu','nhu-cau/',True)+'</aside>'
     emit(sections[kind]+'/',title,listing,'listing')
     for r in group(kind):
