@@ -1,0 +1,848 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "name": "homepage opens all six practical articles",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "index without overflow 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post0 at 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post1 at 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post2 at 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post3 at 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post4 at 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post5 at 320",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "index without overflow 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post0 at 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "TOC updates URL and focuses visible section post0",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "image credit links to company source post0",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "related articles are distinct and exclude current post0",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "consultation carries article context post0",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post1 at 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "TOC updates URL and focuses visible section post1",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "image credit links to company source post1",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "related articles are distinct and exclude current post1",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "consultation carries article context post1",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post2 at 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "TOC updates URL and focuses visible section post2",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "image credit links to company source post2",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "related articles are distinct and exclude current post2",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "consultation carries article context post2",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post3 at 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "TOC updates URL and focuses visible section post3",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "image credit links to company source post3",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "related articles are distinct and exclude current post3",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "consultation carries article context post3",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post4 at 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "TOC updates URL and focuses visible section post4",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "image credit links to company source post4",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "related articles are distinct and exclude current post4",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "consultation carries article context post4",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post5 at 390",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "TOC updates URL and focuses visible section post5",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "image credit links to company source post5",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "related articles are distinct and exclude current post5",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "consultation carries article context post5",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "index without overflow 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post0 at 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post1 at 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post2 at 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post3 at 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post4 at 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post5 at 430",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "index without overflow 768",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post0 at 768",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post1 at 768",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post2 at 768",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post3 at 768",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post4 at 768",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post5 at 768",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "index without overflow 1024",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post0 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post1 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post2 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post3 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post4 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post5 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "index without overflow 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post0 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post1 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post2 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post3 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post4 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post5 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "index without overflow 1440",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post0 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post1 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post2 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post3 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post4 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post5 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "index without overflow 1920",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post0 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post1 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post2 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post3 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post4 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "readable article post5 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "direct section URL restores reading position",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "global unaccented search includes new articles",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "Back restores article index",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "homepage opens all six practical articles",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "index without overflow 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post0 at 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post1 at 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post2 at 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post3 at 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post4 at 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post5 at 320",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "index without overflow 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post0 at 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "TOC updates URL and focuses visible section post0",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "image credit links to company source post0",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "related articles are distinct and exclude current post0",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "consultation carries article context post0",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post1 at 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "TOC updates URL and focuses visible section post1",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "image credit links to company source post1",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "related articles are distinct and exclude current post1",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "consultation carries article context post1",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post2 at 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "TOC updates URL and focuses visible section post2",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "image credit links to company source post2",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "related articles are distinct and exclude current post2",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "consultation carries article context post2",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post3 at 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "TOC updates URL and focuses visible section post3",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "image credit links to company source post3",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "related articles are distinct and exclude current post3",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "consultation carries article context post3",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post4 at 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "TOC updates URL and focuses visible section post4",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "image credit links to company source post4",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "related articles are distinct and exclude current post4",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "consultation carries article context post4",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post5 at 390",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "TOC updates URL and focuses visible section post5",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "image credit links to company source post5",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "related articles are distinct and exclude current post5",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "consultation carries article context post5",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "index without overflow 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post0 at 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post1 at 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post2 at 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post3 at 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post4 at 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post5 at 430",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "index without overflow 768",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post0 at 768",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post1 at 768",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post2 at 768",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post3 at 768",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post4 at 768",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post5 at 768",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "index without overflow 1024",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post0 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post1 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post2 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post3 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post4 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post5 at 1024",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "index without overflow 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post0 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post1 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post2 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post3 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post4 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post5 at 1280",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "index without overflow 1440",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post0 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post1 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post2 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post3 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post4 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post5 at 1440",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "index without overflow 1920",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post0 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post1 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post2 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post3 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post4 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "readable article post5 at 1920",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "direct section URL restores reading position",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "global unaccented search includes new articles",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "Back restores article index",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "articleCount": 6,
+  "totalRoutes": 47,
+  "limits": "Windows Chrome/WebKit emulation; images sourced from company website, Facebook unavailable."
+}

@@ -11,6 +11,7 @@
 .footer-studio .footer-icon { width:19px; height:19px; flex:none; }
 .footer-studio .footer-contact { display:flex; flex-direction:column; gap:10px; padding:0; }
 .footer-studio .footer-contact .footer-column-heading,.footer-studio .footer-grid h3 { font:400 23px/1.3 var(--heading-font); color:var(--paper); margin:0 0 14px; }
+.footer-studio .footer-contact .footer-column-heading { align-self:flex-start; }
 .footer-studio .footer-location { display:block; border:0; padding:0; }
 .footer-studio .footer-location p { display:flex; gap:14px; font-size:14px; line-height:1.8; max-width:none; margin:0; color:var(--panel); }
 .footer-studio .footer-location .footer-icon { margin-top:4px; }

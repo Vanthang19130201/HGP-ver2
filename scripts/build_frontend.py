@@ -64,8 +64,10 @@ def save(r): return f'<button type="button" class="pill" data-save="{r["id"]}" a
 def card(r,eager=False):
     terms=' · '.join(by[t]['title'] for t in r['terms'] if t.startswith(('room','wood')))
     controls = f'<button type="button" class="icon-button bookmark" data-save="{r["id"]}" aria-label="Lưu {esc(r["title"])}" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>' if r['kind']=='product' else ''
-    meta=terms or ('DỊCH VỤ / 0'+str(int(r['code'][1:])+1) if r['kind']=='service' else 'GÓC KIẾN THỨC' if r['kind']=='article' else 'Phối cảnh minh họa')
-    description=f'<p class="card-body">{esc(r["body"])}</p>' if r['kind']=='service' else ''
+    meta=r['fields'].get('topic','GÓC KIẾN THỨC') if r['kind']=='article' else terms or ('DỊCH VỤ / 0'+str(int(r['code'][1:])+1) if r['kind']=='service' else 'Phối cảnh minh họa')
+    description=f'<p class="card-body">{esc(r["fields"].get("summary",r["body"]))}</p>' if r['kind'] in ['service','article'] else ''
+    if r['kind']=='article':
+        return f'<article class="editorial-card journal-card" data-kind="article" data-code="{r["code"]}" data-terms="{" ".join(r["terms"])}"><a class="card-image" href="{r["url"]}">{picture(r["photos"][0],r["fields"].get("photoDescription",r["title"]),eager,3,photo_note=r["fields"].get("photoCredit","ảnh tham khảo"))}</a><p class="card-meta">{esc(meta)}</p><h2><a href="{r["url"]}">{esc(r["title"])}</a></h2>{description}<a class="text-link" href="{r["url"]}">Đọc bài viết ↗</a></article>'
     return f'<article class="editorial-card" data-kind="{r["kind"]}" data-code="{r["code"]}" data-terms="{" ".join(r["terms"])}"><div class="card-image-wrap"><a class="card-image" href="{r["url"]}">{picture(r["photos"][0],r["title"],eager,3 if r["kind"] in ["product","service"] else 2)}</a>{controls}</div><div class="card-meta">{esc(meta)}</div><h2><a href="{r["url"]}">{esc(r["title"])}</a></h2>{description}<div class="card-actions"><a class="text-link" href="{r["url"]}">Khám phá ↗</a></div></article>'
 def intro(title, text='', eyebrow='HOÀNG GIA PHÁT'):
     return f'<div class="page-intro"><p class="eyebrow">{eyebrow}</p><h1 tabindex="-1">{esc(title)}</h1>{f"<p>{esc(text)}</p>" if text else ""}</div>'
@@ -83,13 +85,24 @@ def service_preparation(r):
 def source_feature():
     r=by['source-house']
     return '<article class="source-project-feature"><button class="source-project-cover" type="button" data-album="source-house" data-photo="0" aria-label="Xem album nội thất gỗ tự nhiên cho nhà phố">'+picture(r['photos'][0],'Vách gỗ và khu vực thang máy',photo_note='ảnh từ website Hoàng Gia Phát')+'<span>Xem album 4 ảnh ↗</span></button><div class="source-project-copy"><p class="eyebrow">TƯ LIỆU TỪ HOÀNG GIA PHÁT</p><h3>'+esc(r['title'])+'</h3><p>'+esc(r['body'])+'</p><p class="meta">Ảnh công trình từ bài đăng trên website Hoàng Gia Phát.</p><div class="actions">'+link('Tư vấn hạng mục tương tự','tu-van/?context=source-house',True)+'<a class="text-link" href="'+esc(r['fields']['source'])+'" target="_blank" rel="noopener noreferrer">Xem bài viết gốc ↗</a></div></div></article>'
+def article_page(r):
+    f=r['fields'];sections=f['sections'];photo=r['photos'][0];portrait=image_sizes[photo][1]>image_sizes[photo][0]
+    source=f'<a href="{esc(f["imageSource"])}" target="_blank" rel="noopener noreferrer">{esc(f["photoCredit"])} ↗</a>'
+    hero=f'<figure class="journal-hero{" is-portrait" if portrait else ""}">{picture(photo,f["photoDescription"],True,photo_note=f["photoCredit"])}<figcaption>{source}</figcaption></figure>'
+    toc='<nav class="article-toc" aria-label="Mục lục bài viết"><p>Trong bài viết</p>'+''.join(f'<a href="{r["url"]}#muc-{i+1}"><span>{i+1:02}</span>{esc(s["heading"])}</a>' for i,s in enumerate(sections))+'</nav>'
+    copy=''.join(f'<section id="muc-{i+1}" class="article-section" tabindex="-1"><h2>{esc(s["heading"])}</h2><p>{esc(s["text"])}</p></section>' for i,s in enumerate(sections))
+    checklist='<aside class="article-checklist"><h2>Ghi lại trước khi trao đổi</h2><ul>'+''.join('<li>'+esc(t)+'</li>' for t in f['checklist'])+'</ul></aside>'
+    source_links=' · '.join(f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer">Website Hoàng Gia Phát ↗</a>' for u in f['sources'])
+    consult='<div class="article-consult"><h2>Trao đổi cho không gian của bạn</h2><p>Mỗi mặt bằng có nhu cầu khác nhau. Bạn có thể chuẩn bị ảnh hiện trạng và những điều muốn làm rõ để bắt đầu buổi trao đổi.</p><div class="actions">'+link('Tư vấn về chủ đề này','tu-van/?context='+r['code'],True)+link('Khám phá mẫu nội thất','mau-noi-that/'+('?room='+r['terms'][0] if r['terms'] else ''))+'</div></div>'
+    related=sorted([x for x in group('article') if x!=r],key=lambda x:len(set(x['terms'])&set(r['terms'])),reverse=True)[:3]
+    return '<nav class="breadcrumb" aria-label="Đường dẫn">'+link('← Kiến thức nội thất','kien-thuc/')+'</nav>'+intro(r['title'],f['summary'],f['topic'])+hero+'<div class="article-reading-layout">'+toc+'<article class="prose article-copy">'+copy+checklist+'<p class="article-source-note">Nội dung hướng dẫn tham khảo, cần đối chiếu với hiện trạng và phương án cụ thể. Tư liệu tham khảo: '+source_links+'</p>'+consult+'</article></div><section class="related"><div class="section-heading"><h2>Đọc tiếp</h2>'+link('Tất cả bài viết ↗','kien-thuc/')+'</div>'+grid(related)+'</section>'
 def note(text,label=''): return '<div class="editorial-note">'+(f'<p class="note-label">{esc(label)}</p>' if label else '')+esc(text)+'</div>'
 def steps(current): return '<ol class="journey-steps" aria-label="Các bước chuẩn bị nhu cầu">'+''.join(f'<li class="{"is-complete" if i<current else ""}" {"aria-current=step" if i==current else ""}>{link(t,u)}</li>' for i,(t,u) in enumerate([('01 · Nhu cầu','nhu-cau/'),('02 · Hạng mục','nhu-cau/hang-muc/'),('03 · Tóm tắt','nhu-cau/tom-tat/')]))+'</ol>'
 def choices(name, values, multiple=False):
     return '<div class="choice-grid">'+''.join(f'<label class="choice"><input type="{"checkbox" if multiple else "radio"}" name="{name}" value="{v}"><span>{esc(t)}'+(f'<small>{esc(by[v]["body"])}</small>' if v in by and by[v]['kind']=='item' and by[v]['body'] else '')+'</span></label>' for v,t in values)+'</div>'
 def fieldset(legend, contents): return f'<fieldset><legend>{legend}</legend>{contents}</fieldset>'
 
-css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css','header-footer.css','customer-experience.css','footer-studio.css']]
+css_parts=[(SITE/'assets/css'/name).read_text(encoding='utf-8') for name in ['bootstrap-base.css','fonts.css','hgp.css','pages.css','reference-match.css','header-footer.css','customer-experience.css','footer-studio.css','knowledge.css']]
 css='\n'.join(css_parts)
 css=re.sub(r'/\*(?!\!)[\s\S]*?\*/','',css)
 css=re.sub(r'\s+',' ',css)
@@ -106,7 +119,7 @@ for i,r in enumerate(featured):
     homecards+=f'<article class="sample-card" data-category="{item["categoryId"]}"><div class="sample-photo"><a class="image-button" href="{r["url"]}">{picture(r["photos"][0],r["title"],columns=3)}</a><button class="icon-button bookmark" data-save="{r["id"]}" aria-label="Lưu mẫu" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div><div class="card-caption"><span class="card-index">0{i+1}</span><div><h3><a href="{r["url"]}">{esc(r["title"])}</a></h3><p>{item["category"]} · {item["material"]}</p></div></div></article>'
 template=re.sub(r'(?<=<!-- generated:sample-grid:start -->).*?(?=<!-- generated:sample-grid:end -->)',homecards+'</div>',template,flags=re.S)
 homeprojects=''.join('<article><a class="image-button" href="'+r['url']+'">'+picture(r['photos'][0],r['title'])+'<span class="image-caption">Phối cảnh minh họa</span></a><h3><a href="'+r['url']+'">'+esc(r['title'])+'</a></h3><p class="meta">Phối cảnh minh họa · Album 3 ảnh</p><a class="article-link" href="'+r['url']+'">Khám phá không gian ↗</a></article>' for r in group('project'))
-homearticles=''.join('<article><a class="image-button" href="'+r['url']+'">'+picture(r['photos'][0],r['title'])+'</a><p class="article-category">GÓC KIẾN THỨC</p><h3><a href="'+r['url']+'">'+esc(r['title'])+'</a></h3><p>'+esc(r['body'].split('\n')[1] if '\n' in r['body'] else r['body'])+'</p><a class="article-link" href="'+r['url']+'">Đọc bài viết ↗</a></article>' for r in group('article'))
+homearticles=''.join('<article><a class="image-button" href="'+r['url']+'">'+picture(r['photos'][0],r['fields']['photoDescription'],photo_note=r['fields']['photoCredit'])+'</a><p class="article-category">'+esc(r['fields']['topic'])+'</p><h3><a href="'+r['url']+'">'+esc(r['title'])+'</a></h3><p>'+esc(r['fields']['summary'])+'</p><a class="article-link" href="'+r['url']+'">Đọc bài viết ↗</a></article>' for r in group('article')[:2])
 for gridname,content in [('project-grid',homeprojects),('article-grid',homearticles)]:
     template=re.sub(r'(?<=<!-- generated:'+gridname+r':start -->).*?(?=<!-- generated:'+gridname+r':end -->)',content+'</div>',template,flags=re.S)
 template=re.sub(r'<script id="hgp-data" type="application/json">.*?</script>','<script id="hgp-data" type="application/json">'+json.dumps(old_data,ensure_ascii=False,separators=(',',':'))+'</script>',template,flags=re.S)
@@ -118,7 +131,7 @@ template=template.replace('</head>','<link href="assets/css/pages.css" rel="styl
 template=re.sub(r'<dialog id="info-dialog".*?</dialog>', '', template, flags=re.S)
 template=template.replace('<h1>', '<h1 tabindex="-1">')
 template=template.replace('<body id="top">','<body id="top" data-page="{{PAGE}}">')
-runtime_records=[r for r in records if r['kind'] in ['product','project','service','article','category','wood','item','reference']]
+runtime_records=[{**r,'fields':{k:v for k,v in r['fields'].items() if k not in ['sections','checklist']}} if r['kind']=='article' else r for r in records if r['kind'] in ['product','project','service','article','category','wood','item','reference']]
 template=template.replace('</body>','<script id="design21-data" type="application/json">'+json.dumps(runtime_records,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>\n<dialog id="photo-viewer" aria-labelledby="photo-title"><div class="viewer-bar"><h2 id="photo-title">Ảnh nội thất</h2><button class="pill" data-zoom>Phóng to</button><button class="pill" data-viewer-close>Đóng</button></div><div class="viewer-stage"><img alt="" draggable="false"></div><div class="viewer-bar"><button class="pill" data-photo-prev aria-label="Ảnh trước">←</button><p data-photo-caption aria-live="polite"></p><button class="pill" data-photo-next aria-label="Ảnh sau">→</button></div><a class="pill" data-photo-related hidden>Khám phá mẫu liên quan ↗</a></dialog>\n</body>')
 routes={'search':'tim-kiem/','saved':'da-luu/','estimate':'du-toan/','contact':'tu-van/','faq':'cau-hoi/','warranty':'bao-hanh/','privacy':'bao-mat/','terms':'dieu-khoan/','process':'quy-trinh/','materials':'vat-lieu/','about':'gioi-thieu/'}
 def convert_button(m):
@@ -182,8 +195,12 @@ for kind in ['service','project','article']:
     description={'service':'Từ bản vẽ đến lắp đặt. Chọn một dịch vụ hoặc bắt đầu với phương án trọn gói.','project':'Khám phá cách chất liệu và bố cục kết nối từng góc trong ngôi nhà.','article':'Những điều cần quan sát, đo đạc và cân nhắc trước khi đặt làm nội thất.'}[kind]
     listing=intro(title,description)+'<p class="listing-disclaimer meta" data-listing-note></p>'+grid(group(kind))
     if kind=='project':listing=intro('Dự án và cảm hứng nội thất','Tư liệu từ Hoàng Gia Phát và những gợi ý để bắt đầu không gian của bạn.')+source_feature()+'<div class="inspiration-heading"><h2>Cảm hứng bố trí không gian</h2><p class="meta">Các phối cảnh bên dưới là hình minh họa, dùng để trao đổi ý tưởng.</p></div>'+grid(group(kind))
+    if kind=='article':listing=intro('Kiến thức cho không gian sống','Từ cách đo đạc đến lựa chọn vật liệu: những hướng dẫn để bạn chuẩn bị rõ ràng hơn trước khi làm nội thất.','GÓC KIẾN THỨC')+f'<p class="journal-intro-note">{len(group(kind))} bài hướng dẫn · Ảnh tham khảo từ website Hoàng Gia Phát</p>'+grid(group(kind),priority=True)+'<aside class="journal-help"><h2>Bắt đầu từ hiện trạng của bạn</h2><p>Lưu vài ảnh yêu thích và ghi lại điều bạn muốn cải thiện. Không cần có sẵn một phương án hoàn chỉnh trước buổi trao đổi.</p>'+link('Chuẩn bị nhu cầu','nhu-cau/',True)+'</aside>'
     emit(sections[kind]+'/',title,listing,'listing')
     for r in group(kind):
+        if kind=='article':
+            emit(r['url'],r['title'],article_page(r),'article')
+            continue
         body='<nav class="breadcrumb" aria-label="Đường dẫn">'+link('← '+title,sections[kind]+'/')+'</nav>'+intro(r['title'],eyebrow={'service':'DỊCH VỤ','project':'DỰ ÁN MINH HỌA','article':'GÓC KIẾN THỨC'}[kind])
         body+='<div class="detail-layout service-'+r['code']+'">'+figure(r,True)+'<div class="prose">'+paragraphs(r['body'])
         if kind!='article':body+=note(r['fields'].get('tip','Chuẩn bị kích thước, ảnh hiện trạng và các yêu cầu về vật liệu trước khi trao đổi.'),'Góc nhìn không gian' if kind=='project' else 'Trước khi bắt đầu')

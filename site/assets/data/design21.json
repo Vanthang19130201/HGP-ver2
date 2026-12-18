@@ -434,23 +434,101 @@
     "kind": "article",
     "code": "post0",
     "title": "Đo bếp trước khi đặt tủ",
-    "body": "Bắt đầu từ tường bếp\nĐo chiều dài ở sát sàn và ngang mặt bếp. Nếu hai số khác nhau, ghi cả hai. Đo thêm chiều cao đến trần và đánh dấu cửa sổ.\nVẽ sơ đồ thiết bị\nGhi chiều rộng tủ lạnh, bếp, chậu rửa. Chụp vị trí ổ cắm và đường nước. Đo khoảng mở cánh để ngăn kéo không vướng đảo bếp.",
+    "body": "Bắt đầu từ tường bếp\nGhi chiều dài từng đoạn tường dự định đặt tủ, chiều cao từ sàn đến trần và vị trí các góc giao nhau. Nếu bề mặt không thẳng hoặc hai lần đo khác nhau, giữ lại cả hai số và đánh dấu vị trí đo. Số đo tự ghi là thông tin ban đầu; kích thước để sản xuất cần được đối chiếu tại hiện trường.\nĐánh dấu cửa, cột và đường kỹ thuật\nChụp rõ cửa sổ, cửa đi, cột, hộp kỹ thuật và các đoạn tường nhô ra. Ghi lại vị trí cấp thoát nước, ổ cắm và đường chờ thiết bị đang có. Những điểm này ảnh hưởng đến cách chia khoang tủ và cần được trao đổi trước khi chốt bố trí.\nChuẩn bị thông tin thiết bị\nLiệt kê tủ lạnh, bếp, chậu rửa, máy hút mùi và các thiết bị bạn muốn giữ lại hoặc mua mới. Nếu đã chọn sản phẩm, chuẩn bị mã máy và bản thông số của nhà sản xuất. Không ước lượng kích thước thiết bị chỉ từ một bức ảnh.\nThử lại thao tác sử dụng\nQuan sát lối đi khi mở cánh tủ, ngăn kéo và cửa thiết bị. Ghi lại thói quen nấu ăn, vị trí để đồ thường dùng và những bất tiện ở bếp hiện tại. Các thông tin này giúp trao đổi công năng cụ thể hơn việc chỉ chọn một hình thức mặt tủ.\nGửi một bộ thông tin dễ đối chiếu\nĐánh số ảnh và vị trí đo trên một sơ đồ đơn giản. Tách rõ phần đã đo, phần ước lượng và phần chưa xác định. Khi làm việc với đơn vị nội thất, hãy xác nhận lại mặt bằng, vật liệu và phụ kiện trước khi thống nhất phương án sản xuất.",
     "photos": [
-      "bep-lien-phong"
+      "journal-kitchen"
     ],
-    "fields": {},
-    "terms": []
+    "fields": {
+      "summary": "Một bộ ảnh hiện trạng và bản ghi kích thước rõ ràng giúp buổi trao đổi về tủ bếp đi đúng vào nhu cầu sử dụng.",
+      "topic": "Không gian bếp",
+      "sections": [
+        {
+          "heading": "Bắt đầu từ tường bếp",
+          "text": "Ghi chiều dài từng đoạn tường dự định đặt tủ, chiều cao từ sàn đến trần và vị trí các góc giao nhau. Nếu bề mặt không thẳng hoặc hai lần đo khác nhau, giữ lại cả hai số và đánh dấu vị trí đo. Số đo tự ghi là thông tin ban đầu; kích thước để sản xuất cần được đối chiếu tại hiện trường."
+        },
+        {
+          "heading": "Đánh dấu cửa, cột và đường kỹ thuật",
+          "text": "Chụp rõ cửa sổ, cửa đi, cột, hộp kỹ thuật và các đoạn tường nhô ra. Ghi lại vị trí cấp thoát nước, ổ cắm và đường chờ thiết bị đang có. Những điểm này ảnh hưởng đến cách chia khoang tủ và cần được trao đổi trước khi chốt bố trí."
+        },
+        {
+          "heading": "Chuẩn bị thông tin thiết bị",
+          "text": "Liệt kê tủ lạnh, bếp, chậu rửa, máy hút mùi và các thiết bị bạn muốn giữ lại hoặc mua mới. Nếu đã chọn sản phẩm, chuẩn bị mã máy và bản thông số của nhà sản xuất. Không ước lượng kích thước thiết bị chỉ từ một bức ảnh."
+        },
+        {
+          "heading": "Thử lại thao tác sử dụng",
+          "text": "Quan sát lối đi khi mở cánh tủ, ngăn kéo và cửa thiết bị. Ghi lại thói quen nấu ăn, vị trí để đồ thường dùng và những bất tiện ở bếp hiện tại. Các thông tin này giúp trao đổi công năng cụ thể hơn việc chỉ chọn một hình thức mặt tủ."
+        },
+        {
+          "heading": "Gửi một bộ thông tin dễ đối chiếu",
+          "text": "Đánh số ảnh và vị trí đo trên một sơ đồ đơn giản. Tách rõ phần đã đo, phần ước lượng và phần chưa xác định. Khi làm việc với đơn vị nội thất, hãy xác nhận lại mặt bằng, vật liệu và phụ kiện trước khi thống nhất phương án sản xuất."
+        }
+      ],
+      "checklist": [
+        "Ảnh toàn cảnh bếp và các góc tường.",
+        "Sơ đồ có chiều dài, chiều cao và vị trí cửa.",
+        "Thông số thiết bị đã chọn, nếu có.",
+        "Danh sách đồ cần cất và thao tác muốn cải thiện."
+      ],
+      "imageSource": "https://noithathoanggiaphat.com/khong-gian-bep-hien-dai",
+      "photoCredit": "Ảnh tham khảo từ website Hoàng Gia Phát",
+      "photoDescription": "Không gian bếp và bàn ăn tông gỗ",
+      "sources": [
+        "https://noithathoanggiaphat.com/khong-gian-bep-hien-dai"
+      ]
+    },
+    "terms": [
+      "room1"
+    ]
   },
   {
     "kind": "article",
     "code": "post1",
     "title": "Chọn tủ cho phòng ngủ",
-    "body": "Đo cả khoảng mở cánh\nNgoài chiều dài bức tường, hãy đo từ mép giường đến mặt tủ và thử đứng tại chỗ mở cánh.\nSắp xếp theo tần suất sử dụng\nĐặt vật dùng hằng ngày vừa tầm tay. Tách khoang treo áo dài khỏi ngăn gấp và dành ngăn trên cho đồ ít dùng.",
+    "body": "Đo cả khoảng mở cánh\nNgoài chiều dài bức tường, hãy ghi khoảng cách từ mép giường đến vị trí mặt tủ dự kiến. Quan sát cửa phòng, cửa sổ và lối di chuyển. Thử hình dung thao tác lấy đồ khi có người khác đi qua; một bức tường đủ dài chưa có nghĩa là mọi kiểu cửa đều phù hợp.\nChọn cách mở theo mặt bằng\nCửa mở và cửa trượt tạo ra những cách tiếp cận khoang tủ khác nhau. Trao đổi về khoảng đứng phía trước, độ rộng khoang và vị trí đồ dùng thường lấy. Quyết định nên dựa trên mặt bằng cùng nhu cầu, thay vì chọn chỉ vì một hình ảnh đẹp.\nSắp xếp theo tần suất sử dụng\nLiệt kê đồ treo dài, đồ treo ngắn, quần áo gấp và vật dụng nhỏ. Nhóm dùng hằng ngày nên dễ tiếp cận; đồ ít dùng có thể bố trí ở khu vực khác. Nếu dùng chung tủ, hãy chia nhu cầu của từng người trước khi bàn số lượng đợt và ngăn kéo.\nĐối chiếu màu gỗ với cả căn phòng\nXem mẫu bề mặt cạnh màu sàn, giường và ánh sáng thực tế. Ảnh trên màn hình có thể khác cảm nhận khi nhìn vật liệu trực tiếp. Có thể bắt đầu từ một tông chủ đạo, sau đó cân nhắc tay nắm và chi tiết để căn phòng có sự liên kết.\nChốt chi tiết trước khi đặt làm\nKiểm tra lại kích thước tổng thể, cách chia khoang, chiều mở cửa và các phụ kiện đã chọn. Vị trí ổ cắm, công tắc và chân tường cũng cần được thể hiện rõ. Với tủ theo hiện trạng, số đo cuối cùng cần được xác nhận trước khi sản xuất.",
     "photos": [
-      "ngu-oc-cho"
+      "journal-bedroom"
     ],
-    "fields": {},
-    "terms": []
+    "fields": {
+      "summary": "Chọn tủ áo từ khoảng trống thực tế, cách mở cửa và thói quen cất đồ để phòng ngủ vừa gọn vừa dễ sử dụng.",
+      "topic": "Phòng ngủ",
+      "sections": [
+        {
+          "heading": "Đo cả khoảng mở cánh",
+          "text": "Ngoài chiều dài bức tường, hãy ghi khoảng cách từ mép giường đến vị trí mặt tủ dự kiến. Quan sát cửa phòng, cửa sổ và lối di chuyển. Thử hình dung thao tác lấy đồ khi có người khác đi qua; một bức tường đủ dài chưa có nghĩa là mọi kiểu cửa đều phù hợp."
+        },
+        {
+          "heading": "Chọn cách mở theo mặt bằng",
+          "text": "Cửa mở và cửa trượt tạo ra những cách tiếp cận khoang tủ khác nhau. Trao đổi về khoảng đứng phía trước, độ rộng khoang và vị trí đồ dùng thường lấy. Quyết định nên dựa trên mặt bằng cùng nhu cầu, thay vì chọn chỉ vì một hình ảnh đẹp."
+        },
+        {
+          "heading": "Sắp xếp theo tần suất sử dụng",
+          "text": "Liệt kê đồ treo dài, đồ treo ngắn, quần áo gấp và vật dụng nhỏ. Nhóm dùng hằng ngày nên dễ tiếp cận; đồ ít dùng có thể bố trí ở khu vực khác. Nếu dùng chung tủ, hãy chia nhu cầu của từng người trước khi bàn số lượng đợt và ngăn kéo."
+        },
+        {
+          "heading": "Đối chiếu màu gỗ với cả căn phòng",
+          "text": "Xem mẫu bề mặt cạnh màu sàn, giường và ánh sáng thực tế. Ảnh trên màn hình có thể khác cảm nhận khi nhìn vật liệu trực tiếp. Có thể bắt đầu từ một tông chủ đạo, sau đó cân nhắc tay nắm và chi tiết để căn phòng có sự liên kết."
+        },
+        {
+          "heading": "Chốt chi tiết trước khi đặt làm",
+          "text": "Kiểm tra lại kích thước tổng thể, cách chia khoang, chiều mở cửa và các phụ kiện đã chọn. Vị trí ổ cắm, công tắc và chân tường cũng cần được thể hiện rõ. Với tủ theo hiện trạng, số đo cuối cùng cần được xác nhận trước khi sản xuất."
+        }
+      ],
+      "checklist": [
+        "Khoảng cách giữa giường và vị trí đặt tủ.",
+        "Danh sách quần áo, chăn và đồ cần cất.",
+        "Ảnh sàn, giường và ánh sáng phòng.",
+        "Mong muốn về cửa, ngăn kéo và phụ kiện."
+      ],
+      "imageSource": "https://noithathoanggiaphat.com/phong-ngu-hien-dai",
+      "photoCredit": "Ảnh tham khảo từ website Hoàng Gia Phát",
+      "photoDescription": "Tủ áo và giường trong phòng ngủ tông gỗ",
+      "sources": [
+        "https://noithathoanggiaphat.com/phong-ngu-hien-dai"
+      ]
+    },
+    "terms": [
+      "room2"
+    ]
   },
   {
     "kind": "page",
@@ -623,6 +701,204 @@
         "Mặt tiền nhà phố"
       ],
       "publicationDate": "2026-09-22"
+    },
+    "terms": []
+  },
+  {
+    "kind": "article",
+    "code": "post2",
+    "title": "Chọn vách tivi gỗ cho phòng khách",
+    "body": "Nhìn mảng tường trong tổng thể phòng\nChụp mảng tường từ vị trí sofa và từ lối vào. Đánh dấu cửa, cột, lối đi và các đồ nội thất sẽ giữ lại. Cách nhìn này giúp cân nhắc tỷ lệ phần ốp gỗ, kệ thấp và khoảng trống xung quanh mà không tách vách tivi khỏi căn phòng.\nXác định thiết bị trước khi chia khoang\nChuẩn bị kích thước tivi, thiết bị âm thanh và các máy đang sử dụng. Trao đổi vị trí ổ điện, đường đi dây và cách tiếp cận để bảo trì. Các khoảng thông thoáng hoặc yêu cầu lắp đặt cần theo hướng dẫn của từng thiết bị, không áp một kích thước chung cho mọi loại máy.\nChia rõ đồ trưng bày và đồ cần giấu\nLiệt kê sách, thiết bị và vật dụng muốn đặt tại khu vực này. Khoang mở giúp dễ tiếp cận nhưng cần được sắp xếp; khoang đóng có thể dành cho những đồ không muốn để lộ. Nên xác định nhu cầu trước rồi mới chọn số lượng đợt và chi tiết trang trí.\nĐể vật liệu có khoảng nghỉ\nCân nhắc mảng gỗ cùng màu tường, nền nhà và ánh sáng quanh màn hình. Không nhất thiết mọi bề mặt đều cần cùng một màu hoặc cùng mức độ trang trí. Đối chiếu mẫu vật liệu thực tế giúp thống nhất cảm nhận trước khi đặt làm.\nKiểm tra hiện trạng lắp đặt\nLoại tường, vị trí đường kỹ thuật và phương án cố định cần được đơn vị thi công kiểm tra. Ảnh tham khảo là điểm bắt đầu để trao đổi; kết cấu, kích thước và cách lắp phải phù hợp với hiện trạng cụ thể.",
+    "photos": [
+      "journal-tv-wall"
+    ],
+    "fields": {
+      "summary": "Vách tivi nên kết nối với chỗ ngồi, thiết bị và nhu cầu lưu trữ, thay vì chỉ lấp đầy một mảng tường.",
+      "topic": "Phòng khách",
+      "sections": [
+        {
+          "heading": "Nhìn mảng tường trong tổng thể phòng",
+          "text": "Chụp mảng tường từ vị trí sofa và từ lối vào. Đánh dấu cửa, cột, lối đi và các đồ nội thất sẽ giữ lại. Cách nhìn này giúp cân nhắc tỷ lệ phần ốp gỗ, kệ thấp và khoảng trống xung quanh mà không tách vách tivi khỏi căn phòng."
+        },
+        {
+          "heading": "Xác định thiết bị trước khi chia khoang",
+          "text": "Chuẩn bị kích thước tivi, thiết bị âm thanh và các máy đang sử dụng. Trao đổi vị trí ổ điện, đường đi dây và cách tiếp cận để bảo trì. Các khoảng thông thoáng hoặc yêu cầu lắp đặt cần theo hướng dẫn của từng thiết bị, không áp một kích thước chung cho mọi loại máy."
+        },
+        {
+          "heading": "Chia rõ đồ trưng bày và đồ cần giấu",
+          "text": "Liệt kê sách, thiết bị và vật dụng muốn đặt tại khu vực này. Khoang mở giúp dễ tiếp cận nhưng cần được sắp xếp; khoang đóng có thể dành cho những đồ không muốn để lộ. Nên xác định nhu cầu trước rồi mới chọn số lượng đợt và chi tiết trang trí."
+        },
+        {
+          "heading": "Để vật liệu có khoảng nghỉ",
+          "text": "Cân nhắc mảng gỗ cùng màu tường, nền nhà và ánh sáng quanh màn hình. Không nhất thiết mọi bề mặt đều cần cùng một màu hoặc cùng mức độ trang trí. Đối chiếu mẫu vật liệu thực tế giúp thống nhất cảm nhận trước khi đặt làm."
+        },
+        {
+          "heading": "Kiểm tra hiện trạng lắp đặt",
+          "text": "Loại tường, vị trí đường kỹ thuật và phương án cố định cần được đơn vị thi công kiểm tra. Ảnh tham khảo là điểm bắt đầu để trao đổi; kết cấu, kích thước và cách lắp phải phù hợp với hiện trạng cụ thể."
+        }
+      ],
+      "checklist": [
+        "Ảnh mảng tường và hướng nhìn từ sofa.",
+        "Kích thước tivi, loa và thiết bị đi kèm.",
+        "Vị trí điện, mạng và đường dây hiện có.",
+        "Nhu cầu trưng bày và lưu trữ."
+      ],
+      "imageSource": "https://noithathoanggiaphat.com/vach-tivi-go-tu-nhien",
+      "photoCredit": "Ảnh tham khảo từ website Hoàng Gia Phát",
+      "photoDescription": "Vách tivi cùng hệ kệ gỗ",
+      "sources": [
+        "https://noithathoanggiaphat.com/vach-tivi-go-tu-nhien"
+      ]
+    },
+    "terms": [
+      "room0"
+    ]
+  },
+  {
+    "kind": "article",
+    "code": "post3",
+    "title": "Phối gỗ và ánh sáng trong phòng khách",
+    "body": "Quan sát căn phòng vào những thời điểm khác nhau\nChụp cùng một góc vào ban ngày và khi bật hệ đèn đang dùng. Ghi lại vị trí cửa, hướng sáng và các vùng thường bị tối. Việc nhìn lại điều kiện thực tế giúp trao đổi màu sắc dựa trên căn phòng của bạn, không chỉ dựa trên ảnh tham khảo.\nChọn một nhóm màu chủ đạo\nTập hợp màu sàn, tường, sofa và rèm trước khi chọn gỗ. Có thể bắt đầu từ một tông chính rồi tìm những bề mặt bổ trợ. Nếu muốn kết hợp nhiều sắc độ gỗ, nên đặt mẫu cạnh nhau để nhìn rõ sự chuyển tiếp thay vì đánh giá từng mẫu riêng.\nCân bằng bề mặt và khoảng trống\nMột mảng gỗ nổi bật sẽ dễ được cảm nhận khi những phần xung quanh có khoảng nghỉ. Cân nhắc cả kệ, vách, bàn và đồ trang trí như một bố cục chung. Điều cần giữ là lối đi và sự thoải mái khi sử dụng, không phải lấp kín mọi góc trống.\nThử mẫu dưới ánh sáng sẽ sử dụng\nMàu và độ bóng nhìn trên màn hình không phải căn cứ duy nhất để chốt vật liệu. Hãy xem mẫu bề mặt cùng hệ đèn dự kiến và màu nền thực tế. Nếu chưa chốt đèn, ghi rõ phần này để hai lựa chọn được cân nhắc cùng nhau.\nLưu ảnh tham khảo có chủ đích\nVới mỗi ảnh yêu thích, ghi một điều cụ thể: màu gỗ, cách chia kệ, đường nét hay cảm giác ánh sáng. Đồng thời ghi những chi tiết không muốn áp dụng. Một bộ ảnh ngắn nhưng rõ ý thường hữu ích hơn nhiều ảnh có phong cách trái ngược.",
+    "photos": [
+      "journal-living"
+    ],
+    "fields": {
+      "summary": "Bắt đầu từ ánh sáng và những món đồ sẽ giữ lại để tìm tông gỗ phù hợp, thay vì chọn từng món một cách rời rạc.",
+      "topic": "Bố trí không gian",
+      "sections": [
+        {
+          "heading": "Quan sát căn phòng vào những thời điểm khác nhau",
+          "text": "Chụp cùng một góc vào ban ngày và khi bật hệ đèn đang dùng. Ghi lại vị trí cửa, hướng sáng và các vùng thường bị tối. Việc nhìn lại điều kiện thực tế giúp trao đổi màu sắc dựa trên căn phòng của bạn, không chỉ dựa trên ảnh tham khảo."
+        },
+        {
+          "heading": "Chọn một nhóm màu chủ đạo",
+          "text": "Tập hợp màu sàn, tường, sofa và rèm trước khi chọn gỗ. Có thể bắt đầu từ một tông chính rồi tìm những bề mặt bổ trợ. Nếu muốn kết hợp nhiều sắc độ gỗ, nên đặt mẫu cạnh nhau để nhìn rõ sự chuyển tiếp thay vì đánh giá từng mẫu riêng."
+        },
+        {
+          "heading": "Cân bằng bề mặt và khoảng trống",
+          "text": "Một mảng gỗ nổi bật sẽ dễ được cảm nhận khi những phần xung quanh có khoảng nghỉ. Cân nhắc cả kệ, vách, bàn và đồ trang trí như một bố cục chung. Điều cần giữ là lối đi và sự thoải mái khi sử dụng, không phải lấp kín mọi góc trống."
+        },
+        {
+          "heading": "Thử mẫu dưới ánh sáng sẽ sử dụng",
+          "text": "Màu và độ bóng nhìn trên màn hình không phải căn cứ duy nhất để chốt vật liệu. Hãy xem mẫu bề mặt cùng hệ đèn dự kiến và màu nền thực tế. Nếu chưa chốt đèn, ghi rõ phần này để hai lựa chọn được cân nhắc cùng nhau."
+        },
+        {
+          "heading": "Lưu ảnh tham khảo có chủ đích",
+          "text": "Với mỗi ảnh yêu thích, ghi một điều cụ thể: màu gỗ, cách chia kệ, đường nét hay cảm giác ánh sáng. Đồng thời ghi những chi tiết không muốn áp dụng. Một bộ ảnh ngắn nhưng rõ ý thường hữu ích hơn nhiều ảnh có phong cách trái ngược."
+        }
+      ],
+      "checklist": [
+        "Ảnh phòng ban ngày và khi bật đèn.",
+        "Các món đồ và màu nền sẽ giữ lại.",
+        "Mẫu màu, bề mặt cần đối chiếu trực tiếp.",
+        "Vài ảnh tham khảo có ghi điểm yêu thích."
+      ],
+      "imageSource": "https://noithathoanggiaphat.com/phong-khach-hien-dai",
+      "photoCredit": "Ảnh tham khảo từ website Hoàng Gia Phát",
+      "photoDescription": "Bố trí phòng khách với vách tivi và ánh sáng tự nhiên",
+      "sources": [
+        "https://noithathoanggiaphat.com/phong-khach-hien-dai"
+      ]
+    },
+    "terms": [
+      "room0"
+    ]
+  },
+  {
+    "kind": "article",
+    "code": "post4",
+    "title": "Những điều cần trao đổi khi chọn nội thất gỗ tự nhiên",
+    "body": "Phân biệt hình ảnh và thông tin vật liệu\nMột bức ảnh giúp truyền đạt đường nét hoặc màu sắc nhưng không đủ để xác định cấu tạo của mọi chi tiết. Hãy hỏi rõ phần nào dùng gỗ tự nhiên, phần nào dùng vật liệu khác và cách hoàn thiện bề mặt. Không nên suy ra chủng loại gỗ chỉ từ màu ảnh.\nThống nhất từng hạng mục cần làm\nTách bàn, kệ, tủ, vách và các chi tiết ốp thành danh sách cụ thể. Với từng hạng mục, ghi nhu cầu sử dụng và giới hạn mặt bằng. Cách chia này giúp đối chiếu phương án rõ hơn so với một yêu cầu chung như làm toàn bộ theo ảnh.\nXem mẫu màu và bề mặt thực tế\nĐối chiếu mẫu cùng màu sàn và các món đồ có sẵn. Trao đổi mức độ đồng đều mong muốn giữa những bề mặt đặt cạnh nhau và cách lựa chọn mẫu trước khi làm. Màu sắc nhìn qua ảnh hoặc dưới nguồn sáng khác nhau có thể cho cảm nhận khác nhau.\nGhi rõ cấu tạo và phụ kiện trong phương án\nCách mở, cách chia ngăn, tay nắm, bản lề và ray cần được xác nhận theo từng món đồ. Nếu đã chọn phụ kiện, nên ghi đúng loại hoặc mã sản phẩm được hai bên thống nhất. Không xem một ảnh phối cảnh là mô tả đầy đủ của những chi tiết này.\nĐối chiếu trước khi thống nhất chi phí\nMột phương án dễ kiểm tra cần có danh sách hạng mục, kích thước, vật liệu, bề mặt và phạm vi lắp đặt. Hỏi rõ những phần đã bao gồm và những phần cần làm rõ thêm. Chi phí, tiến độ và điều kiện bảo hành cần được xác nhận cho trường hợp cụ thể.",
+    "photos": [
+      "journal-natural-wood"
+    ],
+    "fields": {
+      "summary": "Làm rõ loại vật liệu, phạm vi sử dụng và cách hoàn thiện để ảnh tham khảo trở thành một phương án có thể đối chiếu.",
+      "topic": "Vật liệu & hoàn thiện",
+      "sections": [
+        {
+          "heading": "Phân biệt hình ảnh và thông tin vật liệu",
+          "text": "Một bức ảnh giúp truyền đạt đường nét hoặc màu sắc nhưng không đủ để xác định cấu tạo của mọi chi tiết. Hãy hỏi rõ phần nào dùng gỗ tự nhiên, phần nào dùng vật liệu khác và cách hoàn thiện bề mặt. Không nên suy ra chủng loại gỗ chỉ từ màu ảnh."
+        },
+        {
+          "heading": "Thống nhất từng hạng mục cần làm",
+          "text": "Tách bàn, kệ, tủ, vách và các chi tiết ốp thành danh sách cụ thể. Với từng hạng mục, ghi nhu cầu sử dụng và giới hạn mặt bằng. Cách chia này giúp đối chiếu phương án rõ hơn so với một yêu cầu chung như làm toàn bộ theo ảnh."
+        },
+        {
+          "heading": "Xem mẫu màu và bề mặt thực tế",
+          "text": "Đối chiếu mẫu cùng màu sàn và các món đồ có sẵn. Trao đổi mức độ đồng đều mong muốn giữa những bề mặt đặt cạnh nhau và cách lựa chọn mẫu trước khi làm. Màu sắc nhìn qua ảnh hoặc dưới nguồn sáng khác nhau có thể cho cảm nhận khác nhau."
+        },
+        {
+          "heading": "Ghi rõ cấu tạo và phụ kiện trong phương án",
+          "text": "Cách mở, cách chia ngăn, tay nắm, bản lề và ray cần được xác nhận theo từng món đồ. Nếu đã chọn phụ kiện, nên ghi đúng loại hoặc mã sản phẩm được hai bên thống nhất. Không xem một ảnh phối cảnh là mô tả đầy đủ của những chi tiết này."
+        },
+        {
+          "heading": "Đối chiếu trước khi thống nhất chi phí",
+          "text": "Một phương án dễ kiểm tra cần có danh sách hạng mục, kích thước, vật liệu, bề mặt và phạm vi lắp đặt. Hỏi rõ những phần đã bao gồm và những phần cần làm rõ thêm. Chi phí, tiến độ và điều kiện bảo hành cần được xác nhận cho trường hợp cụ thể."
+        }
+      ],
+      "checklist": [
+        "Danh sách hạng mục và kích thước cần xác nhận.",
+        "Vật liệu của từng bộ phận.",
+        "Mẫu bề mặt và phụ kiện được lựa chọn.",
+        "Phạm vi lắp đặt và điều kiện cần thống nhất."
+      ],
+      "imageSource": "https://noithathoanggiaphat.com/phong-khach-go-tu-nhien",
+      "photoCredit": "Ảnh tham khảo từ website Hoàng Gia Phát",
+      "photoDescription": "Gợi ý phòng khách với bàn, ghế và vách tông gỗ",
+      "sources": [
+        "https://noithathoanggiaphat.com/phong-khach-go-tu-nhien"
+      ]
+    },
+    "terms": [
+      "room0"
+    ]
+  },
+  {
+    "kind": "article",
+    "code": "post5",
+    "title": "Chuẩn bị 5 thông tin trước buổi tư vấn nội thất",
+    "body": "1. Không gian và phần việc cần làm\nCho biết loại công trình và các khu vực muốn trao đổi trước. Phân biệt phần cần làm mới, phần giữ lại và phần còn cân nhắc. Nếu có nhiều phòng, bạn có thể sắp xếp mức độ ưu tiên để buổi tư vấn bắt đầu từ những nhu cầu rõ nhất.\n2. Ảnh hiện trạng hoặc mặt bằng đã có\nChuẩn bị ảnh toàn cảnh và những vị trí có cửa, cột, hộp kỹ thuật. Nếu đã có mặt bằng hoặc số đo, ghi rõ nguồn và phần nào chưa được kiểm tra tại hiện trường. Không cần biến số đo ước lượng thành kích thước chốt để sản xuất.\n3. Thói quen và nhu cầu sử dụng\nGhi số người sử dụng không gian, đồ cần cất và những bất tiện muốn cải thiện. Ví dụ, với bếp có thể là thiếu chỗ để thiết bị; với phòng ngủ có thể là cách chia tủ chưa thuận tiện. Những tình huống cụ thể giúp trao đổi công năng rõ ràng hơn.\n4. Hình ảnh và vật liệu bạn quan tâm\nChọn một số ảnh tham khảo, kèm điều bạn thích ở từng ảnh. Nếu đã có mẫu màu hoặc loại bề mặt muốn xem, hãy ghi lại để trao đổi. Ảnh trong bài này là tư liệu từ website Hoàng Gia Phát, không thay thế mẫu vật liệu hoặc khảo sát cho công trình của bạn.\n5. Phạm vi chi phí và thời điểm mong muốn\nBạn có thể chuẩn bị khoảng chi phí dự kiến của riêng mình cùng thời điểm muốn thực hiện. Đây là thông tin để thảo luận phương án, chưa phải cam kết báo giá hoặc tiến độ. Sau buổi trao đổi, nên xác nhận lại hạng mục, việc cần bổ sung và bước tiếp theo.",
+    "photos": [
+      "source-house-4"
+    ],
+    "fields": {
+      "summary": "Không cần có sẵn một phương án hoàn chỉnh. Những thông tin cơ bản về hiện trạng và thói quen sử dụng là điểm bắt đầu hữu ích.",
+      "topic": "Kinh nghiệm đặt làm",
+      "sections": [
+        {
+          "heading": "1. Không gian và phần việc cần làm",
+          "text": "Cho biết loại công trình và các khu vực muốn trao đổi trước. Phân biệt phần cần làm mới, phần giữ lại và phần còn cân nhắc. Nếu có nhiều phòng, bạn có thể sắp xếp mức độ ưu tiên để buổi tư vấn bắt đầu từ những nhu cầu rõ nhất."
+        },
+        {
+          "heading": "2. Ảnh hiện trạng hoặc mặt bằng đã có",
+          "text": "Chuẩn bị ảnh toàn cảnh và những vị trí có cửa, cột, hộp kỹ thuật. Nếu đã có mặt bằng hoặc số đo, ghi rõ nguồn và phần nào chưa được kiểm tra tại hiện trường. Không cần biến số đo ước lượng thành kích thước chốt để sản xuất."
+        },
+        {
+          "heading": "3. Thói quen và nhu cầu sử dụng",
+          "text": "Ghi số người sử dụng không gian, đồ cần cất và những bất tiện muốn cải thiện. Ví dụ, với bếp có thể là thiếu chỗ để thiết bị; với phòng ngủ có thể là cách chia tủ chưa thuận tiện. Những tình huống cụ thể giúp trao đổi công năng rõ ràng hơn."
+        },
+        {
+          "heading": "4. Hình ảnh và vật liệu bạn quan tâm",
+          "text": "Chọn một số ảnh tham khảo, kèm điều bạn thích ở từng ảnh. Nếu đã có mẫu màu hoặc loại bề mặt muốn xem, hãy ghi lại để trao đổi. Ảnh trong bài này là tư liệu từ website Hoàng Gia Phát, không thay thế mẫu vật liệu hoặc khảo sát cho công trình của bạn."
+        },
+        {
+          "heading": "5. Phạm vi chi phí và thời điểm mong muốn",
+          "text": "Bạn có thể chuẩn bị khoảng chi phí dự kiến của riêng mình cùng thời điểm muốn thực hiện. Đây là thông tin để thảo luận phương án, chưa phải cam kết báo giá hoặc tiến độ. Sau buổi trao đổi, nên xác nhận lại hạng mục, việc cần bổ sung và bước tiếp theo."
+        }
+      ],
+      "checklist": [
+        "Không gian, hạng mục và mức độ ưu tiên.",
+        "Ảnh hiện trạng, mặt bằng hoặc số đo đã có.",
+        "Thói quen sử dụng và ảnh tham khảo.",
+        "Dự kiến chi phí và thời điểm muốn trao đổi."
+      ],
+      "imageSource": "https://noithathoanggiaphat.com/thi-cong-noi-that-go-tu-nhien-cho-nha-pho-tinh-te-tu-mat-tien-den-khong-gian-ben-trong",
+      "photoCredit": "Ảnh tham khảo từ website Hoàng Gia Phát",
+      "photoDescription": "Cầu thang và tay vịn gỗ trong tư liệu website Hoàng Gia Phát",
+      "sources": [
+        "https://noithathoanggiaphat.com/tu-van-khach-hang"
+      ]
     },
     "terms": []
   }

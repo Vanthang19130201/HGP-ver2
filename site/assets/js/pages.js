@@ -228,10 +228,10 @@
 
   function mount() {
     const page=document.body.dataset.page;
-    const context=new URL(location.href).searchParams.get('context');if(by.has(context)&&['product','project','service','reference'].includes(by.get(context).kind))contextCode=context;
+    const context=new URL(location.href).searchParams.get('context');if(by.has(context)&&['product','project','service','reference','article'].includes(by.get(context).kind))contextCode=context;
     const pageContext=$('main a[href*="tu-van/?context="]');
     const candidate=pageContext?new URL(pageContext.href).searchParams.get('context'):null;
-    const contextual=['product','service','project'].includes(by.get(candidate)?.kind)?candidate:null;
+    const contextual=['product','service','project','article'].includes(by.get(candidate)?.kind)?candidate:null;
     if(contextual&&by.has(contextual))contextCode=contextual;else if(!['scope','plan','review','download','estimate','contact'].includes(page))contextCode='';
     const consultation=contextual?'tu-van/?context='+contextual:'tu-van/';$('.header-tools .consult').href=url(consultation);$('[data-mobile-consult]').href=url(consultation);$('.footer-consult')?.setAttribute('href',url(consultation).href);
     activeNav();renderSummary();renderSaved();window.HGP?.syncSaved();arrangeCatalogFilters();
@@ -384,7 +384,7 @@
     const dest=new URL(a.href,document.baseURI);
     if(a.hasAttribute('data-top')){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});return;}
     if(dest.origin!==location.origin||!dest.pathname.startsWith(root.pathname)||!['http:','https:'].includes(dest.protocol))return;
-    if(dest.pathname===location.pathname&&dest.hash){let target;try{target=document.getElementById(decodeURIComponent(dest.hash.slice(1)));}catch{}if(target){e.preventDefault();target.scrollIntoView();if(a.classList.contains('skip')){target.tabIndex=-1;target.focus({preventScroll:true});}return;}}
+    if(dest.pathname===location.pathname&&dest.hash){let target;try{target=document.getElementById(decodeURIComponent(dest.hash.slice(1)));}catch{}if(target){e.preventDefault();target.scrollIntoView();if(a.classList.contains('skip')||a.closest('.article-toc')){target.tabIndex=-1;target.focus({preventScroll:true});}if(a.closest('.article-toc'))history.replaceState(history.state,'',dest);return;}}
     if(dest.pathname.includes('/assets/'))return;
     const card=a.closest('[data-code]');if(card&&by.has(card.dataset.code))history.replaceState({...history.state,hgpFocusCode:card.dataset.code},'',location.href);
     e.preventDefault();navigate(dest);

@@ -1,6 +1,10 @@
 {
   "verifiedSource": "https://noithathoanggiaphat.com/",
-  "facts": ["Tư vấn, thiết kế, sản xuất và thi công nội thất", "Phạm vi TP.HCM và khu vực phía Nam", "Quy trình trao đổi, thiết kế, thi công, nghiệm thu và bảo hành"],
+  "facts": [
+    "Tư vấn, thiết kế, sản xuất và thi công nội thất",
+    "Phạm vi TP.HCM và khu vực phía Nam",
+    "Quy trình trao đổi, thiết kế, thi công, nghiệm thu và bảo hành"
+  ],
   "userConfirmed": {
     "phone": "0373837537",
     "address": "30/5 Vĩnh Phú 17a Thuận An Bình Dương",
@@ -9,9 +13,112 @@
   },
   "sourceAlbum": {
     "article": "https://noithathoanggiaphat.com/thi-cong-noi-that-go-tu-nhien-cho-nha-pho-tinh-te-tu-mat-tien-den-khong-gian-ben-trong",
-    "assets": ["source-house-1.webp", "source-house-2.webp", "source-house-3.webp", "source-house-4.webp"],
+    "assets": [
+      "source-house-1.webp",
+      "source-house-2.webp",
+      "source-house-3.webp",
+      "source-house-4.webp"
+    ],
     "processing": "Original photographs converted to WebP with responsive thumbnails; no content alteration."
   },
-  "unverified": ["Specific warranty duration and conditions", "Accessory brands", "Project customer, address, area and price"],
-  "note": "User contact overrides take precedence over older contacts on the original website. Existing Design 2.1 illustrations retain their labels."
+  "unverified": [
+    "Specific warranty duration and conditions",
+    "Accessory brands",
+    "Project customer, address, area and price"
+  ],
+  "note": "User contact overrides take precedence over older contacts on the original website. Existing Design 2.1 illustrations retain their labels.",
+  "knowledgeArticles": {
+    "note": "Original practical editorial guidance; images sourced from the company website, not claimed as verified completed projects. Facebook could not be accessed. No prices, brands or warranty terms added.",
+    "imageAssets": [
+      {
+        "route": "khong-gian-bep-hien-dai",
+        "sourceImage": "https://noithathoanggiaphat.com/thumbs/1280x768x1/upload/news/tu-bep-go-oc-cho-hcm-1790042752.jpg.webp",
+        "dimensions": [
+          1280,
+          768
+        ],
+        "asset": "journal-kitchen"
+      },
+      {
+        "route": "phong-ngu-hien-dai",
+        "sourceImage": "https://noithathoanggiaphat.com/thumbs/713x429x1/upload/news/images-1790042491.jpg.webp",
+        "dimensions": [
+          713,
+          429
+        ],
+        "asset": "journal-bedroom"
+      },
+      {
+        "route": "vach-tivi-go-tu-nhien",
+        "sourceImage": "https://noithathoanggiaphat.com/thumbs/960x1280x1/upload/news/z550322612387531c31a11dd937f7a843fe1f8a85e4bc4-6696.jpg.webp",
+        "dimensions": [
+          960,
+          1280
+        ],
+        "asset": "journal-tv-wall"
+      },
+      {
+        "route": "phong-khach-hien-dai",
+        "sourceImage": "https://noithathoanggiaphat.com/thumbs/799x533x1/upload/news/lik3683166-9692.jpg.webp",
+        "dimensions": [
+          799,
+          533
+        ],
+        "asset": "journal-living"
+      },
+      {
+        "route": "phong-khach-go-tu-nhien",
+        "sourceImage": "https://noithathoanggiaphat.com/thumbs/750x600x1/upload/news/thiet-ke-phong-khach-nha-pho-go-oc-cho-1790042562.jpg.webp",
+        "dimensions": [
+          750,
+          600
+        ],
+        "asset": "journal-natural-wood"
+      }
+    ],
+    "articles": [
+      {
+        "code": "post0",
+        "title": "Đo bếp trước khi đặt tủ",
+        "sources": [
+          "https://noithathoanggiaphat.com/khong-gian-bep-hien-dai"
+        ]
+      },
+      {
+        "code": "post1",
+        "title": "Chọn tủ cho phòng ngủ",
+        "sources": [
+          "https://noithathoanggiaphat.com/phong-ngu-hien-dai"
+        ]
+      },
+      {
+        "code": "post2",
+        "title": "Chọn vách tivi gỗ cho phòng khách",
+        "sources": [
+          "https://noithathoanggiaphat.com/vach-tivi-go-tu-nhien"
+        ]
+      },
+      {
+        "code": "post3",
+        "title": "Phối gỗ và ánh sáng trong phòng khách",
+        "sources": [
+          "https://noithathoanggiaphat.com/phong-khach-hien-dai"
+        ]
+      },
+      {
+        "code": "post4",
+        "title": "Những điều cần trao đổi khi chọn nội thất gỗ tự nhiên",
+        "sources": [
+          "https://noithathoanggiaphat.com/phong-khach-go-tu-nhien"
+        ]
+      },
+      {
+        "code": "post5",
+        "title": "Chuẩn bị 5 thông tin trước buổi tư vấn nội thất",
+        "sources": [
+          "https://noithathoanggiaphat.com/tu-van-khach-hang"
+        ]
+      }
+    ]
+  }
 }
