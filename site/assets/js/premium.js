@@ -134,7 +134,7 @@
     }
     function layout(){
       picker.hidden=!desktop.matches;
-      title.textContent=desktop.matches?'Khám phá từng không gian.':original;
+      if(!title.hasAttribute('data-custom-heading'))title.textContent=desktop.matches?'Khám phá từng không gian.':original;
       if(!desktop.matches)choose(buttons[0]);
       configureMarkers();
     }
@@ -292,7 +292,7 @@
     setupEvidence(main,signal);
     if(!home)return;
     $$('[data-hotspot]',main).forEach(n=>n.hidden=false);$$('.hotspot-fallback',main).forEach(n=>n.hidden=true);
-    setupViews(main,signal);
+    if($('#chi-tiet',main))setupViews(main,signal);
     main.addEventListener('click',e=>{
       const next=e.target.closest('[data-hotspot]');if(next){if(marker===next&&pinned)closeHotspot(true);else openHotspot(next,true,e.detail===0);}
       const choice=e.target.closest('[data-material]');if(choice){e.preventDefault();selectMaterial(choice,true);}
@@ -307,6 +307,7 @@
       if(e.key==='ArrowDown'&&e.target.matches('[data-hotspot]')){e.preventDefault();openHotspot(e.target,true,true)}
     },{signal});
     function selectMaterial(choice,animate=false){
+      if(!choice)return;
       const id=choice.dataset.material;
       $$('[data-material]',main).forEach(n=>{n.setAttribute('role','button');n.setAttribute('aria-pressed',String(n===choice))});
       $$('[data-material-panel]',main).forEach(panel=>{panel.hidden=panel.dataset.materialPanel!==id;panel.classList.toggle('is-changing',animate&&!panel.hidden)});

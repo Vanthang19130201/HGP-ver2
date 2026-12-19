@@ -8,6 +8,8 @@ const STATUS=['new'=>'Mới','working'=>'Đang tư vấn','contacted'=>'Đã li�
 const CATEGORIES=['consult'=>'Tư vấn','estimate'=>'Dự toán'];
 const ROLES=['owner'=>'Chủ quản','editor'=>'Biên tập viên','sales'=>'Nhân viên tư vấn'];
 const ACTIONS=['login'=>'Đăng nhập','logout'=>'Đăng xuất','edit'=>'Sửa nội dung','create'=>'Tạo nội dung',
+    'home_draft'=>'Lưu nháp trang chủ','home_publish'=>'Xuất bản trang chủ','home_restore'=>'Khôi phục trang chủ',
+    'home_reset'=>'Đặt lại trang chủ','export'=>'Xuất CSV',
     'follow'=>'Cập nhật chăm sóc','upload'=>'Tải tệp','media'=>'Cập nhật thư viện','settings'=>'Cấu hình website',
     'account'=>'Cập nhật tài khoản','password'=>'Đổi mật khẩu','draft'=>'Lưu nháp','published'=>'Xuất bản',
     'hidden'=>'Ẩn nội dung','trash'=>'Chuyển vào thùng rác','restore'=>'Khôi phục'];
@@ -17,7 +19,7 @@ const SETTINGS_LABELS=['brand'=>'Tên thương hiệu','phone'=>'Hotline','email
 function allowedPages(string $role):array {
     $pages=['home'=>'Tổng quan'];
     if (in_array($role,['owner','sales'],true)) $pages['contacts']='Yêu cầu';
-    if (in_array($role,['owner','editor'],true)) $pages+=['content'=>'Nội dung','media'=>'Thư viện'];
+    if (in_array($role,['owner','editor'],true)) $pages+=['homepage'=>'Trang chủ','content'=>'Nội dung','media'=>'Thư viện'];
     if ($role==='owner') $pages+=['settings'=>'Cấu hình','accounts'=>'Tài khoản','activity'=>'Nhật ký'];
     return $pages+['password'=>'Đổi mật khẩu'];
 }
@@ -49,7 +51,7 @@ function mediaRefs(array $ids,bool $cover=false):array {
     $result=[];
     foreach ($ids as $id) {
         ensureAdmin(ctype_digit($id));
-        $mime=query('SELECT mime FROM new_media WHERE id=? AND hidden=0 FOR UPDATE',[$id])->fetchColumn();
+        $mime=query("SELECT mime FROM new_media WHERE id=? AND hidden=0 AND filename NOT LIKE 'tn-%' FOR UPDATE",[$id])->fetchColumn();
         ensureAdmin($mime && (!$cover || str_starts_with($mime,'image/')),'Tệp không còn khả dụng. Hãy chọn lại.');
         $result[]=(int)$id;
     }

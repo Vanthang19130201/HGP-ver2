@@ -95,22 +95,85 @@ function inspectMedia(string $file):array {
     }
     return [$mime,$types[$mime],$size];
 }
-function adminUpload(?string &$created):array {
-    $file=$_FILES['file']??[];
-    ensureAdmin(($file['error']??null)===UPLOAD_ERR_OK && is_uploaded_file($file['tmp_name']),'Chọn một tệp hợp lệ, tối đa 32 MB.');
-    [$mime,$ext,$bytes]=inspectMedia($file['tmp_name']);
-    $name=bin2hex(random_bytes(20)).'.'.$ext;
-    $original=mb_substr(basename(str_replace('\\','/',$file['name'])),0,200);
+function adminWebp(string $source,string $mime,string $name,array &$created):array {
+    [$width,$height]=getimagesize($source);
+    $budget=ini_parse_quantity(ini_get('memory_limit'));
+    $scale=min(1,2400/max($width,$height));
+    $needed=$width*$height*(6+5*$scale*$scale)+12*1024*1024;
+    ensureAdmin($budget<0 || memory_get_usage(true)+$needed<$budget,'Ảnh vượt bộ nhớ xử lý. Hãy giảm kích thước trước khi tải lên.');
+    $image=match($mime){
+        'image/jpeg'=>@imagecreatefromjpeg($source),
+        'image/png'=>@imagecreatefrompng($source),
+        'image/webp'=>@imagecreatefromwebp($source),
+        default=>false
+    };
+    ensureAdmin($image!==false,'Không giải mã được ảnh. Hãy chọn ảnh tĩnh khác.');
+    $files=[];
+    foreach ([[$name,2400,86],['tn-'.$name,400,76]] as [$filename,$max,$quality]) {
+        $ratio=min(1,$max/max($width,$height));
+        $w=max(1,(int)round($width*$ratio));
+        $h=max(1,(int)round($height*$ratio));
+        $out=imagecreatetruecolor($w,$h);
+        imagealphablending($out,false);
+        imagesavealpha($out,true);
+        imagecopyresampled($out,$image,0,0,0,0,$w,$h,$width,$height);
+        $path=MEDIA_DIR.$filename;
+        $stream=fopen($path,'xb');
+        ensureAdmin((bool)$stream,'Không thể tạo ảnh.');
+        $created[]=$path;
+        try {$ok=imagewebp($out,$stream,$quality);} finally {fclose($stream);}
+        unset($out);
+        ensureAdmin($ok && filesize($path)>0 && @getimagesize($path),'Không thể tạo ảnh WebP.');
+        $files[$filename]=filesize($path);
+    }
+    return $files;
+}
+function adminUpload(array &$created):array {
+    $upload=$_FILES['file']??[];
+    $batch=is_array($upload['name']??null);
+    $count=$batch?count($upload['name']):1;
+    ensureAdmin($count>0 && $count<=min(20,(int)ini_get('max_file_uploads')) && (!$batch || !post('file_count') || (int)post('file_count')===$count),'Kiểm tra số lượng tệp. Mỗi lần tối đa 20 tệp.');
     $alt=adminText('alt',200);
-    query('INSERT INTO new_media(filename,original_name,mime,bytes,alt) VALUES(?,?,?,?,?)',[$name,$original,$mime,$bytes,$alt]);
-    ensureAdmin(move_uploaded_file($file['tmp_name'],MEDIA_DIR.$name),'Không thể lưu tệp vào thư viện.');
-    $created=MEDIA_DIR.$name;
-    return [db()->lastInsertId(),'/admin/?page=media'];
+    $ids=[];
+    $total=0;
+    for ($i=0;$i<$count;$i++) {
+        $file=$batch?array_map(fn($v)=>$v[$i]??null,$upload):$upload;
+        ensureAdmin(($file['error']??null)===UPLOAD_ERR_OK && is_uploaded_file($file['tmp_name']),'Chọn tệp hợp lệ, tối đa 32 MB.');
+        [$mime,$ext,$bytes]=inspectMedia($file['tmp_name']);
+        $total+=$bytes;
+        ensureAdmin($total<=33554432,'Tổng dung lượng tối đa là 32 MB.');
+        $name=bin2hex(random_bytes(20));
+        $original=mb_substr(basename(str_replace('\\','/',$file['name'])),0,200);
+        if ($mime==='video/mp4') {
+            $name.='.mp4';
+            ensureAdmin(move_uploaded_file($file['tmp_name'],MEDIA_DIR.$name),'Không thể lưu video.');
+            $created[]=MEDIA_DIR.$name;
+            $files=[$name=>$bytes];
+        } else {
+            $name.='.webp';
+            $files=adminWebp($file['tmp_name'],$mime,$name,$created);
+            $mime='image/webp';
+        }
+        foreach ($files as $filename=>$size) {
+            query('INSERT INTO new_media(filename,original_name,mime,bytes,alt) VALUES(?,?,?,?,?)',[$filename,$original,$mime,$size,$alt]);
+            if ($filename===$name) $ids[]=db()->lastInsertId();
+        }
+    }
+    return [count($ids)===1?$ids[0]:'batch-'.count($ids),'/admin/?page=media'];
 }
 function adminMedia():array {
+    require_once __DIR__.'/home.php';
     $id=adminNumber('media_id',1);
     $hidden=adminNumber('hidden',0,1);
-    ensureAdmin((bool)query('SELECT id FROM new_media WHERE id=? FOR UPDATE',[$id])->fetchColumn());
-    query('UPDATE new_media SET hidden=?,alt=? WHERE id=?',[$hidden,adminText('alt',200),$id]);
+    // Serialize with homeSave before checking draft/live/previous references.
+    if ($hidden) homeState(true);
+    $filename=query("SELECT filename FROM new_media WHERE id=? AND filename NOT LIKE 'tn-%' FOR UPDATE",[$id])->fetchColumn();
+    ensureAdmin((bool)$filename);
+    if ($hidden) {
+        ensureAdmin(!homeMediaUsed($id),'Tệp đang dùng ở trang chủ, bản nháp hoặc bản trước. Hãy thay tệp trước khi ẩn.');
+        $used=query("SELECT code FROM new_content WHERE cover_id=? OR JSON_CONTAINS(metadata,?, '$.gallery') OR JSON_CONTAINS(metadata,?, '$.gallery') LIMIT 1 FOR UPDATE",[$id,(string)$id,json_encode((string)$id)])->fetchColumn();
+        ensureAdmin(!$used,'Tệp đang dùng trong nội dung '.$used.'. Hãy gỡ liên kết trước khi ẩn.');
+    }
+    query('UPDATE new_media SET hidden=?,alt=? WHERE filename IN (?,?)',[$hidden,adminText('alt',200),$filename,'tn-'.$filename]);
     return [(string)$id,'/admin/?page=media'.($hidden?'&hidden=1':'')];
 }

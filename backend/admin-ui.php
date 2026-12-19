@@ -2,6 +2,7 @@
 declare(strict_types=1);
 function icon(string $name):string {
     $path=match($name){
+        'homepage'=>'M3 10L12 3l9 7v11H3z M9 21v-8h6v8',
         'home'=>'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
         'contacts'=>'M3 4h18v13H9l-6 4z M7 9h10 M7 13h6',
         'content'=>'M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h5',
@@ -35,7 +36,9 @@ function passwordFields(bool $required=true):void { ?>
 </div><small>Ít nhất 12 ký tự, tối đa 72 byte. Không dùng khoảng trắng ở hai đầu.</small>
 <?php }
 function mediaPreview(array $file):void {
-    $url='/media/'.rawurlencode($file['filename']);
+    $name=$file['filename'];
+    if (is_file(MEDIA_DIR.'tn-'.$name)) $name='tn-'.$name;
+    $url='/media/'.rawurlencode($name);
     if ($file['mime']==='video/mp4') echo '<video controls preload="metadata" src="'.$url.'" aria-label="'.h($file['alt']).'"></video>';
     else echo '<img loading="lazy" src="'.$url.'" alt="'.h($file['alt']).'">';
 }

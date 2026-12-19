@@ -292,12 +292,13 @@
     if (!root || !image) return;
     if(root.dataset.carouselBound)return;root.dataset.carouselBound='true';
     const slides = data.heroSlides;
+    const slideURL=src=>new URL(src.startsWith('/media/')?src:'assets/images/'+src,document.baseURI).href;
     let index = 0, shown = 0, version = 0, touch;
     const cache = new Map();
     function preload(i) {
       const variant=matchMedia('(max-width:700px)').matches?slides[i].mobile:slides[i].image;
       if (!cache.has(variant)) cache.set(variant, new Promise((resolve, reject) => {
-        const next = new Image(); next.src = new URL(`assets/images/${variant}`, document.baseURI).href;
+        const next = new Image(); next.src = slideURL(variant);
         next.decode().then(() => resolve(next.src)).catch(error=>{cache.delete(variant);reject(error);});
       }));
       return cache.get(variant);
@@ -311,8 +312,8 @@
         if (token !== version) return;
         const frame=$('.hero-photo'),previous=$('.hero-fade',frame);previous?.remove();
         if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const fade=new Image();fade.className='hero-fade';fade.alt='';fade.setAttribute('aria-hidden','true');fade.src=image.currentSrc;frame.append(fade);requestAnimationFrame(()=>requestAnimationFrame(()=>fade.classList.add('is-fading')));setTimeout(()=>fade.remove(),360);}
-        $('.hero-photo source')?.setAttribute('srcset',new URL(`assets/images/${slides[wanted].mobile}`,document.baseURI).href);
-        image.src = new URL(`assets/images/${slides[wanted].image}`,document.baseURI).href; image.alt = `${slides[wanted].alt} — ảnh minh họa`;
+        $('.hero-photo source')?.setAttribute('srcset',slideURL(slides[wanted].mobile));
+        image.src = slideURL(slides[wanted].image); image.alt = `${slides[wanted].alt} — ảnh minh họa`;
         shown=wanted;
         root.dataset.slide=String(wanted);
         count.textContent = `0${wanted + 1} / 03`;

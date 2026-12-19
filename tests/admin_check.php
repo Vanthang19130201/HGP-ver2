@@ -52,7 +52,10 @@ try {
         }
     }
     rejectedAdmin(fn()=>adminContent('company','company','trash'));
-    $_POST=['media_id'=>$mid,'hidden'=>'1','alt'=>'Ví dụ'];adminMedia();
+    $_POST=['media_id'=>$mid,'hidden'=>'1','alt'=>'Ví dụ'];rejectedAdmin(fn()=>adminMedia());
+    query('INSERT INTO new_media(filename,original_name,mime,bytes) VALUES(?,?,?,?)',[bin2hex(random_bytes(12)).'.jpg','unused.jpg','image/jpeg',10]);
+    $mid=db()->lastInsertId();
+    $_POST['media_id']=$mid;adminMedia();
     rejectedAdmin(fn()=>mediaRefs([$mid]));
     $_POST['hidden']='0';adminMedia();
     verifyAdmin(mediaRefs([$mid])=== [(int)$mid],'restore media');

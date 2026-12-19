@@ -22,7 +22,7 @@
 <aside id="sidebar">
 <div class="brand"><img src="/assets/images/hgp-mark.svg" width="42" height="36" alt=""> Hoàng Gia Phát</div>
 <nav aria-label="Quản trị">
-<?php foreach (['Công việc'=>['home','contacts'],'Website'=>['content','media','settings'],'Hệ thống'=>['accounts','activity','password']] as $group=>$keys):
+<?php foreach (['Công việc'=>['home','contacts'],'Website'=>['homepage','content','media','settings'],'Hệ thống'=>['accounts','activity','password']] as $group=>$keys):
 if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <div class="eyebrow"><?=$group?></div>
 <?php foreach ($keys as $key): if (!isset($pages[$key])) continue; ?>
@@ -62,7 +62,8 @@ if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <form class="search" method="post" id="search"><?=csrf()?><input type="hidden" name="action" value="search">
 <label class="query"><?=icon('search')?><input type="search" name="q" aria-label="Tìm kiếm" maxlength="100" value="<?=h($search)?>" placeholder="<?=$page==='contacts'?'Tên, điện thoại, nội dung…':'Tìm kiếm…'?>"></label>
 <?php foreach ($filters as $key=>[$label,$values]): ?><select aria-label="<?=$label?>" name="<?=$key?>"><?php options([''=>$label]+$values,post($key)); ?></select><?php endforeach ?>
-<button class="secondary">Tìm kiếm</button><?php if ($action==='search'): ?><a href="<?=h($baseLink)?>">Xóa lọc</a><?php endif ?></form>
+<button class="secondary">Tìm kiếm</button><?php if ($page==='contacts'): ?><button name="export" value="csv">Xuất CSV</button><?php endif ?>
+<?php if ($action==='search'): ?><a href="<?=h($baseLink)?>">Xóa lọc</a><?php endif ?></form>
 <?php endif ?>
 <?php if ($page==='home'): ?>
 <div class="metrics"><?php foreach ($metrics as [$label,$total,$caption,$link,$symbol]): ?>
@@ -80,7 +81,8 @@ foreach ($recentContent as $r): ?><a class="entry" href="<?=h(editLink($r))?>"><
 <?php if (!$appointments) emptyBox('Chưa có lịch hẹn sắp tới.');
 foreach ($appointments as $r): ?><a class="entry" href="<?=h(contactLink($r))?>"><?=CATEGORIES[$r['category']]?> #<?=$r['id']?><b><?=h($r['appointment_at'])?></b></a><?php endforeach ?></section><?php endif ?>
 </div>
-<?php elseif ($item || in_array($page,['settings','password','media'],true)): require __DIR__.'/admin-forms.php';
+<?php elseif ($page==='homepage'): require __DIR__.'/admin-home-view.php';
+elseif ($item || in_array($page,['settings','password','media'],true)): require __DIR__.'/admin-forms.php';
 else: require __DIR__.'/admin-list.php'; endif ?>
 <?php if ($number>1 || count($rows)>20): ?><nav class="pagination">
 <?php foreach ([$number-1=>'← Trang trước',$number+1=>'Trang sau →'] as $n=>$text):

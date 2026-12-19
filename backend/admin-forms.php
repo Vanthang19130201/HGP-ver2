@@ -66,7 +66,8 @@ foreach ($notes as $note): ?><article><small><?=h($note['created_at'])?> · Tài
 <button name="action" value="follow">Lưu cập nhật</button></form></div>
 <?php elseif ($page==='media'): ?>
 <form class="panel upload" method="post" enctype="multipart/form-data"><?=csrf()?>
-<label>JPG, PNG, WebP, MP4 · tối đa 32 MB<input type="file" name="file" accept="image/jpeg,image/png,image/webp,video/mp4" required></label>
+<label>JPG, PNG, WebP, MP4 · tối đa 20 tệp, tổng 32 MB<input type="file" name="file[]" multiple accept="image/jpeg,image/png,image/webp,video/mp4" required><small>Ảnh được chuyển sang WebP, cạnh dài tối đa 2.400 px.</small></label>
+<input type="hidden" name="file_count"><div class="upload-preview" aria-live="polite"></div>
 <label>Mô tả tệp<input name="alt" maxlength="200"></label><button name="action" value="upload"><?=icon('plus')?>Tải lên</button>
 </form>
 <?php if (!$rows) emptyBox('Chưa có tệp trong nhóm này.'); ?>

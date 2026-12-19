@@ -42,13 +42,21 @@ function preview(path,changes){
     await page.screenshot({path:out+'/login-'+width+'.png'});
   }
   phase='login';
-  const [name,password]=fs.readFileSync('.browser-check/.env.admin','utf8').trim().split(/\r?\n/);
+  const [name,password]=fs.readFileSync(process.argv.includes('--fixture-stdin')?0:'.browser-check/.env.admin','utf8').trim().split(/\r?\n/);
   await page.fill('[name=username]',name);
   await page.fill('[name=password]',password);
   const loginResponse=page.waitForResponse(r=>r.request().method()==='POST');
   await page.getByRole('button',{name:'Đăng nhập'}).click();
   console.log('Login HTTP',(await loginResponse).status(),await page.title());
   await page.waitForSelector('.metric');
+  for(const [name,path] of [['editor','/admin/?page=homepage'],['library','/admin/?page=media'],['preview','/?home_preview=1']]){
+    await go(path);
+    if(name==='editor')assert.equal(await page.locator('[data-block]').count(),12);
+    if(name==='library')assert.equal(await page.locator('input[type=file]').count(),1);
+    if(name==='preview')assert.ok((await page.title()).includes('Xem trước'));
+    await page.screenshot({path:out+'/actual-'+name+'.png'});
+  }
+  console.log('Homepage, library and authenticated preview OK');
   for(const width of [360,768,1440]){
     for(const route of ['home','contacts','contacts&category=estimate','content','content&kind=service','content&kind=project','content&kind=reference','content&kind=article','content&kind=faq','activity']){
       await go('/admin/?page='+route);

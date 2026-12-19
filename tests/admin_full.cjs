@@ -56,10 +56,31 @@ async function run(engine){
   });
   for(const w of [360,768,1440]){
    await size(w);
-   for(const q of ['home','contacts','contacts&category=estimate','contacts&fixture=1','content','content&kind=faq','content&kind=article&code=post0','content&kind=product&code=item0','content&kind=company&code=company','content&new=1','media','settings','accounts','accounts&new=1','password','activity']){
+   for(const q of ['home','homepage','contacts','contacts&category=estimate','contacts&fixture=1','content','content&kind=faq','content&kind=article&code=post0','content&kind=product&code=item0','content&kind=company&code=company','content&new=1','media','settings','accounts','accounts&new=1','password','activity']){
     await go('?page='+q);
     await size(w);
     assert.ok(await page.locator('h1').isVisible());
+    if(q==='homepage'){
+     const second=await page.locator('.block').nth(1).getAttribute('data-block');
+     await page.locator('.block-title').first().click();
+     await size(w);
+     if(engine===chromium)await page.screenshot({path:out+'/homepage-'+w+'.png'});
+     await page.locator('[data-pick]').first().click();
+     assert.ok(await page.locator('#asset-picker').isVisible());
+     await page.keyboard.press('Escape');
+     await page.locator('.block-title').first().click();
+     await page.locator('[data-move="1"]').first().click();
+     const result=await page.evaluate(()=>{
+       const form=document.querySelector('#home-editor');
+       const data=new FormData(form);
+       const payload=JSON.parse(data.get('home_payload'));
+       return [payload.order[0],payload.order[2],Object.keys(payload.fields.hero).length,[...data].length];
+     });
+     assert.equal(result[0],'hero');
+     assert.equal(result[1],second);
+     assert.ok(result[2]>0 && result[3]<10);
+     await page.evaluate(()=>document.querySelector('#home-editor').dispatchEvent(new SubmitEvent('submit',{submitter:document.querySelector('[value=home_draft]')})));
+    }
     if(engine===chromium && ['home','content','content&new=1'].includes(q))await page.screenshot({path:out+'/'+q.split('&').join('-')+'-'+w+'.png'});
     if(q==='home' && w<=768){
      await page.click('#menu');
@@ -79,13 +100,18 @@ async function run(engine){
   await go('?page=contacts');
   await page.fill('[name=q]','qa-private-marker');
   await page.selectOption('[name=schedule]','today');
-  await page.click('#search button');
+  await Promise.all([
+    page.waitForNavigation({waitUntil:'load'}),
+    page.click('#search button.secondary')
+  ]);
+  assert.equal(await page.inputValue('[name=q]'),'qa-private-marker');
   await page.waitForSelector('.empty');
   assert.ok(!page.url().includes('qa-private-marker'));
   for(role of ['editor','sales']){
    await go('?page=home');
    assert.equal(await page.locator('aside a[href*="accounts"]').count(),0);
    assert.equal(await page.locator('aside a[href*="contacts"]').count(),role==='sales'?1:0);
+   assert.equal(await page.locator('aside a[href*="homepage"]').count(),role==='editor'?1:0);
    assert.equal(await page.locator('aside a[href*="content"]').count(),role==='editor'?1:0);
   }
   assert.deepEqual(errors,[]);

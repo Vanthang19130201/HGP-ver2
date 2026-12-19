@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/admin-model.php';
 require_once __DIR__.'/admin-operations.php';
+require_once __DIR__.'/admin-home.php';
 function csrf():string {
     return '<input type="hidden" name="csrf" value="'.h($_SESSION['csrf']).'">';
 }
@@ -17,6 +18,7 @@ function adminParam(string $key,string $fallback=''):string {
     return $v;
 }
 $action=post('action');
+if ($action==='search' && post('export')==='csv') $action='export';
 $error='';
 $notice=$_SESSION['notice']??'';
 unset($_SESSION['notice']);
@@ -62,14 +64,16 @@ $mutable=isset(PREFIXES[$kind]);
 if ($page==='content' && $new && !$mutable) fail(403);
 $searchPages=['home','content','contacts','media','accounts'];
 if ($method==='POST' && $action==='search' && !in_array($page,$searchPages,true)) fail(405);
-if ($method==='POST' && $action!=='search') {
+$export=$method==='POST' && $page==='contacts' && !$id && $action==='export';
+if ($method==='POST' && $action!=='search' && !$export) {
     $allowed=match($page){
+        'homepage'=>['home_draft','home_publish','home_restore','home_reset'],
         'contacts'=>['follow'],'content'=>['edit','hidden','published','draft','trash','restore'],
         'media'=>['media','upload'],'accounts'=>['account'],'settings'=>['settings'],'password'=>['password'],default=>[]
     };
     if (!in_array($action,$allowed,true)) fail(405);
     if ($action==='password') limitAttempts('change-password',8);
-    $created=null;
+    $created=[];
     try {
         db()->beginTransaction();
         // Recheck permissions under lock so a disabled session cannot finish a pending write.
@@ -79,6 +83,7 @@ if ($method==='POST' && $action!=='search') {
             finishSession();
         }
         [$target,$location]=match($page){
+            'homepage'=>adminHomeSave($action),
             'content'=>adminContent($kind,$code,$action),
             'contacts'=>adminContact($id,$category,$user['id']),
             'accounts'=>adminAccount($id,$user['id']),
@@ -89,17 +94,22 @@ if ($method==='POST' && $action!=='search') {
         logAction($action==='edit' && $code===''?'create':$action,$target);
         db()->commit();
         if ($action==='password' || ($action==='account' && $id===$user['id'])) finishSession();
-        $_SESSION['notice']='Đã lưu thay đổi.';
+        $_SESSION['notice']=match($action){
+            'home_draft'=>'Đã lưu bản nháp. Bạn có thể mở bản xem trước.',
+            'home_reset','home_restore'=>'Đã tạo bản nháp. Trang đang hiển thị vẫn giữ nguyên.',
+            'home_publish'=>'Đã xuất bản trang chủ trên máy cục bộ.',
+            default=>'Đã lưu thay đổi.'
+        };
         redirect($location);
     } catch (Throwable $e) {
         if (db()->inTransaction()) db()->rollBack();
-        if ($created!==null && is_file($created)) unlink($created);
+        foreach ($created as $file) if (is_file($file)) unlink($file);
         $error=$e instanceof DomainException?$e->getMessage():'Không thể lưu. Hãy kiểm tra dữ liệu và thử lại.';
         $conflict=str_contains($error,'đã thay đổi');
         http_response_code($conflict?409:422);
     }
 }
-$search=$action==='search'?mb_substr(post('q'),0,100):'';
+$search=($action==='search'||$export)?mb_substr(post('q'),0,100):'';
 $like='%'.strtr($search,['!'=>'!!','%'=>'!%','_'=>'!_']).'%';
 $number=max(1,min(100000,(int)($action==='search'?post('n'):adminParam('n','1'))));
 $offset=($number-1)*20;
@@ -128,6 +138,12 @@ if ($page==='home') {
         }
         $recentContent=query("SELECT title,kind,code,status,updated_at FROM new_content WHERE status<>'trash' AND CONCAT_WS(' ',title,code) LIKE ? ESCAPE '!' ORDER BY updated_at DESC,code LIMIT 6",[$like])->fetchAll();
     }
+} elseif ($page==='homepage') {
+    require_once __DIR__.'/home.php';
+    $editor=homeEditor();
+    $defaults=homeLayout(file_get_contents(SITE.'/index.html'));
+    if ($error && empty($conflict)) adminHomeRefill($editor);
+    $library=query("SELECT id,filename,alt,original_name,mime FROM new_media WHERE hidden=0 AND filename NOT LIKE 'tn-%' ORDER BY id DESC")->fetchAll();
 } elseif ($page==='contacts') {
     $baseLink.='&category='.$category;
     if ($id) {
@@ -143,6 +159,7 @@ if ($page==='home') {
         if (isset(STATUS[post('status')])) {$where[]='status=?';$args[]=post('status');}
         if (ctype_digit(post('assigned'))) {$where[]='COALESCE(assigned_to,0)=?';$args[]=post('assigned');}
         $where[]=match(post('schedule')){'today'=>'DATE(appointment_at)=CURRENT_DATE','next'=>'appointment_at>=NOW()','past'=>'appointment_at<NOW()',default=>'1'};
+        if ($export) adminContactsCsv($where,$args,$category,$staff);
         $rows=query('SELECT id,created_at,status,assigned_to,appointment_at,name FROM new_contacts WHERE '.implode(' AND ',$where)." ORDER BY id DESC LIMIT 21 OFFSET $offset",$args)->fetchAll();
     }
 } elseif ($page==='content') {
@@ -156,7 +173,7 @@ if ($page==='home') {
         if (!$item) fail(404);
         $title=($new?'Thêm mới':'Biên tập').' · '.ADMIN_KINDS[$kind];
         $meta=json_decode($item['metadata'],true,512,JSON_THROW_ON_ERROR);
-        $media=query('SELECT id,alt,original_name,filename,mime FROM new_media WHERE hidden=0 ORDER BY id DESC')->fetchAll();
+        $media=query("SELECT id,alt,original_name,filename,mime FROM new_media WHERE hidden=0 AND filename NOT LIKE 'tn-%' ORDER BY id DESC")->fetchAll();
         $terms=query("SELECT code,title FROM new_content WHERE kind IN ('category','wood') ORDER BY code")->fetchAll(PDO::FETCH_KEY_PAIR);
     } else {
         $where=[$all?"kind IN ('product','article','service','project','faq')":'kind=?'];
@@ -178,7 +195,9 @@ if ($page==='home') {
 } elseif ($page==='media') {
     $hidden=adminParam('hidden')==='1';
     $baseLink.='&hidden='.(int)$hidden;
-    $rows=query("SELECT * FROM new_media WHERE hidden=? AND CONCAT_WS(' ',original_name,alt) LIKE ? ESCAPE '!' ORDER BY id DESC LIMIT 21 OFFSET $offset",[(int)$hidden,$like])->fetchAll();
+    $filters=['type'=>['Loại tệp',['image'=>'Hình ảnh','video'=>'Video']]];
+    $type=match(post('type')){'image'=>'image/%','video'=>'video/%',default=>'%'};
+    $rows=query("SELECT * FROM new_media WHERE hidden=? AND filename NOT LIKE 'tn-%' AND mime LIKE ? AND CONCAT_WS(' ',original_name,alt) LIKE ? ESCAPE '!' ORDER BY id DESC LIMIT 21 OFFSET $offset",[(int)$hidden,$type,$like])->fetchAll();
 } elseif ($page==='settings') {
     $settings=query('SELECT setting_key,setting_value FROM new_settings')->fetchAll(PDO::FETCH_KEY_PAIR);
     $products=query("SELECT code,title FROM new_content WHERE kind='product' AND status='published' ORDER BY sort_order,code")->fetchAll(PDO::FETCH_KEY_PAIR);
