@@ -6,4 +6,7 @@ return [
     'mail_from'=>'','mail_to'=>'',
     'web_enabled'=>false,
     'allow_indexing'=>false,
+    'search_console'=>'',
+    'legacy_paths'=>[], // verified old path => local path with trailing slash
+    'metrics'=>false,
 ];

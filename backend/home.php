@@ -150,6 +150,8 @@ function homeRender(string $html,string $legacyTitle=''):string {
     $preview=($_GET['home_preview']??'')==='1';
     if($preview){
         startSession();
+        require_once __DIR__.'/account-security.php';
+        if(PHP_SAPI!=='cli' && !grantActive(accountState((int)($_SESSION['admin']??0)),(int)($_SESSION['version']??0)))fail(403);
         $user=query('SELECT role,session_version FROM new_admins WHERE id=? AND enabled=1',[$_SESSION['admin']??0])->fetch();
         if(!$user||!in_array($user['role'],['owner','editor'],true)||$user['session_version']!==($_SESSION['version']??null))fail(403,'Đăng nhập quản trị để xem bản nháp.');
         session_write_close();

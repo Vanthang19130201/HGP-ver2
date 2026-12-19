@@ -50,6 +50,15 @@ function adminAccount(int $id,int $actor):array {
 function adminSettings():array {
     require_once __DIR__.'/appearance.php';
     saveAppearance();
+    if(isset($_POST['review_months'])){
+        $months=post('review_months')===''?0:adminNumber('review_months',1,120);
+        query("INSERT INTO new_settings VALUES('ops:review',?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)",[(string)$months]);
+    }
+    if(isset($_POST['notice_recipient'])){
+        $recipient=post('notice_recipient');
+        ensureAdmin($recipient===''||(strlen($recipient)<=200&&filter_var($recipient,FILTER_VALIDATE_EMAIL)&&!preg_match('/[\r\n]/',$recipient)),'Email nhận thông báo không hợp lệ.');
+        query("INSERT INTO new_settings VALUES('ops:recipient',?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)",[$recipient]);
+    }
     $values=[];
     foreach (SETTINGS_LABELS as $key=>$label) {
         $value=adminText($key,match($key){'seo_description'=>320,'facebook','zalo','address'=>500,default=>200},in_array($key,['brand','phone','address','email'],true));

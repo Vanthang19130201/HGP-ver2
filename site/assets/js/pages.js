@@ -39,8 +39,67 @@
   function persist() { brief=sanitize(brief); try { sessionStorage.setItem(briefKey,JSON.stringify(brief)); storageAvailable=true; } catch {storageAvailable=false;} }
   function saved() { if(window.HGP?.savedIds)return new Set(window.HGP.savedIds());try {const v=JSON.parse(localStorage.getItem('hgp.savedSamples.v1'));return new Set(Array.isArray(v)?v.filter(id=>products.some(p=>p.id===id)):[]);}catch{return new Set();} }
   const names = ids => ids.map(id=>by.get(id)?.title).filter(Boolean).join(', ');
+  const compareCodes=new Set();
+  let chosenCodes=null;
+  function includedSamples(){
+    const ids=saved();
+    return products.filter(p=>ids.has(p.id)&&(!chosenCodes||chosenCodes.has(p.code)));
+  }
+  function compareSaved(ids){
+    const grid=$('[data-saved-grid]');
+    for(const code of compareCodes)if(!ids.has(by.get(code)?.id))compareCodes.delete(code);
+    let tools=$('#sample-tools');
+    if(!tools){
+      tools=text('section','','sample-tools');tools.id='sample-tools';
+      tools.innerHTML='<div class="sample-buttons"><span role="status"></span><button class="pill" type="button" data-show-compare>So sánh</button><button class="pill primary" type="button" data-ask-selected>Tư vấn mẫu đã chọn</button></div><div class="sample-comparison" tabindex="-1" hidden></div>';
+      grid.before(tools);
+      $('[data-show-compare]',tools).onclick=()=>{
+        const pane=$('.sample-comparison',tools);
+        pane.replaceChildren();
+        for(const code of compareCodes){
+          const p=by.get(code),article=text('article',''),link=text('a',p.title);
+          link.href=url(p.url);
+          const img=$('[data-code="'+code+'"] img',grid).cloneNode();
+          img.alt='';link.prepend(img);
+          article.append(link);
+          for(const [key,label] of [['room','Không gian'],['wood','Vật liệu'],['piece','Hạng mục']]){
+            const value=names(p.terms.filter(t=>t.startsWith(key)));
+            article.append(text('small',label),text('p',value||'Trao đổi khi tư vấn'));
+          }
+          article.append(text('small','Công năng & bố trí'),text('p',p.body));
+          pane.append(article);
+        }
+        pane.hidden=false;pane.focus();pane.scrollIntoView({block:'center'});
+      };
+      $('[data-ask-selected]',tools).onclick=()=>{
+        chosenCodes=new Set(compareCodes);
+        navigate(url('tu-van/'));
+      };
+    }
+    tools.hidden=!ids.size;
+    $('.sample-comparison',tools).hidden=true;
+    $('[role=status]',tools).textContent='Đã chọn '+compareCodes.size+' · So sánh 2–3 mẫu';
+    $('[data-show-compare]',tools).disabled=compareCodes.size<2||compareCodes.size>3;
+    $('[data-ask-selected]',tools).disabled=!compareCodes.size;
+    for(const card of $$('.editorial-card',grid)){
+      if(card.hidden)continue;
+      const code=card.dataset.code;
+      let b=$('.pick-sample',card);
+      if(!b){
+        b=text('button','','pick-sample');b.type='button';
+        b.onclick=()=>{
+          if(compareCodes.has(code))compareCodes.delete(code);else compareCodes.add(code);
+          compareSaved(saved());
+        };
+        card.append(b);
+      }
+      b.setAttribute('aria-pressed',String(compareCodes.has(code)));
+      b.textContent=compareCodes.has(code)?'✓ Đã chọn':'+ Chọn mẫu';
+      b.setAttribute('aria-label',b.textContent+' '+by.get(code).title);
+    }
+  }
   function summaryRows() {
-    const rows=[['Loại công trình',buildings[brief.building]||'Chưa chọn'],['Phạm vi',scopes[brief.scope]||'Chưa chọn'],['Dịch vụ',by.get(brief.service)?.title||'Chưa chọn'],['Khu vực',names(brief.areas)||'Chưa chọn'],['Đồ nội thất',names(brief.pieces)||'Chưa chọn'],['Mẫu đã lưu',products.filter(p=>saved().has(p.id)).map(p=>p.title).join(', ')||'Chưa lưu mẫu']];
+    const rows=[['Loại công trình',buildings[brief.building]||'Chưa chọn'],['Phạm vi',scopes[brief.scope]||'Chưa chọn'],['Dịch vụ',by.get(brief.service)?.title||'Chưa chọn'],['Khu vực',names(brief.areas)||'Chưa chọn'],['Đồ nội thất',names(brief.pieces)||'Chưa chọn'],[chosenCodes?'Mẫu được chọn':'Mẫu đã lưu',includedSamples().map(p=>p.title).join(', ')||'Chưa chọn mẫu']];
     if(brief.estimate){if(brief.estimate.area)rows.push(['Diện tích công trình',brief.estimate.area+' m²']);rows.push(['Vật liệu',by.get(brief.estimate.material).title],['Mức hoàn thiện',levels[brief.estimate.level]]);brief.estimate.measures.forEach(m=>rows.push([by.get(m.code)?.title||'Phạm vi dự kiến',`${m.quantity} ${units[m.unit]}`]));}
     return rows;
   }
@@ -70,7 +129,8 @@
   function remember() {
     if($('#brief-note'))note=$('#brief-note').value;
     if($('#estimate-note'))note=$('#estimate-note').value;
-    if($('#contact-form')) contact={name:$('#contact-name').value,phone:$('#contact-phone').value,message:$('#contact-message').value,preferred:$('#contact-time')?.value||''};
+    if($('#contact-form')) contact={name:$('#contact-name').value,phone:$('#contact-phone').value,message:$('#contact-message').value,preferred:$('#contact-time')?.value||'',
+      surveyDate:$('#survey-date')?.value||'',surveyTime:$('#survey-time')?.value||'',surveyArea:$('#survey-area')?.value.trim()||''};
   }
   function activeNav() {
     const current=location.pathname.replace(/index\.html$/,'').replace(/\/$/,'');
@@ -128,17 +188,37 @@
     const focused=document.activeElement;
     const ids=saved();$$('[data-saved-grid] .editorial-card').forEach(card=>card.hidden=!ids.has(by.get(card.dataset.code).id));
     $('[data-empty]').hidden=ids.size>0;$('[data-clear-saved]').hidden=!ids.size;renderSummary();
-    const warning=$('[data-saved-warning]');if(warning)warning.hidden=window.HGP?.canPersistSaved()!==false;
+    compareSaved(ids);const warning=$('[data-saved-warning]');if(warning)warning.hidden=window.HGP?.canPersistSaved()!==false;
     if(focused?.closest('.editorial-card[hidden]')||focused?.hasAttribute('data-clear-saved')&&!ids.size){
       const next=$$('[data-saved-grid] [data-save]').find(n=>n.getClientRects().length)||$('[data-empty] a');next?.focus({preventScroll:true});
     }
   }
   function search() {
-    const query=$('#query').value.trim().slice(0,100), tokens=normalize(query).split(/\s+/).filter(Boolean);let count=0;
+    const query=$('#query').value.trim().slice(0,100), tokens=normalize(query).split(/\s+/).filter(Boolean);let count=0;const matches=[];
     $$('[data-search-grid] .editorial-card').forEach(card=>{
       const r=by.get(card.dataset.code),hay=normalize([r.title,r.body,...r.terms.map(t=>by.get(t)?.title||'')].join(' '));
-      card.hidden=!tokens.length||!tokens.every(t=>hay.includes(t));if(!card.hidden)count++;
+      card.hidden=!tokens.length||!tokens.every(t=>hay.includes(t));if(!card.hidden){
+        count++;
+        const title=normalize(r.title);
+        matches.push({r,rank:title.startsWith(normalize(query))?1000:tokens.filter(t=>title.includes(t)).length});
+      }
     });
+    let hints=$('#quick-results');
+    if(!hints){
+      hints=text('nav','','quick-results');hints.id='quick-results';
+      hints.setAttribute('aria-label','Gợi ý theo từ khóa');
+      $('.search-row').after(hints);
+    }
+    hints.replaceChildren();
+    const kinds={product:'Mẫu',service:'Dịch vụ',article:'Kiến thức',project:'Dự án'};
+    const sorted=matches.sort((a,b)=>b.rank-a.rank);
+    const picks=new Set();
+    for(const entry of sorted)if(![...picks].some(x=>x.r.kind===entry.r.kind))picks.add(entry);
+    for(const {r} of [...new Set([...picks,...sorted])].slice(0,4)){
+      const link=text('a',r.title);link.href=url(r.url);
+      link.prepend(text('small',kinds[r.kind]||'Gợi ý'));hints.append(link);
+    }
+    hints.hidden=!count;
     $('[data-result-count]').textContent=tokens.length?`${count} kết quả cho “${query}”`:'Nhập từ khóa để khám phá mẫu, dịch vụ và kiến thức.';
     $('[data-empty]').hidden=!tokens.length||count>0;
     const u=new URL(location.href);query?u.searchParams.set('q',query):u.searchParams.delete('q');
@@ -171,20 +251,26 @@
   let sending=false, requestKey='', sentKey='', lastPayload='';
   let lastPlan=null;
   function contactPayload() {
-    const samples=saved();
-    return new URLSearchParams({...contact,context:contextCode,note,
-      brief:JSON.stringify({...sanitize(brief),saved:products.filter(p=>samples.has(p.id)).map(p=>p.code)})}).toString();
+    return new URLSearchParams({...contact,context:contextCode,note,website:$('#contact-form [name=website]')?.value||'',
+      brief:JSON.stringify({...sanitize(brief),saved:includedSamples().map(p=>p.code)})}).toString();
   }
   async function sendContact(form) {
     if(sending)return;
-    const payload=contactPayload();
-    const planInput=$('#contact-plan',form),plan=planInput?.files[0]||null;
-    if(plan&&(plan.size>4194304 || !['image/jpeg','image/png','image/webp'].includes(plan.type))){
-      planInput.closest('details').open=true;
-      return error(form,'Chọn ảnh JPG, PNG hoặc WebP tối đa 4 MB.',planInput);
+    if(contact.surveyDate||contact.surveyTime||contact.surveyArea){
+      const date=$('#survey-date'),time=$('#survey-time'),area=$('#survey-area');
+      $('#survey').open=true;
+      if(!date.value||date.value<date.min)return error(form,'Chọn ngày khảo sát từ ngày mai.',date);
+      if(!time.value)return error(form,'Chọn buổi khảo sát.',time);
+      if(contact.surveyArea.length<2)return error(form,'Nhập khu vực khảo sát.',area);
     }
-    if(payload!==lastPayload||plan!==lastPlan){
-      lastPlan=plan;
+    const payload=contactPayload();
+    const planInput=$('#contact-plan',form),plans=Array.from(planInput?.files||[]);
+    if(plans.length>3||plans.some(plan=>!plan.size||plan.size>4194304||(!['image/jpeg','image/png','image/webp'].includes(plan.type)&&!/\.(?:jpe?g|png|webp)$/i.test(plan.name)))){
+      planInput.closest('details').open=true;
+      return error(form,'Chọn tối đa 3 ảnh JPG, PNG hoặc WebP, mỗi ảnh tối đa 4 MB.',planInput);
+    }
+    if(payload!==lastPayload||plans.length!==lastPlan?.length||plans.some((p,i)=>lastPlan[i]!==p)){
+      lastPlan=plans;
       requestKey=crypto.randomUUID().replaceAll('-','');
       lastPayload=payload;
     }
@@ -197,14 +283,15 @@
       const token=await fetch(endpoint,options);
       if(!token.ok)throw Error();
       let body=new URLSearchParams(payload);
-      if(plan){
+      if(plans.length){
         const multi=new FormData();
         body.forEach((v,k)=>multi.set(k,v));
-        multi.set('plan',plan,'plan');
+        plans.forEach((p,i)=>multi.set(i?'plan'+(i+1):'plan',p,'plan'));
         body=multi;
       }
       body.set('key',requestKey);body.set('consent','yes');body.set('csrf',(await token.json()).csrf);
       const result=await fetch(endpoint,{...options,method:'POST',body});
+      if(result.status===413)warning='Ảnh vượt giới hạn tải lên. Hãy chọn ảnh nhỏ hơn.';
       if(result.status===429)warning='Vui lòng thử lại sau 5 phút.';
       if(result.status===422)warning='Kiểm tra thông tin và các lựa chọn trong bản tóm tắt.';
       if(!result.ok || (await result.json()).saved!==true)throw Error();
@@ -341,6 +428,29 @@
       $('[data-contact-fields]').disabled=false;
       $('#contact-name').value=contact.name;$('#contact-phone').value=contact.phone;$('#contact-message').value=contact.message;
       if($('#contact-time'))$('#contact-time').value=contact.preferred||'';
+      if($('#survey')){
+        const date=$('#survey-date'),time=$('#survey-time'),area=$('#survey-area');
+        date.min=new Date(Date.now()+31*3600000).toISOString().slice(0,10);
+        date.value=contact.surveyDate||'';time.value=contact.surveyTime||'';area.value=contact.surveyArea||'';
+        $('#survey').open=!!(date.value||time.value||area.value);
+        $('#survey-clear').onclick=()=>{
+          date.value=time.value=area.value='';
+          $('#survey').open=false;$('#survey summary').focus();
+        };
+      }
+      if(saved().size&&!$('#sample-choice')){
+        const choices=text('details','','contact-plan');choices.id='sample-choice';
+        const heading=text('summary','');choices.append(heading);
+        const update=()=>heading.textContent='Mẫu gửi kèm ('+includedSamples().length+')';
+        const ids=saved();
+        for(const p of products.filter(p=>ids.has(p.id))){
+          const label=text('label',p.title,'include-sample'),box=document.createElement('input');
+          box.type='checkbox';box.value=p.code;box.checked=!chosenCodes||chosenCodes.has(p.code);
+          box.onchange=()=>{chosenCodes=new Set($$('input:checked',choices).map(x=>x.value));update();renderSummary();};
+          label.prepend(box);choices.append(label);
+        }
+        update();$('#contact-plan')?.closest('details').before(choices);
+      }
       const hasDraft=contact.name&&contact.phone&&contact.message;
       const requested=location.pathname.replace(/\/$/,'').endsWith('/gui')?'prepared':new URL(location.href).searchParams.get('step')==='confirm'?'confirm':'edit';
       renderContact(hasDraft?requested:'edit',false);
@@ -474,7 +584,7 @@
     if(button?.hasAttribute('data-download')){const blob=new Blob(['\ufeff'+summaryString()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hoang-gia-phat-nhu-cau.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);const status=$('[data-download-status]');if(status)status.textContent='Tệp tóm tắt đã được tạo. Trình duyệt sẽ xử lý việc tải về thiết bị.';}
     if(button?.hasAttribute('data-edit-estimate')){$('#estimate-form').hidden=false;$('#estimate-result').hidden=true;const u=new URL(location.href);u.searchParams.delete('result');history.pushState({},'',u);$('#area').focus();}
     if(button?.hasAttribute('data-contact-back'))renderContact('edit');
-    if(button?.hasAttribute('data-contact-restart')){lastPayload=sentKey=requestKey='';contact={name:'',phone:'',message:''};$('#contact-form').reset();renderContact('edit');$('#contact-name').focus();}
+    if(button?.hasAttribute('data-contact-restart')){lastPayload=sentKey=requestKey='';contact={name:'',phone:'',message:''};$('#contact-form').reset();chosenCodes=null;$('#sample-choice')?.remove();mount();renderContact('edit');$('#contact-name').focus();}
     if(button?.hasAttribute('data-copy-contact')){try{await navigator.clipboard.writeText(contactText());$('[data-copy-status]').textContent='Đã sao chép. Bạn có thể dán vào kênh liên hệ đã chọn.';window.HGP?.notify('Đã sao chép nội dung tư vấn.');}catch{$('[data-copy-status]').textContent='Trình duyệt chưa cho phép sao chép. Chọn “Chỉnh sửa” để xem và sao chép nội dung bằng tay.';}}
     if(button?.hasAttribute('data-photo'))openViewer(button.dataset.album,Number(button.dataset.photo),button);
     if(button?.hasAttribute('data-photo-prev'))nextPhoto(-1);

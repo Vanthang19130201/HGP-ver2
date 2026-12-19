@@ -22,7 +22,7 @@ if (!preg_match('~^/(?:[a-zA-Z0-9_-]+/)*(?:[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*)?
 $method=$_SERVER['REQUEST_METHOD'];
 if ($method==='POST') {
     if (($_SERVER['HTTP_ORIGIN']??(defined('HGP_HOSTED')?'':siteOrigin()))!==siteOrigin()) fail(403);
-    $limit=in_array($path,['/admin/','/admin'],true)?35*1024*1024:($path==='/api/contact'?4500000:150000);
+    $limit=in_array($path,['/admin/','/admin'],true)?35*1024*1024:($path==='/api/contact'?13000000:150000);
     if (($_SERVER['CONTENT_LENGTH']??0)>$limit) fail(413);
 } elseif (!in_array($method,['GET','HEAD'],true)) fail(405);
 require_once __DIR__.'/content.php';
@@ -49,6 +49,10 @@ if ($path==='/admin' || $path==='/admin/') {
     require __DIR__.'/admin.php';
     return;
 }
+if ($path==='/api/metric') {
+    require __DIR__.'/metrics.php';
+    exit;
+}
 if ($path==='/api/contact') {
     startSession();
     require __DIR__.'/contact.php';
@@ -60,6 +64,15 @@ if($path==='/robots.txt'){
     header('Content-Type: text/plain; charset=utf-8');
     echo indexingEnabled()?"User-agent: *\nDisallow: /admin/\nDisallow: /api/\nSitemap: ".siteOrigin()."/sitemap.xml\n":"User-agent: *\nDisallow: /\n";
     return;
+}
+if(defined('HGP_HOSTED')){
+    $redirects=HGP_CONFIG['legacy_paths']??[];
+    $target=$redirects[$path]??'';
+    if(is_string($target)&&$target!==$path&&preg_match('~^/(?:[a-z0-9-]+/)*$~D',$target)
+        && !isset($redirects[$target]) && is_file(SITE.$target.'index.html')){
+        header('Location: '.siteOrigin().$target,true,301);
+        exit;
+    }
 }
 servePublication($path);
 $media=str_starts_with($path,'/media/');
@@ -95,7 +108,7 @@ if ($ext==='html') {
     $html=storefront(preg_replace('~/index\.html$~','/',$path),$html,$dynamic);
     if(defined('HGP_HOSTED') && http_response_code()===200 && publicPage($requestedPath) && !isset($_GET['home_preview'])){
         $html=str_replace('</head>','<link rel="canonical" href="'.h(siteOrigin().$requestedPath).'"></head>',$html);
-        if(indexingEnabled()){
+        if(indexingEnabled()&&!str_contains($html,'data-policy-draft')){
             header_remove('X-Robots-Tag');
             $html=preg_replace('~<meta name="robots"[^>]*>~i','',$html);
         }
@@ -107,6 +120,15 @@ $types=['css'=>'text/css','js'=>'text/javascript','json'=>'application/json','wo
     'jpg'=>'image/jpeg','webp'=>'image/webp','png'=>'image/png','svg'=>'image/svg+xml','mp4'=>'video/mp4','txt'=>'text/plain'];
 if (!isset($types[$ext])) fail(404);
 header('Content-Type: '.$types[$ext]);
+if(!$media && str_starts_with($path,'/assets/') && $ext!=='json'){
+    $etag='"'.dechex(filemtime($file)).'-'.dechex(filesize($file)).'"';
+    header('ETag: '.$etag);
+    header('Cache-Control: public, max-age='.(in_array($ext,['js','css'],true)?3600:86400));
+    if(($_SERVER['HTTP_IF_NONE_MATCH']??'')===$etag&&!isset($_SERVER['HTTP_RANGE'])){
+        http_response_code(304);
+        return;
+    }
+}
 $size=filesize($file);
 $start=0;
 $end=$size-1;

@@ -305,3 +305,45 @@ if(upload){
   setInterval(refresh,30000);
   refresh();
 })();
+
+;(()=>{
+  const form=document.querySelector('[data-quote]');
+  if(!form)return;
+  const lines=form.querySelector('[data-lines]');
+  const add=form.querySelector('[data-add]');
+  const money=new Intl.NumberFormat('vi-VN');
+  function sync(){
+    let sum=0,valid=true;
+    Array.from(lines.children).forEach((row,i)=>{
+      row.querySelector('legend').textContent='Hạng mục '+(i+1);
+      row.querySelector('[data-remove]').hidden=lines.children.length===1;
+      for(const input of row.querySelectorAll('[data-col]'))input.name='lines['+i+']['+input.dataset.col+']';
+      const q=row.querySelector('[data-col=qty]'),p=row.querySelector('[data-col=price]');
+      const amount=q.value.replace(',','.');
+      q.setCustomValidity(!q.value||(/^\d{1,4}(?:\.\d{1,3})?$/.test(amount)&&Number(amount)>0)?'':'Nhập khối lượng dương dưới 10.000, tối đa 3 chữ số thập phân.');
+      p.setCustomValidity(!p.value||/^[1-9]\d{0,9}$/.test(p.value)?'':'Nhập đơn giá nguyên đồng, không dùng dấu phân cách.');
+      if(!q.validity.valid||!p.validity.valid)valid=false;
+      else sum+=Number((BigInt(Math.round(Number(amount)*1000))*BigInt(p.value)+500n)/1000n);
+    });
+    add.disabled=lines.children.length>=20;
+    form.querySelector('output').textContent=valid?'Tổng cộng · '+money.format(sum)+' ₫':'Nhập khối lượng và đơn giá để tính tổng.';
+  }
+  form.addEventListener('input',sync);
+  add.addEventListener('click',()=>{
+    if(lines.children.length>=20)return;
+    const row=lines.firstElementChild.cloneNode(true);
+    for(const input of row.querySelectorAll('input'))input.value='';
+    lines.append(row);sync();row.querySelector('input').focus();
+  });
+  lines.addEventListener('click',e=>{
+    if(e.target.matches('[data-remove]')&&lines.children.length>1){e.target.closest('fieldset').remove();sync();add.focus()}
+  });
+  for(const print of document.querySelectorAll('[data-print]'))print.addEventListener('click',()=>{
+    document.querySelector('.print-order')?.remove();
+    const page=print.closest('.quote-sheet').cloneNode(true);
+    page.querySelector('button').remove();
+    page.classList.add('print-order');document.body.append(page);window.print();
+  });
+  window.addEventListener('afterprint',()=>document.querySelector('.print-order')?.remove());
+  sync();
+})();

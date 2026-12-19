@@ -9,14 +9,32 @@
 <main class="login">
 <section class="login-photo"><div class="brand"><img src="/assets/images/hgp-mark.svg" width="42" height="36" alt=""> Hoàng Gia Phát</div>
 <div><div class="eyebrow">Nội thất Hoàng Gia Phát</div><h2>Không gian<br>làm việc</h2></div></section>
+<?php if(isset($_GET['recover'])): ?>
+<form method="post" action="/admin/?recover=1">
+<h1>Đặt lại mật khẩu</h1>
+<?=csrf()?><input type="hidden" name="action" value="recover">
+<label>Tên đăng nhập<input name="username" autocomplete="username" required maxlength="64"></label>
+<label>Mã khôi phục đã lưu<input name="recovery" type="password" autocomplete="off" required></label>
+<label>Mã xác thực nếu đã bật<input name="otp" inputmode="numeric" autocomplete="one-time-code"></label>
+<label>Mật khẩu mới, tối thiểu 12 ký tự<input name="new_password" type="password" autocomplete="new-password" required minlength="12"></label>
+<label>Nhập lại mật khẩu<input name="confirm_password" type="password" autocomplete="new-password" required></label>
+<?php if ($error): ?><p role="alert"><?=h($error)?></p><?php endif ?>
+<button>Đặt lại và quay về đăng nhập</button><a href="/admin/">Quay lại</a>
+</form></main>
+<?php else: ?>
 <form method="post" action="/admin/">
 <div class="eyebrow">Hoàng Gia Phát · Quản trị</div><h1>Đăng nhập</h1>
 <?=csrf()?><input type="hidden" name="action" value="login">
 <label>Tên đăng nhập<input name="username" autocomplete="username" required maxlength="64"></label>
 <label>Mật khẩu<span class="reveal"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="link" data-reveal hidden>Hiện</button></span></label>
+<details><summary>Xác thực hai bước (nếu đã bật)</summary>
+<label>Mã xác thực<input name="otp" inputmode="numeric" autocomplete="one-time-code"></label>
+<label>Mất thiết bị? Nhập mã khôi phục để tắt xác thực<input name="recovery" type="password" autocomplete="off"></label></details>
 <?php if ($error): ?><p role="alert"><?=h($error)?></p><?php endif ?>
 <button>Đăng nhập <?=icon('arrow')?></button>
+<a href="/admin/?recover=1">Quên mật khẩu?</a>
 <a href="/">← Về website</a></form></main>
+<?php endif ?>
 <?php else: ?>
 <div class="layout">
 <aside id="sidebar">
@@ -68,6 +86,7 @@ if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <button class="secondary">Tìm kiếm</button><?php if ($page==='contacts'): ?><button name="export" value="csv">Xuất CSV</button><?php endif ?>
 <?php if ($action==='search'): ?><a href="<?=h($baseLink)?>">Xóa lọc</a><?php endif ?></form>
 <?php endif ?>
+<?php if ($page==='contacts' && !$item && $category==='appointments')require __DIR__.'/crm-overview.php'; ?>
 <?php if ($page==='home'): ?>
 <div class="metrics"><?php foreach ($metrics as [$label,$total,$caption,$link,$symbol]): ?>
 <a class="panel metric" href="/admin/?page=<?=h($link)?>"><span><?=icon($symbol)?><?=$label?></span><strong><?=$total?></strong><small><?=$caption?> ↗</small></a>
@@ -84,7 +103,7 @@ if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <div><b>Mẫu được quan tâm</b>
 <?php if (!$overview['samples']): ?><small>Chưa có yêu cầu gắn với mẫu.</small><?php endif ?>
 <?php foreach ($overview['samples'] as $sample): ?><span class="sample-rank"><?=h($sample['title'])?><b><?=$sample['hits']?></b></span><?php endforeach ?></div>
-</section><?php endif ?>
+</section><?php require __DIR__.'/crm-overview.php';endif ?>
 <div class="dashboard">
 <?php if (isset($recentContacts)): ?><section class="panel"><h2>Yêu cầu gần đây</h2>
 <?php if (!$recentContacts) emptyBox('Chưa có yêu cầu phù hợp.');
@@ -99,6 +118,7 @@ foreach ($appointments as $r): ?><a class="entry" href="<?=h(contactLink($r))?>"
 </div>
 <?php elseif ($page==='homepage'): require __DIR__.'/admin-home-view.php';
 elseif ($item || in_array($page,['settings','password','media'],true)): require __DIR__.'/admin-forms.php';
+if($page==='password'): require __DIR__.'/account-security-view.php'; endif;
 else: require __DIR__.'/admin-list.php'; endif ?>
 <?php if ($number>1 || count($rows)>20): ?><nav class="pagination">
 <?php foreach ([$number-1=>'← Trang trước',$number+1=>'Trang sau →'] as $n=>$text):

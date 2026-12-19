@@ -17,9 +17,11 @@ function db():PDO {
     if($db)return $db;
     $c=defined('HGP_HOSTED')?HGP_CONFIG:['db_host'=>'127.0.0.1','db_port'=>33317,'db_name'=>'hgp_local',
         'db_user'=>'hgp_app','db_password'=>trim(file_get_contents(PRIVATE_DIR.'.env.db'))];
-    return $db=new PDO("mysql:host={$c['db_host']};port={$c['db_port']};dbname={$c['db_name']};charset=utf8mb4",
+    $db=new PDO("mysql:host={$c['db_host']};port={$c['db_port']};dbname={$c['db_name']};charset=utf8mb4",
         $c['db_user'],$c['db_password'],
         [PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+    if(defined('HGP_HOSTED'))$db->exec("SET time_zone='+07:00'");
+    return $db;
 }
 function query(string $sql,array $args=[]):PDOStatement {
     $stmt=db()->prepare($sql);

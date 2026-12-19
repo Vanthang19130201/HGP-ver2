@@ -15,6 +15,7 @@ try {
         if(!is_dir($dir)||!is_writable($dir))$issues[]='Check private storage or media permissions';
     foreach([SITE.'/index.html',ROOT_DIR.'/docs/frontend-routes.json',SITE.'/assets/data/design21.json'] as $f)
         if(!is_readable($f))$issues[]='Missing '.basename($f);
+    if((int)query('SELECT @@max_allowed_packet')->fetchColumn()<16777216)$issues[]='max_allowed_packet below 16 MiB';
     if(!noticeEnabled()||!is_callable('mail'))$issues[]='Email not ready';
     $missing=array_diff(array_keys(hgpInstallSchema()),query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN));
     if($missing)$issues[]='Missing '.implode(', ',$missing);

@@ -9,6 +9,8 @@ const LEGACY_STATUS=['done'=>'Hoàn tất','closed'=>'Đã đóng'];
 const CATEGORIES=['consult'=>'Tư vấn','estimate'=>'Dự toán'];
 const ROLES=['owner'=>'Chủ quản','editor'=>'Biên tập viên','sales'=>'Nhân viên tư vấn'];
 const ACTIONS=['login'=>'Đăng nhập','logout'=>'Đăng xuất','edit'=>'Sửa nội dung','create'=>'Tạo nội dung',
+    'recover'=>'Khôi phục mật khẩu','lost_device'=>'Khôi phục khi mất thiết bị','revoke'=>'Thu hồi phiên',
+    'enroll'=>'Kết nối ứng dụng','enable'=>'Bật xác thực','disable'=>'Tắt xác thực','recovery_code'=>'Tạo mã khôi phục',
     'home_draft'=>'Lưu nháp trang chủ','home_publish'=>'Xuất bản trang chủ','home_restore'=>'Khôi phục trang chủ',
     'home_reset'=>'Đặt lại trang chủ','export'=>'Xuất CSV',
     'follow'=>'Cập nhật chăm sóc','upload'=>'Tải tệp','media'=>'Cập nhật thư viện','settings'=>'Cấu hình website',
@@ -87,6 +89,16 @@ function adminContent(string $kind,string $code,string $action):array {
     $title=adminText('title',200,true);
     $body=adminText('body',20000,$editable);
     if (!$editable) {
+        if($kind==='policy'){
+            $m=json_decode($old['metadata'],true,512,JSON_THROW_ON_ERROR);
+            unset($m['approved_revision']);
+            if(post('approve_policy')==='yes'){
+                ensureAdmin(query("SELECT role FROM new_admins WHERE id=? AND enabled=1",[$_SESSION['admin']??0])->fetchColumn()==='owner','Chỉ chủ quản được duyệt.');
+                ensureAdmin(mb_strlen($body)>=40 && !preg_match('/thử nghiệm|dự thảo|chờ .*xác nhận|frontend|bản trải nghiệm/iu',$body),'Hãy hoàn thiện nội dung chính thức trước khi duyệt.');
+                $m['approved_revision']=(int)$old['revision']+1;
+            }
+            query('UPDATE new_content SET metadata=? WHERE code=?',[json_encode($m,JSON_THROW_ON_ERROR),$code]);
+        }
         query('UPDATE new_content SET title=?,body=?,revision=revision+1 WHERE code=?',[$title,$body,$code]);
         return [$code,$link.'&code='.$code];
     }
@@ -117,6 +129,14 @@ function adminContent(string $kind,string $code,string $action):array {
     $meta['gallery']=array_merge(mediaRefs(adminList('gallery')),array_values($keep));
     editorSave($meta,$kind,$code,$cover);
     publicationFields($meta,$kind,$code);
+    if(isset($_POST['og_image']) && isset(PUBLIC_SECTIONS[$kind])){
+        unset($meta['og_image']);
+        if(post('og_image')!==''){
+            $oid=adminNumber('og_image',1);
+            ensureAdmin((bool)query("SELECT id FROM new_media WHERE id=? AND hidden=0 AND filename NOT LIKE 'tn-%' AND mime LIKE 'image/%' FOR UPDATE",[$oid])->fetchColumn(),'Ảnh chia sẻ không khả dụng.');
+            $meta['og_image']=$oid;
+        }
+    }
     $state=listed('status',array_diff_key(STATES,['trash'=>1]));
     if($state==='published' && isset(PUBLIC_SECTIONS[$kind])){
         ensureAdmin($cover||!empty($meta['photos'][0])||!empty($meta['original_cover']),'Hãy chọn ảnh bìa trước khi xuất bản.');

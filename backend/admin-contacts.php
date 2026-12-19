@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/crm-records.php';
 require_once __DIR__.'/crm-documents.php';
+require_once __DIR__.'/crm-business.php';
 
 const CONTACT_TABS=['all'=>'Tất cả','consult'=>'Tư vấn','estimate'=>'Dự toán','appointments'=>'Lịch hẹn','care'=>'Cần chăm sóc'];
 const CONTACT_OPEN="status IN ('new','contacted','working','quoted')";

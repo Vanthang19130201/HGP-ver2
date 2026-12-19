@@ -27,6 +27,10 @@ Bản này mặc định tắt web, gửi thư và lập chỉ mục. Chỉ th�
 15 2 * * * /path/php /APP/hosting/backup.php
 ```
 
+Bảo quản riêng app_key qua mọi lần cập nhật vì khóa này cũng dùng cho xác thực hai bước. Tạo mã khôi phục trong mục bảo mật tài khoản. Với ba ảnh đính kèm cần max_allowed_packet tối thiểu 16 MiB, nên thử khôi phục với 32 MiB trở lên. Chỉ chủ quản được cấu hình email nhận thông báo và lịch rà soát hồ sơ. Mục Cấu hình hiển thị số yêu cầu còn chờ gửi.
+
+Tùy chọn search_console chỉ nhận mã xác minh. legacy_paths chỉ nhận cặp đường dẫn nội bộ đã đối chiếu. Bật metrics sau khi duyệt nội dung bảo mật để đếm lượt xem và thao tác gọi điện, Zalo, xem dự án. Thử chuyển hướng trên bản sao web trước khi áp dụng, không thay đổi website cũ.
+
 Email dùng PHP mail, chỉ gửi số lượng và đường dẫn Admin. Kiểm tra hộp thư thật và cấu hình gửi của nhà cung cấp. Thư bị từ chối ở bước gửi được giữ trong hàng đợi. Sao lưu hằng ngày gồm 9 bảng và media tham chiếu, trong private/backups. Theo dõi dung lượng vì không tự xóa. Giữ bản sao riêng ngoài hosting. Chỉ thử khôi phục database.sql vào schema trống, kiểm tra manifest và media trước khi sử dụng.
 
 Khi cần tạm dừng, đặt web_enabled=false và tạm ngưng cron của subdomain. Không ghi đè database chung hay thay đổi web cũ.

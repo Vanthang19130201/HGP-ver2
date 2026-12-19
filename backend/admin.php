@@ -5,6 +5,7 @@ require_once __DIR__.'/admin-operations.php';
 require_once __DIR__.'/admin-home.php';
 require_once __DIR__.'/admin-contacts.php';
 require_once __DIR__.'/snapshots.php';
+require_once __DIR__.'/account-security.php';
 function csrf():string {
     return '<input type="hidden" name="csrf" value="'.h($_SESSION['csrf']).'">';
 }
@@ -24,22 +25,22 @@ if ($action==='search' && post('export')==='csv') $action='export';
 $error='';
 $notice=$_SESSION['notice']??'';
 unset($_SESSION['notice']);
-if ($method==='POST' && $action==='login') {
+if ($method==='POST' && in_array($action,['login','recover'],true)) {
     limitAttempts('login',10);
-    $account=query('SELECT id,password_hash,session_version FROM new_admins WHERE username=? AND enabled=1',[post('username')])->fetch();
-    if ($account && password_verify(post('password'),$account['password_hash'])) {
-        session_regenerate_id(true);
-        $_SESSION=['admin'=>$account['id'],'version'=>$account['session_version'],'csrf'=>bin2hex(random_bytes(32)),'last'=>time()];
-        logAction('login','admin');
-        redirect('/admin/');
-    }
+    try {
+        if(accountAccess($action==='recover')){
+            if($action==='recover')finishSession();
+            redirect('/admin/');
+        }
+    }catch(DomainException $e){$error=$e->getMessage();}
     http_response_code(401);
-    $error='Tên đăng nhập hoặc mật khẩu chưa đúng.';
+    if(!$error)$error='Kiểm tra thông tin đăng nhập và mã xác thực nếu đã bật.';
 }
 $user=isset($_SESSION['admin'])?query('SELECT id,display_name,role,session_version FROM new_admins WHERE id=? AND enabled=1',[$_SESSION['admin']])->fetch():false;
+if($user && PHP_SAPI!=='cli' && !touchGrant($user['id'],$user['session_version'],$action==='logout'))finishSession();
 if (!$user || $user['session_version']!==($_SESSION['version']??null)) {
     if (isset($_SESSION['admin'])) finishSession();
-    if ($method==='POST' && $action!=='login') fail(403);
+    if ($method==='POST' && !in_array($action,['login','recover'],true)) fail(403);
     $user=false;
     $title='Đăng nhập';
     require __DIR__.'/admin-view.php';
@@ -74,26 +75,26 @@ $export=$method==='POST' && $page==='contacts' && !$id && $action==='export';
 if ($method==='POST' && $action!=='search' && !$export) {
     $allowed=match($page){
         'homepage'=>['home_draft','home_publish','home_restore','home_reset'],
-        'contacts'=>['follow'],'content'=>['edit','hidden','published','draft','trash','restore'],
-        'media'=>['media','upload'],'accounts'=>['account'],'settings'=>['settings','snapshot','restore_record'],'password'=>['password'],default=>[]
+        'contacts'=>['follow','quote'],'content'=>['edit','hidden','published','draft','trash','restore'],
+        'media'=>['media','upload'],'accounts'=>['account'],'settings'=>['settings','snapshot','restore_record'],'password'=>['password','revoke','enroll','enable','disable','recovery_code'],default=>[]
     };
     if (!in_array($action,$allowed,true)) fail(405);
-    if ($action==='password') limitAttempts('change-password',8);
+    if ($page==='password' && $action!=='revoke') limitAttempts('change-password',8);
     $created=[];
     try {
         db()->beginTransaction();
         // Recheck permissions under lock so a disabled session cannot finish a pending write.
         $version=query('SELECT session_version FROM new_admins WHERE id=? AND enabled=1 FOR UPDATE',[$user['id']])->fetchColumn();
-        if ($version!==$_SESSION['version']) {
+        if ($version!==$_SESSION['version'] || (PHP_SAPI!=='cli' && !grantActive(accountState($user['id'],true),$version))) {
             db()->rollBack();
             finishSession();
         }
         [$target,$location]=match($page){
             'homepage'=>adminHomeSave($action),
             'content'=>adminContent($kind,$code,$action),
-            'contacts'=>adminContact($id,$category,$user['id']),
+            'contacts'=>$action==='quote'?crmCreateQuote($id,$category,$user['id'],$contactScope):adminContact($id,$category,$user['id']),
             'accounts'=>adminAccount($id,$user['id']),
-            'password'=>adminChangePassword($user['id']),
+            'password'=>$action==='password'?adminChangePassword($user['id']):securityAction($user['id'],$action),
             'settings'=>$action==='settings'?adminSettings():snapshotAction(),
             'media'=>$action==='upload'?adminUpload($created):adminMedia($created)
         };
@@ -165,12 +166,18 @@ if ($page==='home') {
         $item=query("SELECT c.*,t.title FROM new_contacts c LEFT JOIN new_content t ON c.context_code=t.code WHERE $contactScope AND c.id=? AND c.category=?",[$id,$category])->fetch();
         if (!$item) fail(404);
         $title=CATEGORIES[$category].' #'.$id;
-        $hasPlan=(bool)query('SELECT 1 FROM new_contact_files WHERE contact_id=?',[$id])->fetchColumn();
+        require_once __DIR__.'/plan-images.php';
+        $head=query('SELECT LEFT(image,4) FROM new_contact_files WHERE contact_id=?',[$id])->fetchColumn();
+        $planCount=match($head){'RIFF'=>1,'HGP2'=>2,'HGP3'=>3,default=>0};
+        $hasPlan=$planCount>0;
         if($method==='GET' && isset($_GET['plan'])){
-            if(!$hasPlan)fail(404);
+            $index=adminParam('plan');
+            if(!$hasPlan||!in_array($index,['1','2','3'],true))fail(404);
+            $images=unpackPlanImages(query('SELECT image FROM new_contact_files WHERE contact_id=?',[$id])->fetchColumn());
+            if(!isset($images[$index-1]))fail(404);
             header('Content-Type: image/webp');
-            header('Content-Disposition: attachment; filename="mat-bang-'.$id.'.webp"');
-            echo query('SELECT image FROM new_contact_files WHERE contact_id=?',[$id])->fetchColumn();
+            header('Content-Disposition: attachment; filename="mat-bang-'.$id.'-'.$index.'.webp"');
+            echo $images[$index-1];
             exit;
         }
         if ($method==='GET' && isset($_GET['document'])) crmDownload($id,(int)adminParam('document'),$contactScope);
@@ -236,7 +243,7 @@ if ($page==='home') {
     $baseLink.=$originals?'&originals=1':'&hidden='.(int)$hidden;
     require __DIR__.'/library-list.php';
 } elseif ($page==='settings') {
-    $settings=query('SELECT setting_key,setting_value FROM new_settings')->fetchAll(PDO::FETCH_KEY_PAIR);
+    $settings=query("SELECT setting_key,setting_value FROM new_settings WHERE setting_key NOT LIKE 'auth:%' AND setting_key NOT LIKE 'ops:%'")->fetchAll(PDO::FETCH_KEY_PAIR);
     $products=query("SELECT code,title FROM new_content WHERE kind='product' AND status='published' ORDER BY sort_order,code")->fetchAll(PDO::FETCH_KEY_PAIR);
 } elseif ($page==='activity') {
     $rows=query("SELECT created_at,admin_id,action,target FROM new_activity ORDER BY id DESC LIMIT 21 OFFSET $offset")->fetchAll();

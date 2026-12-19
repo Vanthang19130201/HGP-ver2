@@ -103,8 +103,10 @@ if (realpath($_SERVER['SCRIPT_FILENAME'])===__FILE__) {
         $pdo=db();
         $pdo->setAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY,false);
         dailyHgpBackup($pdo,PRIVATE_DIR.'backups',MEDIA_DIR);
+        query("INSERT INTO new_settings VALUES('ops:backup',?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)",['ok '.date('c')]);
         echo "Daily backup verified.\n";
     } catch (Throwable $e) {
+        try{query("INSERT INTO new_settings VALUES('ops:backup',?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)",['error '.date('c')]);}catch(Throwable){}
         fwrite(STDERR,"Backup failed. Check database access, media and available storage.\n");
         exit(1);
     }

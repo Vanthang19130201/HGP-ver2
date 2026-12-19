@@ -1,10 +1,17 @@
 <?php
 declare(strict_types=1);
 
+function noticeRecipient():string {
+    if(function_exists('query') && defined('ROOT_DIR')){
+        $custom=query("SELECT setting_value FROM new_settings WHERE setting_key='ops:recipient'")->fetchColumn();
+        if($custom)return $custom;
+    }
+    return HGP_CONFIG['mail_to']??'';
+}
 function noticeEnabled():bool {
     if (!defined('HGP_HOSTED') || !HGP_HOSTED || !defined('HGP_CONFIG')) return false;
     foreach (['mail_from','mail_to'] as $field) {
-        $address=HGP_CONFIG[$field]??'';
+        $address=$field==='mail_to'?noticeRecipient():(HGP_CONFIG[$field]??'');
         if ($address==='') return false;
         if (!is_string($address) || preg_match('/[\r\n]/',$address) || !filter_var($address,FILTER_VALIDATE_EMAIL)) {
             throw new RuntimeException('Invalid notification configuration');
@@ -36,19 +43,23 @@ function flushContactNotices(callable $send):int {
         if (!flock($lock,LOCK_EX|LOCK_NB)) return 0;
         $batch=glob($dir.'*.pending',GLOB_NOSORT);
         if ($batch===false) throw new RuntimeException('Cannot read queue');
-        if (!$batch) return 0;
+        // Drain pre-upgrade files alongside the durable database counter.
+        $pending=function_exists('query')&&defined('ROOT_DIR')?(int)query("SELECT setting_value FROM new_settings WHERE setting_key='ops:pending'")->fetchColumn():0;
+        $count=count($batch)+$pending;
+        if (!$count) return 0;
         $subject='=?UTF-8?B?'.base64_encode('Hoàng Gia Phát · Nhu cầu khách hàng mới').'?=';
-        $body='Có '.count($batch)." yêu cầu mới. Đăng nhập trang quản trị để xem chi tiết.\r\n".
+        $body='Có '.$count." yêu cầu mới. Đăng nhập trang quản trị để xem chi tiết.\r\n".
             'https://web.noithathoanggiaphat.com/admin/?page=contacts';
         $headers=['From'=>HGP_CONFIG['mail_from'],'MIME-Version'=>'1.0','Content-Type'=>'text/plain; charset=UTF-8',
             'Content-Transfer-Encoding'=>'base64'];
-        if (!$send(HGP_CONFIG['mail_to'],$subject,chunk_split(base64_encode($body)),$headers)) {
+        if (!$send(noticeRecipient(),$subject,chunk_split(base64_encode($body)),$headers)) {
             throw new RuntimeException('Notification delivery deferred');
         }
+        if($pending)query("UPDATE new_settings SET setting_value=CAST(setting_value AS UNSIGNED)-? WHERE setting_key='ops:pending'",[$pending]);
         foreach ($batch as $file) {
             if (!unlink($file)) throw new RuntimeException('Queue acknowledgement failed');
         }
-        return count($batch);
+        return $count;
     } finally {
         fclose($lock);
     }
@@ -60,8 +71,10 @@ if (PHP_SAPI==='cli' && realpath($_SERVER['SCRIPT_FILENAME']??'')===__FILE__) {
         require_once dirname(__DIR__).'/hosting/runtime.php';
         if (!noticeEnabled()) exit("Notifications disabled.\n");
         $sent=flushContactNotices('mail');
+        query("INSERT INTO new_settings VALUES('ops:mail',?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)",['ok '.date('c')]);
         echo "Processed $sent notification(s).\n";
     } catch (Throwable) {
+        try{query("INSERT INTO new_settings VALUES('ops:mail',?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)",['error '.date('c')]);}catch(Throwable){}
         fwrite(STDERR,"HGP: check notification configuration, queue permissions and PHP mail transport.\n");
         exit(1);
     }

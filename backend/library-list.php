@@ -5,7 +5,7 @@ function librarySize(int $bytes):string {
     if ($bytes<1024) return $bytes.' B';
     return $bytes<1048576?round($bytes/1024,1).' KB':round($bytes/1048576,2).' MB';
 }
-$librarySettings=query('SELECT setting_key,setting_value FROM new_settings')->fetchAll(PDO::FETCH_KEY_PAIR);
+$librarySettings=query("SELECT setting_key,setting_value FROM new_settings WHERE setting_key NOT LIKE 'auth:%' AND setting_key NOT LIKE 'ops:%'")->fetchAll(PDO::FETCH_KEY_PAIR);
 $libraryFiles=array_column(query("SELECT * FROM new_media WHERE filename NOT LIKE 'tn-%' ORDER BY id DESC")->fetchAll(),null,'id');
 $usage=libraryUsage($libraryFiles,$librarySettings);
 $storage=(int)query('SELECT COALESCE(SUM(bytes),0) FROM new_media')->fetchColumn();

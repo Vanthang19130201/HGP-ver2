@@ -8,9 +8,10 @@ $assignee=$item['assigned_to']?($staff[$item['assigned_to']]??crmStaffName($item
 <h2><?=h($item['name'])?></h2><?=contactCall($item['phone'])?>
 <span class="badge crm-<?=h($crm['priority'])?>"><?=CRM_PRIORITY[$crm['priority']]?></span>
 <p class="copy"><?=h($item['message'])?></p>
-<?php if(!empty($hasPlan)): ?><a class="secondary" download href="<?=h(contactLink($item))?>&amp;plan=1">Tải ảnh mặt bằng của khách</a><?php endif ?>
+<?php for($i=1;$i<=($planCount??(!empty($hasPlan)?1:0));$i++): ?><a class="secondary" download href="<?=h(contactLink($item))?>&amp;plan=<?=$i?>">Tải ảnh mặt bằng của khách<?=($planCount??1)>1?" $i":""?></a><?php endfor ?>
 <?php if ($item['title']): ?><b>Nội dung quan tâm</b><?=contactPicture($pictures[$item['context_code']]??null)?><?php endif ?>
 <?php if ($item['brief']!==''): ?><h3>Nhu cầu khách gửi</h3><p class="copy"><?=h($item['brief'])?></p><?php endif ?></section>
+<?php require __DIR__.'/crm-quotes.php'; ?>
 <section class="panel related-contacts"><h2>Hồ sơ theo số điện thoại</h2>
 <small>Trong phạm vi bạn phụ trách</small>
 <dl class="crm-stats">
@@ -20,7 +21,13 @@ $assignee=$item['assigned_to']?($staff[$item['assigned_to']]??crmStaffName($item
 <div><dt>Gần nhất</dt><dd><?=h(substr($profile['latest'],0,10))?></dd></div>
 </dl>
 <?php if ($profile['next']): ?><p>Hẹn tiếp theo · <?=h($profile['next'])?></p><?php endif ?>
-<?php if ($related): ?><b>Yêu cầu khác cùng số điện thoại</b><?php endif ?>
+<?php if ($related): ?>
+<details><summary>Ghi chú gần đây ở yêu cầu khác</summary>
+<?php $timeline=crmPhoneTimeline($item,$contactScope);if(!$timeline)emptyBox('Chưa có ghi chú liên quan.');
+foreach($timeline as $record): ?>
+<a class="entry" href="<?=h(contactLink($record))?>"><span class="copy"><small>#<?=$record['id']?> · <?=h($record['created_at'])?></small><?=h($record['body'])?></span></a>
+<?php endforeach ?></details>
+<b>Yêu cầu khác cùng số điện thoại</b><?php endif ?>
 <?php foreach ($related as $other): ?><a class="entry" href="<?=h(contactLink($other))?>"><span>#<?=$other['id']?> · <?=CATEGORIES[$other['category']]?>
 <small><?=h($other['created_at'])?> · <?=h($staff[$other['assigned_to']]??($other['assigned_to']?'Tài khoản đã khóa':'Chưa phân công'))?></small>
 <?=contactPicture($pictures[$other['context_code']]??null)?></span><?=badge($other['status'])?></a><?php endforeach ?></section>
@@ -28,7 +35,8 @@ $assignee=$item['assigned_to']?($staff[$item['assigned_to']]??crmStaffName($item
 <?php if (!$notes) emptyBox('Chưa có cập nhật.');
 foreach ($notes as $note): $file=crmFileMeta($note['body']); ?>
 <article><small><?=h($note['created_at'])?> · <?=h($note['author'])?> #<?=$note['admin_id']?></small>
-<?php if ($file): ?>
+<?php if (str_starts_with($note['body'],QUOTE_PREFIX)): ?><a href="#quotes">Đã lập báo giá #<?=$note['id']?></a>
+<?php elseif ($file): ?>
 <a class="secondary" download href="<?=h(contactLink($item))?>&amp;document=<?=(int)$note['id']?>">Tải tài liệu <?=strtoupper($file[2])?> · <?=ceil($file[3]/1024)?> KB</a>
 <?php else: ?><p class="copy"><?=h($note['body'])?></p><?php endif ?></article><?php endforeach ?></section></div>
 <form method="post" class="panel" id="crm-follow" enctype="multipart/form-data"><?=csrf()?>

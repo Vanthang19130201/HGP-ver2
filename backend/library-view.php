@@ -6,6 +6,10 @@
 <h2><?=$originals?'Kho gốc · site/assets':($hidden?'Thùng rác':'Tệp trong CMS')?></h2>
 <span><?=count($matches)?> / <?=count($collection)?> tệp · <?=librarySize($collectionBytes)?></span>
 <small>Kho CMS gồm cả ảnh nhỏ và tệp đã ẩn · <?=librarySize($storage)?></small>
+<?php if(!$originals && !$hidden):
+$unlinked=array_filter($collection,static fn($id)=>empty($usage[$id]),ARRAY_FILTER_USE_KEY); ?>
+<small><?=count($unlinked)?> tệp chưa thấy liên kết · <?=librarySize(array_sum(array_column($unlinked,'bytes')))?></small>
+<?php endif ?>
 </div>
 <?php if ($originals): ?>
 <p>Chỉ tệp bạn chọn nhập mới được sao chép vào CMS. Danh sách liên kết dựa trên dữ liệu thiết kế và CMS, không bao gồm mọi trang tĩnh.</p>

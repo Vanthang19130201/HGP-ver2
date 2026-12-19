@@ -7,6 +7,16 @@ function requestBrief(array $titles):array {
     $v=json_decode(post('brief'),true,12);
     checkInput(is_array($v));
     $rows=[];
+    if(post('surveyDate')!==''||post('surveyTime')!==''||post('surveyArea')!==''){
+        $date=post('surveyDate');
+        $time=post('surveyTime');
+        $area=post('surveyArea');
+        $day=DateTimeImmutable::createFromFormat('!Y-m-d',$date);
+        checkInput($day && $day->format('Y-m-d')===$date && $date>date('Y-m-d') &&
+            in_array($time,['Sáng','Chiều'],true) && mb_strlen($area)>=2 && mb_strlen($area)<=120 &&
+            !preg_match('/[\x00-\x1f]/',$area));
+        $rows[]='Khảo sát đề nghị (chưa xác nhận) · '.$day->format('d/m/Y').' · '.$time.' · '.$area;
+    }
     $preferred=post('preferred');
     checkInput(mb_strlen($preferred)<=100 && !preg_match('/[\x00-\x1f]/',$preferred));
     if($preferred!=='') $rows[]='Mong muốn liên hệ · '.$preferred;
@@ -64,6 +74,7 @@ header('Content-Type: application/json; charset=utf-8');
 if ($method==='GET') exit(json_encode(['csrf'=>$_SESSION['csrf']]));
 if ($method!=='POST') fail(405);
 limitAttempts('contact',12);
+checkInput(($_POST['website']??'')==='');
 $name=post('name');
 $phone=preg_replace('/[\s.()-]/','',post('phone'));
 $phone=preg_replace('/^\+84/','0',$phone);
@@ -80,14 +91,24 @@ checkInput($context==='' || (isset($titles[$context]) && preg_match('/^((item|pr
 $key=hash('sha256',post('key'));
 $values=[$name,$phone,$message,$summary,$category,$context];
 $plan=null;
-if(isset($_FILES['plan'])){
+checkInput(!array_diff(array_keys($_FILES),['plan','plan2','plan3']));
+if($_FILES){
+    checkInput(isset($_FILES['plan']));
     require_once __DIR__.'/admin-model.php';
     require_once __DIR__.'/crm-documents.php';
-    $file=$_FILES['plan'];
-    checkInput($file['error']===UPLOAD_ERR_OK && is_uploaded_file($file['tmp_name']));
-    try{[$ext,$plan]=crmPrepareDocument($file['tmp_name']);}
-    catch(DomainException){fail(422,'Ảnh mặt bằng không hợp lệ.');}
-    checkInput($ext==='webp');
+    require_once __DIR__.'/plan-images.php';
+    $images=[];
+    foreach(['plan','plan2','plan3'] as $field){
+        if(!isset($_FILES[$field]))continue;
+        $file=$_FILES[$field];
+        checkInput($file['error']===UPLOAD_ERR_OK && is_uploaded_file($file['tmp_name']));
+        try{[$ext,$image]=crmPrepareDocument($file['tmp_name']);}
+        catch(DomainException){fail(422,'Ảnh mặt bằng không hợp lệ.');}
+        checkInput($ext==='webp');
+        $images[]=$image;
+    }
+    $plan=packPlanImages($images);
+    unset($images,$image);
 }
 // Suppress an immediate resubmission from another tab in the same session.
 // Keep only a keyed digest here. The unique database key also covers later retries.
@@ -98,16 +119,11 @@ db()->beginTransaction();
 try {
     query('INSERT INTO new_contacts(request_key,name,phone,message,brief,category,context_code) VALUES (?,?,?,?,?,?,?)',[$key,...$values]);
     if($plan!==null)query('INSERT INTO new_contact_files(contact_id,image) VALUES(?,?)',[db()->lastInsertId(),$plan]);
-    db()->commit();
-    // A retry of an already saved form takes the duplicate-key branch below.
-    if (defined('HGP_HOSTED') && HGP_HOSTED) {
-        try {
-            require_once __DIR__.'/notifications.php';
-            queueContactNotice();
-        } catch (Throwable) {
-            error_log('HGP: contact saved but notification could not be queued.');
-        }
+    if(defined('HGP_HOSTED')){
+        // Commit the notification counter in the same transaction as the request.
+        query("INSERT INTO new_settings VALUES('ops:pending','1') ON DUPLICATE KEY UPDATE setting_value=CAST(setting_value AS UNSIGNED)+1");
     }
+    db()->commit();
 } catch (PDOException $e) {
     if(db()->inTransaction())db()->rollBack();
     if (($e->errorInfo[1]??0)!==1062) throw $e;

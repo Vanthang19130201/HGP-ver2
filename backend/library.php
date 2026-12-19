@@ -85,7 +85,7 @@ function libraryChange(array &$created):array {
     $op=post('operation');
     $hidden=$op===''?adminNumber('hidden',0,1):0;
     if ($hidden || $op==='replace') homeState(true);
-    $settings=query('SELECT setting_key,setting_value FROM new_settings FOR UPDATE')->fetchAll(PDO::FETCH_KEY_PAIR);
+    $settings=query("SELECT setting_key,setting_value FROM new_settings WHERE setting_key NOT LIKE 'auth:%' AND setting_key NOT LIKE 'ops:%' FOR UPDATE")->fetchAll(PDO::FETCH_KEY_PAIR);
     $files=array_column(query("SELECT * FROM new_media WHERE filename NOT LIKE 'tn-%' ORDER BY id FOR UPDATE")->fetchAll(),null,'id');
     if ($op==='import') return libraryImport($created,$files,$settings);
     $id=adminNumber('media_id',1);

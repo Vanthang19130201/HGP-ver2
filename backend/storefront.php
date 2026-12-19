@@ -1,10 +1,11 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/appearance.php';
+require_once __DIR__.'/seo.php';
 const LIST_PATHS=['product'=>'mau-noi-that','article'=>'kien-thuc','service'=>'dich-vu','project'=>'du-an'];
 function storefront(string $path,string $html,bool $dynamic):string {
     $html=customerPage($html);
-    $settings=query('SELECT setting_key,setting_value FROM new_settings')->fetchAll(PDO::FETCH_KEY_PAIR);
+    $settings=query("SELECT setting_key,setting_value FROM new_settings WHERE setting_key NOT LIKE 'auth:%' AND setting_key NOT LIKE 'ops:%'")->fetchAll(PDO::FETCH_KEY_PAIR);
     $company=array_column(json_decode(file_get_contents(SITE.'/assets/data/design21.json'),true),'fields','code')['company'];
     $replace=[];
     foreach(['address','phone','email','facebook','zalo'] as $key){
@@ -31,5 +32,5 @@ function storefront(string $path,string $html,bool $dynamic):string {
         require_once __DIR__.'/home.php';
         $html=syncFilms($html);
     }
-    return applyAppearance(aliasMarkup($html,$rows),$settings);
+    return pageHead(applyAppearance(aliasMarkup($html,$rows),$settings),$path,$rows,$settings);
 }

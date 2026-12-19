@@ -8,7 +8,7 @@ function snapshotCreate(bool $daily=false):string {
     $id=date('Ymd-His').'-'.bin2hex(random_bytes(4));
     if($daily&&glob($root.date('Ymd').'-*.json'))return '';
     $data=['date'=>date('c'),'content'=>query('SELECT * FROM new_content ORDER BY code')->fetchAll(),
-      'settings'=>query("SELECT setting_key,setting_value FROM new_settings WHERE setting_key NOT LIKE 'library_%'")->fetchAll(PDO::FETCH_KEY_PAIR)];
+      'settings'=>query("SELECT setting_key,setting_value FROM new_settings WHERE setting_key NOT LIKE 'library_%' AND setting_key NOT LIKE 'auth:%' AND setting_key NOT LIKE 'ops:%'")->fetchAll(PDO::FETCH_KEY_PAIR)];
     $payload=json_encode($data,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
     $wrapper=json_encode(['payload'=>$payload,'mac'=>hash_hmac('sha256',$payload,applicationKey())],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
     if(file_put_contents($root.$id.'.tmp',$wrapper,LOCK_EX)!==strlen($wrapper)||!rename($root.$id.'.tmp',$root.$id.'.json'))throw new RuntimeException('Archive');

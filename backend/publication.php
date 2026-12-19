@@ -52,7 +52,11 @@ function servePublication(string &$path):void {
         $routes=array_column(json_decode(file_get_contents(ROOT_DIR.'/docs/frontend-routes.json'),true),'url');
         $routes=array_fill_keys($routes,true);
         $routes=array_filter($routes,'publicPage',ARRAY_FILTER_USE_KEY);
-        foreach(query('SELECT code,kind,status,metadata FROM new_content') as $row){
+        foreach(query('SELECT code,kind,status,metadata,revision FROM new_content') as $row){
+            if($row['kind']==='policy' && defined('HGP_HOSTED')){
+                $slug=array_search($row['code'],INFO_ROUTES,true);
+                if($slug && (json_decode($row['metadata'],true)['approved_revision']??0)!==(int)$row['revision'])unset($routes[$slug.'/']);
+            }
             if(!isset(PUBLIC_SECTIONS[$row['kind']]))continue;
             unset($routes[publicationUrl($row,true)]);
             if(isReleased($row))$routes[publicationUrl($row)]=true;
@@ -65,7 +69,7 @@ function servePublication(string &$path):void {
        && !preg_match('~^/([^/]+)/([a-z0-9-]+)$~D',$path,$m))return;
     $kind=array_search($m[1],PUBLIC_SECTIONS,true);
     if(!$kind)return;
-    foreach(query('SELECT code,kind,status,metadata FROM new_content WHERE kind=?',[$kind]) as $row){
+    foreach(query('SELECT code,kind,status,metadata,revision FROM new_content WHERE kind=?',[$kind]) as $row){
         $meta=json_decode($row['metadata'],true);
         if(empty($meta['slug'])&&empty($meta['aliases']))continue;
         $base='/'.publicationUrl($row,true);

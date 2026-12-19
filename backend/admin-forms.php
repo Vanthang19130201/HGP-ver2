@@ -12,6 +12,9 @@
 <label>Tiêu đề<input name="title" required maxlength="200" value="<?=formValue('title',$item['title'])?>"></label>
 <?php if($item['code']==='process'): ?><small>Mỗi bước gồm hai dòng, tên bước và nội dung. Hệ thống tự đánh số.</small>
 <?php elseif(in_array($kind,['policy','page'],true)&&$item['code']!=='materials'): ?><small>Dòng đầu là tiêu đề. Dùng ## ở đầu dòng để thêm tiêu đề phụ.</small><?php endif ?>
+<?php if($kind==='policy'): ?>
+<small><?=($meta['approved_revision']??0)===(int)$item['revision']?'Đã duyệt bản hiện tại.':'Chưa duyệt.'?> Mỗi lần sửa cần duyệt lại. Nội dung lưu sẽ hiển thị ngay với nhãn tham khảo nếu chưa duyệt.</small>
+<?php if($user['role']==='owner'): ?><label class="check"><input type="checkbox" name="approve_policy" value="yes">Tôi đã kiểm tra và duyệt nội dung này cho website.</label><?php endif; endif ?>
 <?php if ($kind==='article') editorArticleForm($meta,$media); ?>
 <label>Nội dung<textarea rows="12" name="body" <?=$mutable?'required':''?> maxlength="20000"><?=formValue('body',$item['body'])?></textarea></label>
 <?php if ($kind==='product'): ?><div class="pair">
@@ -24,6 +27,10 @@ $chosen=array_intersect($meta['terms']??[],array_keys($choices)); ?>
 <?php editorFields($kind,$item['code'],$meta,$media); ?>
 <h3>Tối ưu tìm kiếm</h3>
 <?php if(isset(PUBLIC_SECTIONS[$kind])): ?>
+<label>Ảnh chia sẻ<select name="og_image"><option value="">Tự chọn theo nội dung</option>
+<?php foreach($media as $pic): if(!str_starts_with($pic['mime'],'image/'))continue; ?>
+<option value="<?=$pic['id']?>" <?=($meta['og_image']??0)==$pic['id']?'selected':''?>><?=h($pic['alt']?:$pic['original_name'])?></option>
+<?php endforeach ?></select></label>
 <label>Đường dẫn tùy chọn · <?=h(PUBLIC_SECTIONS[$kind])?>/<input name="slug" maxlength="90" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="Giữ đường dẫn mặc định" value="<?=formValue('slug',$meta['slug']??'')?>"></label>
 <label>Hẹn đăng theo giờ Việt Nam<input type="datetime-local" name="publish_at" value="<?=formValue('publish_at',$meta['publish_at']??'')?>"></label>
 <small>Chọn trạng thái Đã xuất bản. Để trống thời gian để đăng ngay. Khi hẹn lại, trang sẽ tạm ẩn đến thời điểm đã chọn.</small>
@@ -87,6 +94,7 @@ if (array_diff($linked,array_column($media,'id'))): ?>
 <?php foreach ($products as $key=>$label): ?><label class="check"><input type="checkbox" name="featured[]" value="<?=h($key)?>" <?=in_array($key,explode(',',$settings['featured']??''),true)?'checked':''?>><?=h($label)?></label><?php endforeach ?>
 <button name="action" value="settings">Lưu cấu hình</button></section>
 <?php require_once __DIR__.'/appearance.php';appearanceForm($settings); ?>
+<?php require __DIR__.'/operations-panel.php'; ?>
 </form>
 <?php require_once __DIR__.'/snapshots.php';snapshotTools(); ?>
 <?php endif ?>

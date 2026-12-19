@@ -20,6 +20,18 @@ if(isset($argv[1])){
         'consent'=>'yes','context'=>'item0','brief'=>'{}','preferred'=>'QA'];
     $method='POST';
     require __DIR__.'/../backend/bootstrap.php';
+    if(($argv[2]??'')==='retry'){
+        require __DIR__.'/../backend/notifications.php';
+        try{flushContactNotices(fn()=>false);throw new LogicException('missing retry');}
+        catch(RuntimeException $ex){verifyRound($ex->getMessage()==='Notification delivery deferred','failure');}
+        verifyRound(flushContactNotices(function(){
+            query("UPDATE new_settings SET setting_value=setting_value+1 WHERE setting_key='ops:pending'");
+            return true;
+        })===1,'retry');
+        verifyRound(flushContactNotices(fn()=>true)===1,'pending during send');
+        verifyRound(flushContactNotices(fn()=>true)===0,'empty');
+        exit;
+    }
     require __DIR__.'/../backend/contact.php';
     exit;
 }
@@ -49,10 +61,12 @@ try{
         fclose($pipes[1]);
         verifyRound(proc_close($child)===0 && $body==='{"saved":true}','contact submit');
     }
-    verifyRound(count(glob($dir.'/mail-queue/*.pending'))===1,'one email per contact');
+    verifyRound((int)$pdo->query("SELECT setting_value FROM new_settings WHERE setting_key='ops:pending'")->fetchColumn()===1,'one email per contact');
     verifyRound((int)$pdo->query("SELECT COUNT(*) FROM new_contacts WHERE context_code='item0' AND status='new'")->fetchColumn()===2,'contact saved once');
-    echo "Hosted contact, duplicate retry and notification marker OK\n";
+    echo "Hosted contact, duplicate retry and transactional notification OK\n";
     mkdir($dir.'/input',0700);
+    $child=proc_open([PHP_BINARY,__FILE__,$prefix,'retry'],[],$pipes);
+    verifyRound(proc_close($child)===0,'notification retry and concurrency');
     mkdir($dir.'/output',0700);
     writeHgpBackup($pdo,$dir.'/output',$dir.'/input/');
     verifyHgpBackup($dir.'/output');
@@ -69,6 +83,7 @@ try{
 }finally{
     foreach($created as $db)if(preg_match('/^hgp_qa_[a-f0-9]{14}(_restore)?$/D',$db))$pdo->exec("DROP DATABASE $db");
     foreach(['database.sql','manifest.json'] as $f)if(is_file("$dir/output/$f"))unlink("$dir/output/$f");
+    if(is_file($dir.'/mail-queue/worker.lock'))unlink($dir.'/mail-queue/worker.lock');
     foreach(glob($dir.'/mail-queue/*.pending') as $file)unlink($file);
     foreach(['/mail-queue','/output/media','/output','/input',''] as $d)if(is_dir($dir.$d))rmdir($dir.$d);
 }
