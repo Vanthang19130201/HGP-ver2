@@ -167,8 +167,46 @@
     });
   }
   function contactText() { return `Họ tên: ${contact.name.trim()}\nĐiện thoại: ${contact.phone.trim()}\nNội dung: ${contact.message.trim()}\n\n${summaryString()}`; }
+  const localContact=document.documentElement.hasAttribute('data-local-contact');
+  let sending=false, requestKey='', sentKey='', lastPayload='';
+  function contactPayload() {
+    const samples=saved();
+    return new URLSearchParams({...contact,context:contextCode,note,
+      brief:JSON.stringify({...sanitize(brief),saved:products.filter(p=>samples.has(p.id)).map(p=>p.code)})}).toString();
+  }
+  async function sendContact(form) {
+    if(sending)return;
+    const payload=contactPayload();
+    if(payload!==lastPayload){
+      requestKey=crypto.randomUUID().replaceAll('-','');
+      lastPayload=payload;
+    }
+    const fields=$('[data-contact-fields]',form),next=$('[data-contact-next]',form);
+    sending=true;fields.disabled=true;next.disabled=true;next.textContent='Đang gửi…';
+    const endpoint=url('api/contact');
+    let warning='Chưa xác nhận được kết quả. Hãy thử gửi lại.';
+    try {
+      const options={cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)};
+      const token=await fetch(endpoint,options);
+      if(!token.ok)throw Error();
+      const body=new URLSearchParams(payload);
+      body.set('key',requestKey);body.set('consent','yes');body.set('csrf',(await token.json()).csrf);
+      const result=await fetch(endpoint,{...options,method:'POST',body});
+      if(result.status===429)warning='Vui lòng thử lại sau 5 phút.';
+      if(result.status===422)warning='Kiểm tra thông tin và các lựa chọn trong bản tóm tắt.';
+      if(!result.ok || (await result.json()).saved!==true)throw Error();
+      sentKey=requestKey;
+      if(form.isConnected && contactStep==='confirm' && payload===contactPayload())renderContact('prepared');
+    } catch {
+      if(form.isConnected)error(form,warning,$('[name="consent"]',form));
+    } finally {
+      sending=false;fields.disabled=false;next.disabled=false;
+      if(contactStep==='confirm')next.textContent='Xác nhận gửi';
+    }
+  }
   function renderContact(step,update=true) {
     if(!$('#contact-form'))return;
+    if(localContact && step==='prepared' && (!sentKey || sentKey!==requestKey || contactPayload()!==lastPayload))step='edit';
     contactStep=step;
     const prepared=step==='prepared',confirm=step==='confirm';
     $('#contact-form').hidden=prepared;$('[data-contact-prepared]').hidden=!prepared;
@@ -176,6 +214,20 @@
     $('[data-contact-next]').textContent=confirm?'Hoàn tất chuẩn bị trên thiết bị':'Kiểm tra nội dung →';
     $('.contact-preview').textContent=`Họ tên: ${contact.name.trim()}\nĐiện thoại: ${contact.phone.trim()}\nNội dung: ${contact.message.trim()}`;
     $('main h1').textContent=prepared?'Nội dung tư vấn đã sẵn sàng':confirm?'Kiểm tra yêu cầu tư vấn':'Cùng trao đổi về không gian của bạn';
+    if(localContact){
+      $('[name="consent"]').checked=false;
+      if(confirm){
+        $('[data-contact-next]').textContent='Xác nhận gửi';
+        $('.contact-preview').textContent=contactText();
+      }
+      if(prepared){
+        const panel=$('[data-contact-prepared]');
+        $('main h1').textContent='Đã ghi nhận yêu cầu';
+        $('.eyebrow',panel).textContent='BẢN THỬ NGHIỆM';
+        $('h2',panel).textContent='Yêu cầu đã được lưu trên máy chủ cục bộ';
+        $('h2 + p',panel).textContent='Dữ liệu thử nghiệm không được chuyển đến doanh nghiệp.';
+      }
+    }
     if(update){const u=url(prepared?'tu-van/gui/':'tu-van/');if(by.has(contextCode))u.searchParams.set('context',contextCode);if(confirm)u.searchParams.set('step','confirm');history.pushState({},'',u);}
     if(prepared)$('[data-contact-prepared]').focus();else if(confirm)$('[name="consent"]').focus();else if(update)$('#contact-name').focus();
   }
@@ -211,7 +263,7 @@
     const section=$('[data-recent-section]');if(!section)return;
     const grid=$('[data-recent-grid]'),items=recentIds.filter(id=>id!==current).map(id=>products.find(p=>p.id===id)).filter(Boolean);grid.replaceChildren();section.hidden=!items.length;
     items.forEach(r=>{const card=document.createElement('article');card.className='editorial-card';card.dataset.code=r.code;
-      const frame=text('div','','card-image-wrap'),a=text('a','','card-image');a.href=url(r.url);const image=document.createElement('img'),sample=window.HGP?.sample(r.id);image.src=url('assets/images/design21/'+r.photos[0]+'.webp');image.alt=r.title+' — ảnh minh họa';image.width=sample?.width||1200;image.height=sample?.height||800;image.loading='lazy';a.append(image);
+      const frame=text('div','','card-image-wrap'),a=text('a','','card-image');a.href=url(r.url);const image=document.createElement('img'),sample=window.HGP?.sample(r.id);image.src=url(r.photos[0].startsWith('/media/')?r.photos[0]:'assets/images/design21/'+r.photos[0]+'.webp');image.alt=r.title+' — ảnh minh họa';image.width=sample?.width||1200;image.height=sample?.height||800;image.loading='lazy';a.append(image);
       if(sample?.smallWidth){image.srcset=`${url('assets/images/design21/small/'+r.photos[0]+'.webp')} ${sample.smallWidth}w, ${image.src} ${sample.width}w`;image.sizes='(max-width:700px) calc(100vw - 32px), (max-width:1000px) 46vw, 30vw';}
       const save=text('button','','icon-button bookmark');save.type='button';save.dataset.save=r.id;save.setAttribute('aria-label','Lưu '+r.title);save.innerHTML='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
       frame.append(a,save);const h=text('h3'),link=text('a',r.title);link.href=url(r.url);h.append(link);card.append(frame,text('p',r.terms.filter(t=>/^(room|wood)/.test(t)).map(t=>by.get(t)?.title).filter(Boolean).join(' · '),'card-meta'),h);grid.append(card);
@@ -287,7 +339,7 @@
   let album=null,index=0,origin=null,drag=null,pan={x:0,y:0},zoom=false;
   function viewerPhoto() {
     $('.image-error',stage)?.remove();delete image.dataset.failed;image.classList.remove('image-unavailable');
-    const photo=album.photos[index],credit=album.fields?.credit||'Ảnh minh họa';stage.setAttribute('aria-busy','true');image.src=url(`assets/images/design21/${photo}.webp`);image.alt=album.title+' — '+(album.fields?.photoCaptions?.[index]||credit)+' '+(index+1);
+    const photo=album.photos[index],credit=album.fields?.credit||'Ảnh minh họa';stage.setAttribute('aria-busy','true');image.src=url(photo.startsWith('/media/')?photo:`assets/images/design21/${photo}.webp`);image.alt=album.title+' — '+(album.fields?.photoCaptions?.[index]||credit)+' '+(index+1);
     $('#photo-title').textContent=album.title;$('[data-photo-caption]').textContent=`${index+1} / ${album.photos.length} · ${credit}`;
     $$('[data-photo-prev],[data-photo-next]').forEach(b=>{b.disabled=album.photos.length<2;b.hidden=album.photos.length<2;});
     zoom=false;pan={x:0,y:0};transform();
@@ -357,6 +409,10 @@
         if(contact.message.trim().length<10)return error(form,'Mô tả nhu cầu từ 10 ký tự.',$('#contact-message'));
         renderContact('confirm');
       }else if(contactStep==='confirm'){
+        if(localContact){
+          if(!$('[name="consent"]').checked)return error(form,'Bạn cần đồng ý trước khi gửi.',$('[name="consent"]'));
+          return sendContact(form);
+        }
         if(!$('[name="consent"]').checked)return error(form,'Xác nhận bạn hiểu đây là nội dung chuẩn bị trên thiết bị.',$('[name="consent"]'));
         renderContact('prepared');
       }
@@ -401,7 +457,7 @@
     if(button?.hasAttribute('data-download')){const blob=new Blob(['\ufeff'+summaryString()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hoang-gia-phat-nhu-cau.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);const status=$('[data-download-status]');if(status)status.textContent='Tệp tóm tắt đã được tạo. Trình duyệt sẽ xử lý việc tải về thiết bị.';}
     if(button?.hasAttribute('data-edit-estimate')){$('#estimate-form').hidden=false;$('#estimate-result').hidden=true;const u=new URL(location.href);u.searchParams.delete('result');history.pushState({},'',u);$('#area').focus();}
     if(button?.hasAttribute('data-contact-back'))renderContact('edit');
-    if(button?.hasAttribute('data-contact-restart')){contact={name:'',phone:'',message:''};$('#contact-form').reset();renderContact('edit');$('#contact-name').focus();}
+    if(button?.hasAttribute('data-contact-restart')){lastPayload=sentKey=requestKey='';contact={name:'',phone:'',message:''};$('#contact-form').reset();renderContact('edit');$('#contact-name').focus();}
     if(button?.hasAttribute('data-copy-contact')){try{await navigator.clipboard.writeText(contactText());$('[data-copy-status]').textContent='Đã sao chép. Bạn có thể dán vào kênh liên hệ đã chọn.';window.HGP?.notify('Đã sao chép nội dung tư vấn.');}catch{$('[data-copy-status]').textContent='Trình duyệt chưa cho phép sao chép. Chọn “Chỉnh sửa” để xem và sao chép nội dung bằng tay.';}}
     if(button?.hasAttribute('data-photo'))openViewer(button.dataset.album,Number(button.dataset.photo),button);
     if(button?.hasAttribute('data-photo-prev'))nextPhoto(-1);
@@ -430,7 +486,7 @@
     if(page==='contact'&&/\/tu-van\/(?:gui\/)?$/.test(path)){remember();mount();return;}
     navigate(location.href,false);
   });
-  addEventListener('pagehide',()=>{contact={name:'',phone:'',message:''};note='';$('#contact-form')?.reset();if($('.contact-preview'))$('.contact-preview').textContent='';if($('#brief-note'))$('#brief-note').value='';});
+  addEventListener('pagehide',()=>{lastPayload=sentKey=requestKey='';contact={name:'',phone:'',message:''};note='';$('#contact-form')?.reset();if($('.contact-preview'))$('.contact-preview').textContent='';if($('#brief-note'))$('#brief-note').value='';});
   addEventListener('pageshow',e=>{if(e.persisted)mount();});
   addEventListener('storage',e=>{if(e.key===recentKey||e.key===null){readRecent();renderRecent(by.get($('.detail-photo')?.dataset.album)?.id);}});
   mount();

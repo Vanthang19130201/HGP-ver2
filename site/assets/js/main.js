@@ -38,7 +38,7 @@
   }
   function photo(item, className = '', lazy = true) {
     const image = el('img', className);
-    image.src = new URL(`assets/images/${item.image}`, document.baseURI).href;
+    image.src = new URL(item.image.startsWith('/media/') ? item.image : `assets/images/${item.image}`, document.baseURI).href;
     image.alt = `${item.name || item.title} — ảnh minh họa`;
     image.width = item.width;
     image.height = item.height;

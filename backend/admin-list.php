@@ -1,0 +1,29 @@
+<?php
+$columns=match($page){
+    'content'=>['Tiêu đề','Tình trạng','Thứ tự','Thao tác'],
+    'contacts'=>['Yêu cầu','Trạng thái','Phụ trách','Lịch hẹn'],
+    'accounts'=>['Tài khoản','Vai trò','Trạng thái'],
+    'activity'=>['Thời gian','Tài khoản','Thao tác','Đối tượng']
+};
+if (!$rows) {emptyBox('Chưa có dữ liệu phù hợp.');return;}
+?>
+<div class="panel table"><table><thead><tr>
+<?php foreach ($columns as $label): ?><th><?=$label?></th><?php endforeach ?>
+</tr></thead><tbody>
+<?php foreach (array_slice($rows,0,20) as $r): ?><tr>
+<?php if ($page==='content'): ?>
+<td><a href="<?=h(editLink($r))?>"><?=h($r['title'])?></a><small><?=h($r['code'])?> · Bản <?=$r['revision']?></small></td>
+<td><?=badge($r['status'])?></td><td data-label="Thứ tự"><?=$r['sort_order']?></td>
+<td><?php rowActions($r); ?></td>
+<?php elseif ($page==='contacts'): ?>
+<td><a href="<?=h($baseLink)?>&amp;id=<?=$r['id']?>">#<?=$r['id']?> · <?=h($r['name'])?></a><small><?=h($r['created_at'])?></small></td>
+<td><?=badge($r['status'])?></td><td data-label="Phụ trách"><?=h($staff[$r['assigned_to']]??($r['assigned_to']?'Đã khóa':'Chưa phân công'))?></td>
+<td data-label="Lịch hẹn"><?=h($r['appointment_at']??'Chưa hẹn')?></td>
+<?php elseif ($page==='accounts'): ?>
+<td><a href="/admin/?page=accounts&amp;id=<?=$r['id']?>"><?=h($r['display_name']?:$r['username'])?></a><small><?=h($r['username'])?></small></td>
+<td><?=ROLES[$r['role']]?></td><td><?=$r['enabled']?'Hoạt động':'Đã khóa'?></td>
+<?php else: ?>
+<td><?=h($r['created_at'])?></td><td data-label="Tài khoản">#<?=$r['admin_id']?></td>
+<td><?=h(ACTIONS[$r['action']]??'Khác')?></td><td data-label="Đối tượng"><?=h($r['target'])?></td>
+<?php endif ?></tr><?php endforeach ?>
+</tbody></table></div>

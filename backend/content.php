@@ -1,0 +1,83 @@
+<?php
+declare(strict_types=1);
+const KINDS=['product'=>'Mẫu nội thất','service'=>'Dịch vụ','project'=>'Dự án',
+    'reference'=>'Tư liệu công trình','article'=>'Bài viết','faq'=>'Câu hỏi thường gặp'];
+
+function customerPage(string $html):string {
+    $html=strtr($html,[
+        '<html '=>'<html data-local-contact ' , 
+        'Chuẩn bị nội dung tư vấn trên thiết bị. Website chưa gửi hoặc tiếp nhận yêu cầu.'=>'Kiểm tra thông tin và xác nhận trước khi gửi yêu cầu thử nghiệm.',
+        'Biểu mẫu chỉ hoạt động trên thiết bị và chưa gửi thông tin đến Hoàng Gia Phát.'=>'Bản thử nghiệm chỉ ghi vào máy chủ cục bộ. Vui lòng dùng dữ liệu giả.',
+        'Thông tin này chỉ ở trong bộ nhớ trang, không được lưu khi tải lại.'=>'Thông tin chỉ được lưu vào cơ sở dữ liệu cục bộ sau khi bạn xác nhận gửi.',
+        'Tôi hiểu nội dung chỉ được chuẩn bị trên thiết bị, chưa được gửi tới Hoàng Gia Phát.'=>'Tôi đồng ý gửi thông tin liên hệ, nội dung và bản tóm tắt nhu cầu bên trên để lưu trên máy chủ cục bộ.',
+        'Họ tên, điện thoại và nội dung tư vấn chỉ ở trong bộ nhớ của trang. Không gửi lên máy chủ, không lưu vào bộ nhớ trình duyệt, đường dẫn hay nhật ký. Tải lại trang sẽ xóa nội dung này.'=>'Khi xác nhận gửi, thông tin liên hệ và nhu cầu được lưu trong cơ sở dữ liệu cục bộ để quản trị viên và nhân viên tư vấn xử lý. Chỉ dùng thông tin giả để thử nghiệm.',
+    ]);
+    $changes=query("SELECT code,title,body,kind FROM new_content WHERE revision>1 AND status='published'")->fetchAll(PDO::FETCH_UNIQUE);
+    return renderChanges($html,$changes);
+}
+
+function articleSections(string $body):array {
+    $lines=preg_split('/\R/u',$body,-1,PREG_SPLIT_NO_EMPTY);
+    $sections=[];
+    foreach (array_chunk($lines,2) as $pair) {
+        $sections[]=['heading'=>$pair[0],'text'=>$pair[1]??''];
+    }
+    return $sections;
+}
+
+function renderChanges(string $html,array $changes):string {
+    if (!$changes) return $html;
+    $original=json_decode(file_get_contents(SITE.'/assets/data/design21.json'),true,512,JSON_THROW_ON_ERROR);
+    $map=[];
+    foreach ($original as $record) {
+        $code=$record['code'];
+        $row=$changes[$code]??null;
+        if (!$row) continue;
+        $map[h($record['title'])]=h($row['title']);
+        if ($record['kind']==='article') {
+            $first=h($record['fields']['sections'][0]['heading']);
+            if (!str_contains($html,'class="article-section" tabindex="-1"><h2>'.$first.'</h2>')) continue;
+            $toc=$copy='';
+            preg_match('~<a href="([^"]+#muc-)1">~',$html,$href);
+            foreach (articleSections($row['body']) as $j=>$section) {
+                $num=$j+1;
+                $heading=h($section['heading']);
+                $toc.='<a href="'.$href[1].$num.'"><span>'.sprintf('%02d',$num).'</span>'.$heading.'</a>';
+                $copy.='<section id="muc-'.$num.'" class="article-section" tabindex="-1"><h2>'.$heading.'</h2><p>'.h($section['text']).'</p></section>';
+            }
+            $html=preg_replace_callback('~(<nav class="article-toc"[^>]*><p>.*?</p>).*?</nav>~s',fn($m)=>$m[1].$toc.'</nav>',$html);
+            $html=preg_replace_callback('~(<article class="prose article-copy">).*?(?=<aside class="article-checklist")~s',fn($m)=>$m[1].$copy,$html);
+        } elseif ($record['kind']!=='project' || str_contains($html,'service-'.$code.'"')) {
+            $old=h($record['body']);
+            $paragraphs=array_map('h',preg_split('/\R+/u',$row['body'],-1,PREG_SPLIT_NO_EMPTY));
+            if ($old!=='') {
+                $map['<p>'.$old.'</p>']='<p>'.implode('</p><p>',$paragraphs).'</p>';
+                $map[$old]=implode('<br>',$paragraphs);
+            }
+        }
+    }
+    // JSON blocks use their own encoding. Keep the original slugs and sample IDs.
+    $parts=preg_split('~(<script\b[^>]*>.*?</script>)~s',$html,-1,PREG_SPLIT_DELIM_CAPTURE);
+    foreach ($parts as $i=>$block) {
+        if ($i%2===0) {
+            $parts[$i]=strtr($block,$map);
+            continue;
+        }
+        if (!preg_match('~^(<script id="(design21-data|hgp-data)"[^>]*>)(.*)</script>$~s',$block,$match)) continue;
+        $data=json_decode($match[3],true,512,JSON_THROW_ON_ERROR);
+        if ($match[2]==='hgp-data') {
+            foreach ($data['samples'] as &$sample) {
+                if (isset($changes[$sample['code']])) $sample['name']=$changes[$sample['code']]['title'];
+            }
+        } else {
+            foreach ($data as &$record) {
+                $row=$changes[$record['code']]??null;
+                if (!$row) continue;
+                $record['title']=$row['title'];
+                $record['body']=$row['body'];
+            }
+        }
+        $parts[$i]=$match[1].json_encode($data,JSON_HEX_TAG|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR).'</script>';
+    }
+    return implode('',$parts);
+}
