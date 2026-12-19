@@ -51,6 +51,15 @@ try{
     echo "Menus, Maps, visibility, room, material, aliases and publishing schedule OK\n";
     $article=['kind'=>'article','code'=>'post12345678','url'=>'kien-thuc/post12345678/','title'=>'QA','body'=>"Một\nNội dung\nHai\nĐoạn khác",'photos'=>['ban-tra'],'videos'=>[]];
     confirmSync(str_contains(detailMarkup($article),'#muc-2'),'article toc');
+    $album=galleryMarkup([
+        'code'=>'qa','title'=>'QA','videos'=>[],
+        'photos'=>['cover','/media/a.webp','/media/b.webp','/media/c.webp'],
+        'roomLabels'=>['/media/a.webp'=>'Bếp & ăn','/media/c.webp'=>'Bếp & ăn']
+    ]);
+    confirmSync(substr_count($album,'<h3>Bếp &amp; ăn</h3>')===1
+        && substr_count($album,'data-photo=')===3
+        && strpos($album,'data-photo="3"')<strpos($album,'data-photo="2"')
+        && !str_contains($album,'data-photo="0"'),'grouped gallery and original photo indices');
     $schema=homeLayout(file_get_contents(SITE.'/index.html'));
     homeExtraFields($schema);
     $values=[];

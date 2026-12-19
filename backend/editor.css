@@ -4,7 +4,8 @@
 .editor .ed-button { padding:.4rem .65rem; margin:.25rem .25rem .25rem 0; min-height:36px; width:auto }
 .editor [data-gallery] .choice { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem }
 .editor [data-gallery] .choice label { flex:1 1 8rem; overflow-wrap:anywhere }
-.editor [data-gallery] .choice:has(input:not(:checked)) .ed-button { display:none }
+.editor [data-gallery] .choice:has(input[type=checkbox]:not(:checked)) :is(.ed-button,.album-room) { display:none }
+.editor [data-gallery] .choice .album-room {flex-basis:100%}
 .ed-dialog { width:min(44rem,92vw); max-height:86vh; padding:0; border:0; border-radius:12px; background:#fbf8f3; color:#342117 }
 .ed-dialog::backdrop { background:rgb(52 33 23 / 50%) }
 .ed-dialog > header { display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; padding:.75rem 1rem; background:#fbf8f3; border-bottom:1px solid #e9ddcf; z-index:1 }

@@ -41,8 +41,24 @@
   });
   if (original) refresh();
   const gallery = form.querySelector('[data-gallery]');
+  let dragging=null;
   gallery?.querySelectorAll('.choice').forEach(row => {
     const check = row.querySelector('input');
+    const grip=button(row,'⠿ Kéo để xếp',()=>check.focus());
+    grip.draggable=true;
+    grip.addEventListener('dragstart',e=>{
+      dragging=row;
+      e.dataTransfer.setData('text/plain',check.value);
+    });
+    grip.addEventListener('dragend',()=>{dragging=null});
+    row.addEventListener('dragover',e=>{if(dragging&&check.checked)e.preventDefault()});
+    row.addEventListener('drop',e=>{
+      if(!dragging||!check.checked||dragging===row)return;
+      e.preventDefault();
+      const rect=row.getBoundingClientRect();
+      if(e.clientY<rect.top+rect.height/2)row.before(dragging);else row.after(dragging);
+      dragging=null;
+    });
     moves(row, '.choice', () => {});
     check.addEventListener('change', () => {
       if (check.checked) {

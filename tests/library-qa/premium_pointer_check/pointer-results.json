@@ -1,0 +1,171 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "name": "fine pointer hover opens catalog",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "hover preview follows category",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "internal panel label preserves disclosure",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "Escape works after pointer leaves focus on padding",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "pointer leave closes service preview after grace period",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "More stays open across the gap",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "More closes after leaving the panel",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "scroll compacts header without moving main",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "footer room links expand with actual catalog filters",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "resize restores focus to the visible mobile menu",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "real emulated touch swipe changes Hero slide",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "rapid navigation keeps latest slide and at most one fade layer",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "reduced motion removes the fade layer",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "fine pointer hover opens catalog",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "hover preview follows category",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "internal panel label preserves disclosure",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "Escape works after pointer leaves focus on padding",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "pointer leave closes service preview after grace period",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "More stays open across the gap",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "More closes after leaving the panel",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "scroll compacts header without moving main",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "footer room links expand with actual catalog filters",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "resize restores focus to the visible mobile menu",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "fine pointer hover opens catalog",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "hover preview follows category",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "internal panel label preserves disclosure",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "Escape works after pointer leaves focus on padding",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "pointer leave closes service preview after grace period",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "More stays open across the gap",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "More closes after leaving the panel",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "scroll compacts header without moving main",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "footer room links expand with actual catalog filters",
+      "passed": true
+    },
+    {
+      "engine": "Firefox",
+      "name": "resize restores focus to the visible mobile menu",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "limits": "Touch drag uses Chrome DevTools emulation; no physical iOS swipe claim."
+}

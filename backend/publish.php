@@ -52,6 +52,7 @@ function publishContent(string $html,string $path,array $rows,array $settings,bo
         foreach($meta['gallery']??[] as $id) {
             if(!isset($media[$id])) continue;
             $source='/media/'.$media[$id]['filename'];
+            if(!empty($meta['fields']['editor']['rooms'][$id]))$r['roomLabels'][$source]=$meta['fields']['editor']['rooms'][$id];
             if($media[$id]['mime']==='video/mp4') $r['videos'][]=$source;
             elseif(!in_array($source,$r['photos'],true)) $r['photos'][]=$source;
         }
@@ -100,6 +101,15 @@ function publishContent(string $html,string $path,array $rows,array $settings,bo
     $html=syncInfo($html,$path,$changed);
     $html=syncServiceLinks($html,$published,$removed,$new);
     $html=syncMarkup($html,$path,$published,$removed,$new,$changed,$order,$current,$featured);
+    if(str_contains($html,'<video ')&&str_contains($html,'/media/')){
+        $posters=[];
+        foreach($media as $id=>$file){
+            if($file['mime']!=='video/mp4')continue;
+            $poster=json_decode($settings['library_'.$id]??'{}',true)['poster']??null;
+            if(isset($media[$poster]))$posters['/media/'.$file['filename']]='/media/'.$media[$poster]['filename'];
+        }
+        $html=preg_replace_callback('~<video [^>]*src="(/media/[^"]+)"[^>]*>~',fn($m)=>isset($posters[$m[1]])&&!str_contains($m[0],'poster=')?'<video poster="'.h($posters[$m[1]]).'" '.substr($m[0],7):$m[0],$html);
+    }
     if($current && is_file(__DIR__.'/editor.php')){
         require_once __DIR__.'/editor.php';
         if(function_exists('editorRender'))$html=editorRender($html,$published[$current['code']]);
@@ -115,12 +125,15 @@ function unavailableContent():array {
 }
 function galleryMarkup(array $r):string {
     $out='';
+    $groups=[];
     foreach($r['photos'] as $i=>$src){
         if(!$i || !str_starts_with($src,'/media/')) continue;
-        $out.='<button class="album-image" data-album="'.$r['code'].'" data-photo="'.$i.'"><img loading="lazy" alt="'.h($r['title']).'" src="'.h($src).'"></button>';
+        $room=$r['roomLabels'][$src]??'';
+        $groups[$room]=($groups[$room]??'').'<button class="album-image" data-album="'.$r['code'].'" data-photo="'.$i.'"><img loading="lazy" alt="'.h($r['title']).'" src="'.h($src).'"></button>';
     }
+    foreach($groups as $room=>$photos)$out.=($room!==''?'<h3>'.h((string)$room).'</h3>':'').'<div class="editorial-grid">'.$photos.'</div>';
     foreach($r['videos'] as $src) $out.='<video controls playsinline preload="metadata" width="100%" src="'.h($src).'"></video>';
-    return $out?'<section class="album"><h2>Hình ảnh và video</h2><div class="editorial-grid">'.$out.'</div></section>':'';
+    return $out?'<section class="album"><h2>Hình ảnh và video</h2>'.$out.'</section>':'';
 }
 function detailMarkup(array $r):string {
     $code=$r['code'];$title=h($r['title']);$kind=$r['kind'];
@@ -175,6 +188,7 @@ function syncMarkup(string $html,string $path,array $all,array $removed,array $n
     $root=$x->query('//main')->item(0);
     $drop=static function($node){if($node?->parentNode) $node->parentNode->removeChild($node);};
     foreach($removed as $code=>$r) {
+        foreach($x->query('//label[.//input[@value="'.$code.'"]]') as $choice)$drop($choice);
         foreach($x->query('//*[@data-code="'.$code.'"]') as $node) $drop($node);
         if(empty($r['url'])) continue;
         foreach($x->query('//a[@href]') as $link) {
@@ -186,6 +200,12 @@ function syncMarkup(string $html,string $path,array $all,array $removed,array $n
         foreach($x->query('//*[@data-save="'.($r['id']??$code).'" or @data-album="'.$code.'" or @value="'.$code.'"]') as $node) $drop($node);
     }
     $grid=null;
+    if($slug==='nhu-cau'){
+        $choices=$x->query('//*[@id="scope-form"]//input[@name="service"]/parent::label/parent::div')->item(0);
+        if(!$choices)$choices=$x->query('//*[@id="scope-form"]//*[contains(@class,"choice-grid")]')->item(2);
+        if($choices)foreach($new as $r)if($r['kind']==='service')
+            appendMarkup($choices,'<label class="choice"><input type="radio" name="service" value="'.h($r['code']).'"><span>'.h($r['title']).'</span></label>');
+    }
     if(in_array($slug,['mau-noi-that','dich-vu','kien-thuc','tim-kiem','da-luu'],true)){
         $grid=$x->query('//div[contains(@class,"editorial-grid")]')->item(0);
     }

@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 const EDITOR_FIELDS=[
     'product'=>['sku'=>'Mã sản phẩm','dimensions'=>'Kích thước','color'=>'Màu sắc','accessories'=>'Phụ kiện','style'=>'Phong cách','notes'=>'Lưu ý'],
-    'project'=>['location'=>'Địa điểm','area'=>'Diện tích','duration'=>'Thời gian thực hiện'],
+    'project'=>['location'=>'Địa điểm','building'=>'Loại công trình','area'=>'Diện tích','duration'=>'Thời gian thực hiện','style'=>'Phong cách','materials'=>'Vật liệu','scope'=>'Hạng mục thực hiện'],
     'service'=>['scope'=>'Phạm vi','process'=>'Quy trình','faq'=>'Câu hỏi thường gặp'],
-    'article'=>['category'=>'Danh mục']
+    'article'=>['category'=>'Danh mục','keywords'=>'Từ khóa']
 ];
 const EDITOR_RELATIONS=[
     'product'=>['product','Mẫu liên quan'],'project'=>['product','Mẫu nội thất sử dụng'],
@@ -74,6 +74,15 @@ function editorSave(array &$meta,string $kind,string $code,?int $cover):void {
         $extra['related']=$links;
     }
     if ($kind==='project') {
+        if(isset($_POST['rooms'])){
+            ensureAdmin(is_array($_POST['rooms']));
+            $extra['rooms']=[];
+            foreach($meta['gallery'] as $id){
+                $room=$_POST['rooms'][$id]??'';
+                ensureAdmin(is_string($room)&&mb_check_encoding($room,'UTF-8')&&mb_strlen($room)<=80,'Tên không gian tối đa 80 ký tự.');
+                if(trim($room)!=='')$extra['rooms'][$id]=trim($room);
+            }
+        }
         foreach (['before','after'] as $key) {
             if (!isset($_POST['ed_'.$key])) continue;
             ensureAdmin(is_string($_POST['ed_'.$key]));

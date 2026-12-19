@@ -10,6 +10,8 @@
 <h2><?=ADMIN_KINDS[$kind]?></h2>
 <small><?=$new?'Mã sẽ được tạo khi lưu.':h($item['code']).' · Phiên bản '.$item['revision']?></small>
 <label>Tiêu đề<input name="title" required maxlength="200" value="<?=formValue('title',$item['title'])?>"></label>
+<?php if($item['code']==='process'): ?><small>Mỗi bước gồm hai dòng, tên bước và nội dung. Hệ thống tự đánh số.</small>
+<?php elseif(in_array($kind,['policy','page'],true)&&$item['code']!=='materials'): ?><small>Dòng đầu là tiêu đề. Dùng ## ở đầu dòng để thêm tiêu đề phụ.</small><?php endif ?>
 <?php if ($kind==='article') editorArticleForm($meta,$media); ?>
 <label>Nội dung<textarea rows="12" name="body" <?=$mutable?'required':''?> maxlength="20000"><?=formValue('body',$item['body'])?></textarea></label>
 <?php if ($kind==='product'): ?><div class="pair">
@@ -53,7 +55,9 @@ if (array_diff($linked,array_column($media,'id'))): ?>
 <?php $media=editorGallery($media,$meta); ?>
 <fieldset data-gallery><legend>Bộ sưu tập</legend>
 <?php foreach ($media as $f): ?><div class="choice" data-url="/media/<?=rawurlencode($f['filename'])?>" data-type="<?=h($f['mime'])?>"><?php mediaPreview($f); ?>
-<label><input type="checkbox" name="gallery[]" value="<?=$f['id']?>" <?=in_array($f['id'],$error?(array)($_POST['gallery']??[]):($meta['gallery']??[]))?'checked':''?>>#<?=$f['id']?> <?=h($f['alt']?:$f['original_name'])?></label></div><?php endforeach ?></fieldset>
+<label><input type="checkbox" name="gallery[]" value="<?=$f['id']?>" <?=in_array($f['id'],$error?(array)($_POST['gallery']??[]):($meta['gallery']??[]))?'checked':''?>>#<?=$f['id']?> <?=h($f['alt']?:$f['original_name'])?></label>
+<?php if($kind==='project'&&$f['mime']!=='video/mp4'): ?><label class="album-room">Nhóm ảnh theo không gian<input maxlength="80" name="rooms[<?=$f['id']?>]" placeholder="Ví dụ Phòng khách" value="<?=h($meta['fields']['editor']['rooms'][$f['id']]??'')?>"></label><?php endif ?>
+</div><?php endforeach ?></fieldset>
 <?php else: ?><p>Chưa có tệp đang hiển thị.</p><?php endif ?>
 <a href="/admin/?page=media" target="_blank" rel="noopener">Mở thư viện ↗</a></section><?php endif ?></div></form>
 <?php elseif ($page==='contacts'): require __DIR__.'/crm-detail.php'; ?>
