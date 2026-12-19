@@ -4,7 +4,7 @@
 .scope-notes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
 .scope-notes h3 { font-size:23px; line-height:1.4; margin:10px 0 12px; }
 .scope-notes p { font-size:15px; line-height:1.85; color:var(--muted); margin:0; }
-.scope-notes .meta { font-size:11px; }
+.scope-notes .meta { font-size:var(--type-caption); }
 .related .grid-service:has(>article:nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .product-guides { margin-top:32px; padding-top:20px; border-top:1px solid var(--line-soft); max-width:75ch; }
 .product-guides>p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }

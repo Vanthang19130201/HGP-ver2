@@ -30,7 +30,7 @@
 .built-projects .project-title { grid-row:1; grid-column:1/-1; display:flex; align-items:baseline; justify-content:space-between; gap:8px; border-top:1px solid var(--line); padding:18px 0; }
 .built-projects .project-title span { font:500 13px var(--body-font); white-space:nowrap; color:var(--muted); }
 .built-projects .film-copy,.built-projects .source-project-copy { min-width:0; }
-.portfolio-caption .p-label { font:600 11px/1.6 var(--body-font); color:var(--muted); letter-spacing:.12em; margin:0 0 10px; }
+.portfolio-caption .p-label { font:600 var(--type-caption)/1.6 var(--body-font); color:var(--muted); letter-spacing:.075em; margin:0 0 10px; }
 .built-projects h2 { margin:0; font:400 clamp(21px,2.15vw,34px)/1.2 var(--heading-font); letter-spacing:-.025em; }
 .built-projects .film-copy>p:last-of-type,#nha-pho .source-project-copy>p:not(.meta,.p-label) { grid-row:4; grid-column:1/-1; padding-top:18px; font:400 15px/1.75 var(--body-font); color:var(--muted); max-width:60ch; margin:0; text-wrap:pretty; }
 .portfolio-actions { grid-area:5/1/6/3; }

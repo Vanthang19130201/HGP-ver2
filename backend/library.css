@@ -1,5 +1,15 @@
 .lib-summary{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin:20px 0}
+.lib-summary h2{line-height:1.35;text-wrap:balance}
 .lib-summary small{margin-left:auto}
+.lib-summary span,.lib small{font-variant-numeric:tabular-nums}
+.lib small{font-size:13px;line-height:1.55}
+.lib>p{font-size:15px;line-height:1.7;max-width:75ch;text-wrap:pretty}
+.lib .library strong{display:block;font-size:16px;font-weight:600;line-height:1.5;margin-top:4px}
+.lib summary,.lib button{line-height:1.5}
+@media(max-width:700px){
+  .lib-summary{display:grid;gap:4px}
+  .lib-summary small{margin-left:0}
+}
 .lib .library{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 .lib .panel{min-width:0;overflow-wrap:anywhere}
 .lib details{border-top:1px solid var(--line);margin:10px 0}
