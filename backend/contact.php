@@ -74,22 +74,38 @@ checkInput(post('consent')==='yes' && mb_check_encoding($_POST,'UTF-8')
     && mb_strlen($name)>=2 && mb_strlen($name)<=100 && !preg_match('/[\x00-\x1f]/',$name)
     && strlen(post('phone'))<=20 && preg_match('/^0[35789]\d{8}$/D',$phone)===1
     && mb_strlen($message)>=10 && mb_strlen($message)<=2000 && mb_strlen(post('note'))<=2000);
-$titles=query("SELECT code,title FROM new_content WHERE status='published'")->fetchAll(PDO::FETCH_KEY_PAIR);
+$titles=array_column(array_filter(query("SELECT code,title,status,metadata FROM new_content WHERE status='published'")->fetchAll(),'isReleased'),'title','code');
 checkInput($context==='' || (isset($titles[$context]) && preg_match('/^((item|project|s|post)\d+|source-house)$/D',$context)===1));
 [$category,$summary]=requestBrief($titles);
 $key=hash('sha256',post('key'));
 $values=[$name,$phone,$message,$summary,$category,$context];
+$plan=null;
+if(isset($_FILES['plan'])){
+    require_once __DIR__.'/admin-model.php';
+    require_once __DIR__.'/crm-documents.php';
+    $file=$_FILES['plan'];
+    checkInput($file['error']===UPLOAD_ERR_OK && is_uploaded_file($file['tmp_name']));
+    try{[$ext,$plan]=crmPrepareDocument($file['tmp_name']);}
+    catch(DomainException){fail(422,'Ảnh mặt bằng không hợp lệ.');}
+    checkInput($ext==='webp');
+}
 // Suppress an immediate resubmission from another tab in the same session.
 // Keep only a keyed digest here. The unique database key also covers later retries.
-$digest=hash_hmac('sha256',json_encode($values,JSON_THROW_ON_ERROR),$_SESSION['csrf']);
+$digest=hash_hmac('sha256',json_encode($values,JSON_THROW_ON_ERROR).($plan??''),$_SESSION['csrf']);
 $recent=array_filter($_SESSION['recentRequests']??[],fn($v)=>$v['at']>time()-90);
 if(isset($recent[$digest])) $key=$recent[$digest]['key'];
+db()->beginTransaction();
 try {
     query('INSERT INTO new_contacts(request_key,name,phone,message,brief,category,context_code) VALUES (?,?,?,?,?,?,?)',[$key,...$values]);
+    if($plan!==null)query('INSERT INTO new_contact_files(contact_id,image) VALUES(?,?)',[db()->lastInsertId(),$plan]);
+    db()->commit();
 } catch (PDOException $e) {
+    if(db()->inTransaction())db()->rollBack();
     if (($e->errorInfo[1]??0)!==1062) throw $e;
     $prior=query('SELECT name,phone,message,brief,category,context_code FROM new_contacts WHERE request_key=?',[$key])->fetch(PDO::FETCH_NUM);
     if ($prior!==$values) fail(409);
+    $stored=query('SELECT f.image FROM new_contact_files f JOIN new_contacts c ON c.id=f.contact_id WHERE c.request_key=?',[$key])->fetchColumn();
+    if(($stored===false?null:$stored)!==$plan)fail(409);
 }
 $recent[$digest]=['at'=>time(),'key'=>$key];
 $_SESSION['recentRequests']=$recent;

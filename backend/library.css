@@ -1,0 +1,13 @@
+.lib-summary{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin:20px 0}
+.lib-summary small{margin-left:auto}
+.lib .library{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.lib .panel{min-width:0;overflow-wrap:anywhere}
+.lib details{border-top:1px solid var(--line);margin:10px 0}
+.lib summary{padding:12px 0;cursor:pointer;font-weight:600}
+.lib fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;margin:0 0 12px}
+.lib canvas{display:block;width:100%;margin-bottom:12px}
+.lib button{margin-top:6px;max-width:100%}
+.lib button:disabled{opacity:.55;cursor:default}
+.lib .badge{white-space:normal}
+.lib ul{padding-left:20px}
+.lib img,.lib video{margin-bottom:0}

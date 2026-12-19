@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/appearance.php';
 const LIST_PATHS=['product'=>'mau-noi-that','article'=>'kien-thuc','service'=>'dich-vu','project'=>'du-an'];
 function storefront(string $path,string $html,bool $dynamic):string {
     $html=customerPage($html);
@@ -10,6 +11,7 @@ function storefront(string $path,string $html,bool $dynamic):string {
         if(!empty($settings[$key]) && $company[$key]!==$settings[$key]) $replace[h($company[$key])]=h($settings[$key]);
     }
     if(isset($replace[$company['phone']])) $replace['0373 837 537']=h($settings['phone']);
+    if(!empty($settings['address']))$replace[urlencode($company['address'])]=urlencode($settings['address']);
     if(($settings['brand']??'')!=='Hoàng Gia Phát' && !empty($settings['brand'])) $replace['Hoàng Gia Phát']=h($settings['brand']);
     if($replace) $html=preg_replace_callback('~<script\b[^>]*>.*?</script>(*SKIP)(*F)|[^<]+~s',fn($m)=>strtr($m[0],$replace),$html);
     $rows=query('SELECT * FROM new_content ORDER BY sort_order,code')->fetchAll();
@@ -25,5 +27,9 @@ function storefront(string $path,string $html,bool $dynamic):string {
         require_once __DIR__.'/home.php';
         $html=homeRender($html,$settings['home_title']??'');
     }
-    return $html;
+    if($path==='/du-an/' && !empty($settings['home_v1'])){
+        require_once __DIR__.'/home.php';
+        $html=syncFilms($html);
+    }
+    return applyAppearance(aliasMarkup($html,$rows),$settings);
 }

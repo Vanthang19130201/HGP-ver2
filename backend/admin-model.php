@@ -71,10 +71,19 @@ function adminContent(string $kind,string $code,string $action):array {
     if (in_array($action,['trash','restore','hidden','published','draft'],true)) {
         ensureAdmin($editable && $old && (($old['status']==='trash')===($action==='restore')));
         $status=$action==='restore'?'draft':$action;
+        if($status==='published' && isset(PUBLIC_SECTIONS[$kind])){
+            $info=json_decode($old['metadata'],true);
+            ensureAdmin($old['cover_id']||!empty($info['photos'][0])||!empty($info['original_cover']),'Hãy chọn ảnh bìa trước khi xuất bản.');
+        }
         query('UPDATE new_content SET status=?,revision=revision+1 WHERE code=?',[$status,$code]);
         return [$code,$link.'&status='.$status];
     }
     ensureAdmin($action==='edit' && ($old['status']??'')!=='trash');
+    require_once __DIR__.'/editor.php';
+    if (post('duplicate')==='1') {
+        ensureAdmin($editable && (bool)$old);
+        return editorDuplicate($old,$link);
+    }
     $title=adminText('title',200,true);
     $body=adminText('body',20000,$editable);
     if (!$editable) {
@@ -106,7 +115,12 @@ function adminContent(string $kind,string $code,string $action):array {
     if (!$cover && !empty($old['cover_id']) && in_array((int)$old['cover_id'],$hidden,true) && !post('clear_hidden')) $cover=$old['cover_id'];
     $keep=post('clear_hidden')?[]:array_intersect($meta['gallery']??[],$hidden);
     $meta['gallery']=array_merge(mediaRefs(adminList('gallery')),array_values($keep));
+    editorSave($meta,$kind,$code,$cover);
+    publicationFields($meta,$kind,$code);
     $state=listed('status',array_diff_key(STATES,['trash'=>1]));
+    if($state==='published' && isset(PUBLIC_SECTIONS[$kind])){
+        ensureAdmin($cover||!empty($meta['photos'][0])||!empty($meta['original_cover']),'Hãy chọn ảnh bìa trước khi xuất bản.');
+    }
     $values=[$title,$body,json_encode($meta,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR),$state,adminNumber('sort_order',-999999,999999),$cover,adminText('seo_title',200),adminText('seo_description',320)];
     if ($old) {
         query('UPDATE new_content SET title=?,body=?,metadata=?,status=?,sort_order=?,cover_id=?,seo_title=?,seo_description=?,revision=revision+1 WHERE code=?',[...$values,$code]);
@@ -119,6 +133,8 @@ function adminContent(string $kind,string $code,string $action):array {
     return [$code,$link.'&code='.$code];
 }
 function adminContact(int $id,string $category,int $admin):array {
+    require_once __DIR__.'/crm-records.php';
+    require_once __DIR__.'/crm-documents.php';
     $current=query('SELECT * FROM new_contacts WHERE id=? AND category=? FOR UPDATE',[$id,$category])->fetch();
     ensureAdmin($current && hash_equals(contactStamp($current),post('previous')),'Yêu cầu đã thay đổi. Vui lòng tải lại.');
     $status=listed('status',STATUS+array_intersect_key(LEGACY_STATUS,[$current['status']=>true]));
@@ -134,13 +150,17 @@ function adminContact(int $id,string $category,int $admin):array {
         ensureAdmin($time && $time->format('Y-m-d\TH:i')===$date && $time->format('Y')>=1000,'Kiểm tra ngày và giờ hẹn.');
         $date=$time->format('Y-m-d H:i:s');
     }
+    $events=crmChanges($current,$status,$assigned,$date?:null);
+    $document=crmUpload();
     query('UPDATE new_contacts SET status=?,assigned_to=?,appointment_at=? WHERE id=?',[$status,$assigned,$date?:null,$id]);
+    foreach ($events as $event) crmNote($id,$admin,$event);
     if ($status!==$current['status']) {
         $labels=STATUS+LEGACY_STATUS;
         $event='Đổi trạng thái · '.($labels[$current['status']]??'Chưa rõ').' → '.$labels[$status];
         query('INSERT INTO new_notes(contact_id,admin_id,body) VALUES (?,?,?)',[$id,$admin,$event]);
     }
-    if ($note!=='') query('INSERT INTO new_notes(contact_id,admin_id,body) VALUES (?,?,?)',[$id,$admin,$note]);
+    if ($note!=='') crmNote($id,$admin,str_starts_with(strtolower($note),CRM_PREFIX)?'Ghi chú · '.$note:$note);
+    if ($document) crmStoreDocument($id,$admin,$document);
     return [(string)$id,'/admin/?page=contacts&category='.$category.'&id='.$id];
 }
 function contactStamp(array $row):string {

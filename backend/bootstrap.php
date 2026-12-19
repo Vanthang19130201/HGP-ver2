@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/publication.php';
 const ROOT_DIR=__DIR__.'/..';
 const PRIVATE_DIR=ROOT_DIR.'/.browser-check/';
 const SITE=ROOT_DIR.'/site';

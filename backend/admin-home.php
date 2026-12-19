@@ -21,7 +21,8 @@ function adminHomeSave(string $action):array {
     $revision=adminNumber('revision');
     if ($action==='home_publish') ensureAdmin(post('confirmed')==='yes','Cần xác nhận trước khi xuất bản.');
     [$order,$enabled,$fields]=in_array($action,['home_draft','home_publish'],true)?adminHomeInput():[[],[],[]];
-    homeSave($action,$revision,$order,$enabled,$fields);
+    $restore=$action==='home_restore' && post('restore_version')!==''?adminNumber('restore_version'):null;
+    homeSave($action,$revision,$order,$enabled,$fields,$restore);
     return ['homepage','/admin/?page=homepage'];
 }
 function adminHomeRefill(array &$editor):void {

@@ -7,6 +7,9 @@ $pdo = new PDO('mysql:host=127.0.0.1;port=33317;dbname=hgp_local;charset=utf8mb4
     'root',trim(file_get_contents(PRIVATE_DIR.'.env.root')));
 if ($pdo->query('SELECT DATABASE()')->fetchColumn()!=='hgp_local') throw new RuntimeException();
 $ddl = [
+    "CREATE TABLE IF NOT EXISTS new_contact_files (contact_id BIGINT UNSIGNED PRIMARY KEY,
+      image MEDIUMBLOB NOT NULL, FOREIGN KEY(contact_id) REFERENCES new_contacts(id) ON DELETE CASCADE) ENGINE=InnoDB",
+    "GRANT SELECT,INSERT ON hgp_local.new_contact_files TO 'hgp_app'@'localhost'",
     "ALTER TABLE new_admins ADD COLUMN IF NOT EXISTS display_name VARCHAR(100) NOT NULL DEFAULT '',
       ADD COLUMN IF NOT EXISTS session_version INT NOT NULL DEFAULT 1",
     "ALTER TABLE new_contacts ADD COLUMN IF NOT EXISTS assigned_to INT NULL,

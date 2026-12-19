@@ -169,6 +169,7 @@
   function contactText() { return `Họ tên: ${contact.name.trim()}\nĐiện thoại: ${contact.phone.trim()}\nNội dung: ${contact.message.trim()}\n\n${summaryString()}`; }
   const localContact=document.documentElement.hasAttribute('data-local-contact');
   let sending=false, requestKey='', sentKey='', lastPayload='';
+  let lastPlan=null;
   function contactPayload() {
     const samples=saved();
     return new URLSearchParams({...contact,context:contextCode,note,
@@ -177,7 +178,13 @@
   async function sendContact(form) {
     if(sending)return;
     const payload=contactPayload();
-    if(payload!==lastPayload){
+    const planInput=$('#contact-plan',form),plan=planInput?.files[0]||null;
+    if(plan&&(plan.size>4194304 || !['image/jpeg','image/png','image/webp'].includes(plan.type))){
+      planInput.closest('details').open=true;
+      return error(form,'Chọn ảnh JPG, PNG hoặc WebP tối đa 4 MB.',planInput);
+    }
+    if(payload!==lastPayload||plan!==lastPlan){
+      lastPlan=plan;
       requestKey=crypto.randomUUID().replaceAll('-','');
       lastPayload=payload;
     }
@@ -189,13 +196,20 @@
       const options={cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)};
       const token=await fetch(endpoint,options);
       if(!token.ok)throw Error();
-      const body=new URLSearchParams(payload);
+      let body=new URLSearchParams(payload);
+      if(plan){
+        const multi=new FormData();
+        body.forEach((v,k)=>multi.set(k,v));
+        multi.set('plan',plan,'plan');
+        body=multi;
+      }
       body.set('key',requestKey);body.set('consent','yes');body.set('csrf',(await token.json()).csrf);
       const result=await fetch(endpoint,{...options,method:'POST',body});
       if(result.status===429)warning='Vui lòng thử lại sau 5 phút.';
       if(result.status===422)warning='Kiểm tra thông tin và các lựa chọn trong bản tóm tắt.';
       if(!result.ok || (await result.json()).saved!==true)throw Error();
       sentKey=requestKey;
+      lastPlan=null;
       if(form.isConnected && contactStep==='edit' && payload===contactPayload())renderContact('prepared');
     } catch {
       if(form.isConnected)error(form,warning,$('[name="consent"]',form));
@@ -488,7 +502,7 @@
     if(page==='contact'&&/\/tu-van\/(?:gui\/)?$/.test(path)){remember();mount();return;}
     navigate(location.href,false);
   });
-  addEventListener('pagehide',()=>{lastPayload=sentKey=requestKey='';contact={name:'',phone:'',message:''};note='';$('#contact-form')?.reset();if($('.contact-preview'))$('.contact-preview').textContent='';if($('#brief-note'))$('#brief-note').value='';});
+  addEventListener('pagehide',()=>{lastPlan=null;lastPayload=sentKey=requestKey='';contact={name:'',phone:'',message:''};note='';$('#contact-form')?.reset();if($('.contact-preview'))$('.contact-preview').textContent='';if($('#brief-note'))$('#brief-note').value='';});
   addEventListener('pageshow',e=>{if(e.persisted)mount();});
   addEventListener('storage',e=>{if(e.key===recentKey||e.key===null){readRecent();renderRecent(by.get($('.detail-photo')?.dataset.album)?.id);}});
   mount();

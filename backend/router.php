@@ -6,7 +6,7 @@ set_exception_handler(function(Throwable $e){
     fail(500,'Không thể xử lý yêu cầu. Vui lòng thử lại.');
 });
 header('X-Content-Type-Options: nosniff');
-header('X-Frame-Options: DENY');
+header('X-Frame-Options: '.(($_GET['home_preview']??'')==='1' && in_array(explode('?',$_SERVER['REQUEST_URI'])[0],['/','/index.html'],true)?'SAMEORIGIN':'DENY'));
 header('Referrer-Policy: same-origin');
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
@@ -19,10 +19,17 @@ if (!preg_match('~^/(?:[a-zA-Z0-9_-]+/)*(?:[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*)?
 $method=$_SERVER['REQUEST_METHOD'];
 if ($method==='POST') {
     if (($_SERVER['HTTP_ORIGIN']??'http://'.$host)!=='http://'.$host) fail(403);
-    $limit=in_array($path,['/admin/','/admin'],true)?35*1024*1024:150000;
+    $limit=in_array($path,['/admin/','/admin'],true)?35*1024*1024:($path==='/api/contact'?4500000:150000);
     if (($_SERVER['CONTENT_LENGTH']??0)>$limit) fail(413);
 } elseif (!in_array($method,['GET','HEAD'],true)) fail(405);
 require_once __DIR__.'/content.php';
+if(preg_match('~^/admin/(editor|library|homeplus|crm|settings)\.(css|js)$~D',$path,$asset)){
+    $file=__DIR__.'/'.$asset[1].'.'.$asset[2];
+    if(!is_file($file))fail(404);
+    header('Content-Type: '.($asset[2]==='css'?'text/css':'text/javascript').'; charset=utf-8');
+    readfile($file);
+    return;
+}
 if ($path==='/admin/admin.js' && is_file(__DIR__.'/admin.js')) {
     header('Content-Type: text/javascript; charset=utf-8');
     readfile(__DIR__.'/admin.js');
@@ -45,6 +52,7 @@ if ($path==='/api/contact') {
     return;
 }
 if ($method==='POST') fail(405);
+servePublication($path);
 $media=str_starts_with($path,'/media/');
 if ($media) {
     $name=substr($path,7);

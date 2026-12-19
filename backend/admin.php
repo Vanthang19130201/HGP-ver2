@@ -4,6 +4,7 @@ require_once __DIR__.'/admin-model.php';
 require_once __DIR__.'/admin-operations.php';
 require_once __DIR__.'/admin-home.php';
 require_once __DIR__.'/admin-contacts.php';
+require_once __DIR__.'/snapshots.php';
 function csrf():string {
     return '<input type="hidden" name="csrf" value="'.h($_SESSION['csrf']).'">';
 }
@@ -49,6 +50,9 @@ $salesOnly=$user['role']==='sales';
 $contactScope=$salesOnly?'assigned_to='.(int)$user['id']:'1=1';
 $page=adminParam('page','home');
 if (!isset($pages[$page])) fail(403);
+if($user['role']==='owner' && $method==='GET' && PHP_SAPI!=='cli' && !isset($_GET['crm'])){
+    try{snapshotCreate(true);}catch(Throwable){$error='Không thể tạo bản sao nội dung hằng ngày. Kiểm tra thư mục backups.';}
+}
 $title=$pages[$page];
 if ($method==='POST' && $action==='logout') {
     logAction('logout','admin');
@@ -71,7 +75,7 @@ if ($method==='POST' && $action!=='search' && !$export) {
     $allowed=match($page){
         'homepage'=>['home_draft','home_publish','home_restore','home_reset'],
         'contacts'=>['follow'],'content'=>['edit','hidden','published','draft','trash','restore'],
-        'media'=>['media','upload'],'accounts'=>['account'],'settings'=>['settings'],'password'=>['password'],default=>[]
+        'media'=>['media','upload'],'accounts'=>['account'],'settings'=>['settings','snapshot','restore_record'],'password'=>['password'],default=>[]
     };
     if (!in_array($action,$allowed,true)) fail(405);
     if ($action==='password') limitAttempts('change-password',8);
@@ -90,8 +94,8 @@ if ($method==='POST' && $action!=='search' && !$export) {
             'contacts'=>adminContact($id,$category,$user['id']),
             'accounts'=>adminAccount($id,$user['id']),
             'password'=>adminChangePassword($user['id']),
-            'settings'=>adminSettings(),
-            'media'=>$action==='upload'?adminUpload($created):adminMedia()
+            'settings'=>$action==='settings'?adminSettings():snapshotAction(),
+            'media'=>$action==='upload'?adminUpload($created):adminMedia($created)
         };
         logAction($action==='edit' && $code===''?'create':$action,$target);
         db()->commit();
@@ -149,19 +153,49 @@ if ($page==='home') {
     if ($error && empty($conflict)) adminHomeRefill($editor);
     $library=query("SELECT id,filename,alt,original_name,mime FROM new_media WHERE hidden=0 AND filename NOT LIKE 'tn-%' ORDER BY id DESC")->fetchAll();
 } elseif ($page==='contacts') {
+    if ($method==='GET' && adminParam('crm')==='pulse' && ($_SERVER['HTTP_ACCEPT']??'')==='application/json') {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: private, no-store');
+        $ids=$_GET['rows']??'';
+        echo json_encode(crmPulse($contactScope,$newCount,is_string($ids)?substr($ids,0,420):''),JSON_THROW_ON_ERROR);
+        return;
+    }
     $baseLink.='&category='.$category;
     if ($id) {
         $item=query("SELECT c.*,t.title FROM new_contacts c LEFT JOIN new_content t ON c.context_code=t.code WHERE $contactScope AND c.id=? AND c.category=?",[$id,$category])->fetch();
         if (!$item) fail(404);
         $title=CATEGORIES[$category].' #'.$id;
+        $hasPlan=(bool)query('SELECT 1 FROM new_contact_files WHERE contact_id=?',[$id])->fetchColumn();
+        if($method==='GET' && isset($_GET['plan'])){
+            if(!$hasPlan)fail(404);
+            header('Content-Type: image/webp');
+            header('Content-Disposition: attachment; filename="mat-bang-'.$id.'.webp"');
+            echo query('SELECT image FROM new_contact_files WHERE contact_id=?',[$id])->fetchColumn();
+            exit;
+        }
+        if ($method==='GET' && isset($_GET['document'])) crmDownload($id,(int)adminParam('document'),$contactScope);
         $related=contactRelated($item,$contactScope);
-        $pictures=contactPictures([$item['context_code']]);
-        $notes=query('SELECT body,created_at,admin_id FROM new_notes WHERE contact_id=? ORDER BY id DESC',[$id])->fetchAll();
+        $pictures=contactPictures([$item['context_code'],...array_column($related,'context_code')]);
+        $notes=crmHistory($id);
+        $crm=crmState($id);
+        $profile=crmProfile([$item,...$related]);
     } else {
         $filters=['status'=>['Trạng thái',STATUS],'assigned'=>['Phụ trách',[0=>'Chưa phân công']+$staff],'schedule'=>['Lịch hẹn',['today'=>'Hôm nay','next'=>'Sắp tới','late'=>'Quá hạn','past'=>'Đã qua','none'=>'Chưa hẹn']],
             'group'=>['Từng yêu cầu',['phone'=>'Nhóm theo số điện thoại']]];
         if ($salesOnly) unset($filters['assigned']);
-        [$where,$args]=contactWhere($contactScope,$category,$like);
+        $filters+=['priority'=>['Mức ưu tiên',CRM_PRIORITY],'loss_reason'=>['Lý do không chốt',CRM_LOSS],
+            'date_field'=>['Ngày nhận',['appointment'=>'Ngày hẹn']]];
+        foreach (['date_from'=>'Từ ngày','date_to'=>'Đến ngày'] as $key=>$label) {
+            $value=post($key);
+            $filters[$key]=[$label,preg_match('/^\d{4}-\d{2}-\d{2}$/D',$value)?[$value=>$value]:[]];
+        }
+        try {
+            [$where,$args]=contactWhere($contactScope,$category,$like);
+        } catch (DomainException $invalid) {
+            $error=$invalid->getMessage();
+            $where=['1=0'];$args=[];$export=false;
+            http_response_code(422);
+        }
         if ($export) adminContactsCsv($where,$args,$category,$staff);
         $rows=contactRows($where,$args,$category,post('group')==='phone',$offset);
         $pictures=contactPictures(array_column($rows,'context_code'));
@@ -198,10 +232,9 @@ if ($page==='home') {
     } else $rows=query("SELECT id,username,display_name,role,enabled FROM new_admins WHERE CONCAT_WS(' ',username,display_name) LIKE ? ESCAPE '!' ORDER BY id LIMIT 21 OFFSET $offset",[$like])->fetchAll();
 } elseif ($page==='media') {
     $hidden=adminParam('hidden')==='1';
-    $baseLink.='&hidden='.(int)$hidden;
-    $filters=['type'=>['Loại tệp',['image'=>'Hình ảnh','video'=>'Video']]];
-    $type=match(post('type')){'image'=>'image/%','video'=>'video/%',default=>'%'};
-    $rows=query("SELECT * FROM new_media WHERE hidden=? AND filename NOT LIKE 'tn-%' AND mime LIKE ? AND CONCAT_WS(' ',original_name,alt) LIKE ? ESCAPE '!' ORDER BY id DESC LIMIT 21 OFFSET $offset",[(int)$hidden,$type,$like])->fetchAll();
+    $originals=!$hidden && adminParam('originals')==='1';
+    $baseLink.=$originals?'&originals=1':'&hidden='.(int)$hidden;
+    require __DIR__.'/library-list.php';
 } elseif ($page==='settings') {
     $settings=query('SELECT setting_key,setting_value FROM new_settings')->fetchAll(PDO::FETCH_KEY_PAIR);
     $products=query("SELECT code,title FROM new_content WHERE kind='product' AND status='published' ORDER BY sort_order,code")->fetchAll(PDO::FETCH_KEY_PAIR);

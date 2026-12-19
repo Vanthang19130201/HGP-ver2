@@ -48,6 +48,8 @@ function adminAccount(int $id,int $actor):array {
     return [(string)$id,$link];
 }
 function adminSettings():array {
+    require_once __DIR__.'/appearance.php';
+    saveAppearance();
     $values=[];
     foreach (SETTINGS_LABELS as $key=>$label) {
         $value=adminText($key,match($key){'seo_description'=>320,'facebook','zalo','address'=>500,default=>200},in_array($key,['brand','phone','address','email'],true));
@@ -67,6 +69,7 @@ function adminSettings():array {
     foreach ($values as $key=>$value) query('INSERT INTO new_settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)',[$key,$value]);
     return ['website','/admin/?page=settings'];
 }
+require_once __DIR__.'/library.php';
 function inspectMedia(string $file):array {
     $types=['image/jpeg'=>'jpg','image/png'=>'png','image/webp'=>'webp','video/mp4'=>'mp4'];
     $size=filesize($file);
@@ -95,7 +98,7 @@ function inspectMedia(string $file):array {
     }
     return [$mime,$types[$mime],$size];
 }
-function adminWebp(string $source,string $mime,string $name,array &$created):array {
+function adminWebp(string $source,string $mime,string $name,array &$created,?array $crop=null):array {
     [$width,$height]=getimagesize($source);
     $budget=ini_parse_quantity(ini_get('memory_limit'));
     $scale=min(1,2400/max($width,$height));
@@ -108,6 +111,7 @@ function adminWebp(string $source,string $mime,string $name,array &$created):arr
         default=>false
     };
     ensureAdmin($image!==false,'Không giải mã được ảnh. Hãy chọn ảnh tĩnh khác.');
+    [$x,$y,$width,$height]=$crop??[0,0,$width,$height];
     $files=[];
     foreach ([[$name,2400,86],['tn-'.$name,400,76]] as [$filename,$max,$quality]) {
         $ratio=min(1,$max/max($width,$height));
@@ -116,7 +120,7 @@ function adminWebp(string $source,string $mime,string $name,array &$created):arr
         $out=imagecreatetruecolor($w,$h);
         imagealphablending($out,false);
         imagesavealpha($out,true);
-        imagecopyresampled($out,$image,0,0,0,0,$w,$h,$width,$height);
+        imagecopyresampled($out,$image,0,0,$x,$y,$w,$h,$width,$height);
         $path=MEDIA_DIR.$filename;
         $stream=fopen($path,'xb');
         ensureAdmin((bool)$stream,'Không thể tạo ảnh.');
@@ -140,6 +144,7 @@ function adminUpload(array &$created):array {
         $file=$batch?array_map(fn($v)=>$v[$i]??null,$upload):$upload;
         ensureAdmin(($file['error']??null)===UPLOAD_ERR_OK && is_uploaded_file($file['tmp_name']),'Chọn tệp hợp lệ, tối đa 32 MB.');
         [$mime,$ext,$bytes]=inspectMedia($file['tmp_name']);
+        $digest=hash_file('sha256',$file['tmp_name']);
         $total+=$bytes;
         ensureAdmin($total<=33554432,'Tổng dung lượng tối đa là 32 MB.');
         $name=bin2hex(random_bytes(20));
@@ -158,22 +163,10 @@ function adminUpload(array &$created):array {
             query('INSERT INTO new_media(filename,original_name,mime,bytes,alt) VALUES(?,?,?,?,?)',[$filename,$original,$mime,$size,$alt]);
             if ($filename===$name) $ids[]=db()->lastInsertId();
         }
+        libraryStore((int)end($ids),['digest'=>$digest,'group'=>adminText('group',60)]);
     }
     return [count($ids)===1?$ids[0]:'batch-'.count($ids),'/admin/?page=media'];
 }
-function adminMedia():array {
-    require_once __DIR__.'/home.php';
-    $id=adminNumber('media_id',1);
-    $hidden=adminNumber('hidden',0,1);
-    // Serialize with homeSave before checking draft/live/previous references.
-    if ($hidden) homeState(true);
-    $filename=query("SELECT filename FROM new_media WHERE id=? AND filename NOT LIKE 'tn-%' FOR UPDATE",[$id])->fetchColumn();
-    ensureAdmin((bool)$filename);
-    if ($hidden) {
-        ensureAdmin(!homeMediaUsed($id),'Tệp đang dùng ở trang chủ, bản nháp hoặc bản trước. Hãy thay tệp trước khi ẩn.');
-        $used=query("SELECT code FROM new_content WHERE cover_id=? OR JSON_CONTAINS(metadata,?, '$.gallery') OR JSON_CONTAINS(metadata,?, '$.gallery') LIMIT 1 FOR UPDATE",[$id,(string)$id,json_encode((string)$id)])->fetchColumn();
-        ensureAdmin(!$used,'Tệp đang dùng trong nội dung '.$used.'. Hãy gỡ liên kết trước khi ẩn.');
-    }
-    query('UPDATE new_media SET hidden=?,alt=? WHERE filename IN (?,?)',[$hidden,adminText('alt',200),$filename,'tn-'.$filename]);
-    return [(string)$id,'/admin/?page=media'.($hidden?'&hidden=1':'')];
+function adminMedia(array &$created=[]):array {
+    return libraryChange($created);
 }

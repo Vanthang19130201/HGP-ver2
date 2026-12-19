@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/crm-records.php';
+require_once __DIR__.'/crm-documents.php';
 
 const CONTACT_TABS=['all'=>'Tất cả','consult'=>'Tư vấn','estimate'=>'Dự toán','appointments'=>'Lịch hẹn','care'=>'Cần chăm sóc'];
 const CONTACT_OPEN="status IN ('new','contacted','working','quoted')";
@@ -36,6 +38,17 @@ function contactWhere(string $scope,string $tab,string $like):array {
         $args[]=$like;
     }
     if (isset(STATUS[post('status')])) {$where[]='status=?';$args[]=post('status');}
+    $from=crmDate('date_from');
+    $to=crmDate('date_to');
+    ensureAdmin(!$from || !$to || $from<=$to,'Ngày bắt đầu phải trước hoặc trùng ngày kết thúc.');
+    $column=post('date_field')==='appointment'?'appointment_at':'created_at';
+    if ($from!=='') {$where[]="$column>=?";$args[]=$from.' 00:00:00';}
+    if ($to!=='') {$where[]="$column<=?";$args[]=$to.' 23:59:59';}
+    if (isset(CRM_PRIORITY[post('priority')])) {$where[]=crmPrioritySql().'=?';$args[]=post('priority');}
+    if (isset(CRM_LOSS[post('loss_reason')])) {
+        $where[]="status='lost' AND JSON_UNQUOTE(JSON_EXTRACT(".CRM_META_SQL.",'$.reason'))=?";
+        $args[]=post('loss_reason');
+    }
     if (ctype_digit(post('assigned'))) {$where[]='COALESCE(assigned_to,0)=?';$args[]=post('assigned');}
     $where[]=match(post('schedule')){
         'today'=>'DATE(appointment_at)=CURRENT_DATE','next'=>'appointment_at>=NOW()',
@@ -58,7 +71,7 @@ function contactRows(array $where,array $args,string $tab,bool $group,int $offse
 }
 function contactRelated(array $item,string $scope):array {
     if (!preg_match('/^(?:0|\+84)([35789]\d{8})$/D',$item['phone'],$m)) return [];
-    return query("SELECT id,category,created_at,status FROM new_contacts
+    return query("SELECT id,category,created_at,status,appointment_at,assigned_to,context_code FROM new_contacts
         WHERE $scope AND phone IN (?,?) AND id<>? ORDER BY id DESC",['0'.$m[1],'+84'.$m[1],$item['id']])->fetchAll();
 }
 function contactPictures(array $codes):array {

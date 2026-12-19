@@ -47,15 +47,18 @@ async function main(){
    await p.click('[data-contact-next]');
    await p.waitForSelector('[data-error]:not(:empty)');
    await p.check('[name=consent]');
+   if(kind==='estimate')await p.setInputFiles('#contact-plan','site/assets/images/design21/ban-tra.webp');
    if(kind==='consult')await p.screenshot({path:out+'/form.png'});
    phase=kind+' delivery';
    const [r]=await Promise.all([p.waitForResponse(r=>r.request().method()==='POST'&&r.url()===base+'/api/contact'),p.getByRole('button',{name:'Gửi yêu cầu tư vấn'}).click()]);
    assert.equal(r.status(),200);await p.waitForSelector('[data-contact-prepared]:visible');
    assert.ok(await p.evaluate(m=>![location.href,JSON.stringify(localStorage),JSON.stringify(sessionStorage)].join('').includes(m),marker));
-   const data=Object.fromEntries(new URLSearchParams(r.request().postData()));
-   const post=form=>p.request.post(base+'/api/contact',{headers:{Origin:base},form});
-   assert.equal((await post(data)).status(),200);
-   assert.equal((await post({...data,key:require('node:crypto').randomBytes(16).toString('hex')})).status(),200);
+   if(kind==='consult'){
+    const data=Object.fromEntries(new URLSearchParams(r.request().postData()));
+    const post=form=>p.request.post(base+'/api/contact',{headers:{Origin:base},form});
+    assert.equal((await post(data)).status(),200);
+    assert.equal((await post({...data,key:require('node:crypto').randomBytes(16).toString('hex')})).status(),200);
+   }
    const rows=query('read');
    assert.equal(rows.length,kind==='consult'?1:2);
    const row=rows.find(t=>t.category===kind);
@@ -69,12 +72,18 @@ async function main(){
    const body=await admin.innerText('main');
    assert.ok(body.includes(marker)&&body.includes('Chiều thứ Bảy'));
    assert.ok(await admin.locator('main img').count());
+   if(kind==='estimate'){
+    const link=await admin.locator('a[href*="plan=1"]').getAttribute('href');
+    assert.equal((await admin.request.get(base+link)).headers()['content-type'],'image/webp');
+    assert.notEqual((await p.request.get(base+link)).headers()['content-type'],'image/webp');
+   }
    await admin.selectOption('[name=assigned_to]',{index:1});
    await admin.fill('[name=appointment_at]','2030-05-12T15:30');
    await admin.fill('[name=note]','Lịch thử nội bộ');
    for(const status of (kind==='consult'?['contacted','working','quoted','won']:['lost'])){
     phase=kind+' '+status;
     await admin.selectOption('select[name=status]',status);
+    if(status==='lost')await admin.selectOption('[name=loss_reason]',{index:1});
     await Promise.all([admin.waitForNavigation(),admin.click('[value=follow]')]);
     assert.equal(await admin.inputValue('select[name=status]'),status);
     assert.ok((await admin.innerText('main')).includes('Lịch thử nội bộ'));

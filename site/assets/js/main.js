@@ -292,6 +292,10 @@
     if (!root || !image) return;
     if(root.dataset.carouselBound)return;root.dataset.carouselBound='true';
     const slides = data.heroSlides;
+    if(!slides?.length)return;
+    const slideCount=i=>[i+1,slides.length].map(n=>String(n).padStart(2,'0')).join(' / ');
+    count.textContent=slideCount(0);
+    if(slides.length===1){const controls=$('.carousel-controls',root);if(controls)controls.hidden=true;return;}
     const slideURL=src=>new URL(src.startsWith('/media/')?src:'assets/images/'+src,document.baseURI).href;
     let index = 0, shown = 0, version = 0, touch;
     const cache = new Map();
@@ -316,7 +320,7 @@
         image.src = slideURL(slides[wanted].image); image.alt = `${slides[wanted].alt} — ảnh minh họa`;
         shown=wanted;
         root.dataset.slide=String(wanted);
-        count.textContent = `0${wanted + 1} / 03`;
+        count.textContent = slideCount(wanted);
         $$('[data-hero-slide]',root).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.heroSlide)===wanted)));
       } catch { if (token === version) { index = shown; announce('Chưa tải được ảnh. Vui lòng thử lại.'); } }
       finally { if (token === version) { root.removeAttribute('aria-busy'); image.classList.remove('loading'); } }

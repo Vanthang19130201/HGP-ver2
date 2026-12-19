@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/sync.php';
 
 // Reuse the static page shell, stable URLs, anchors and customer-side JSON contracts.
 function embeddedRecords(string $html,string $id):array {
@@ -28,7 +29,7 @@ function publishContent(string $html,string $path,array $rows,array $settings,bo
         $known=isset($baseline[$code]);
         $url=$original[$code]['url']??(isset(LIST_PATHS[$kind])?LIST_PATHS[$kind].'/'.$code.'/':'');
         $match=$url!=='' && trim($path,'/')===trim($url,'/');
-        if($row['status']!=='published'){
+        if(!isReleased($row)){
             if ($match) return unavailableContent();
             if($known) $removed[$code]=$original[$code]??$baseline[$code];
             unset($samples[$code]);
@@ -40,6 +41,11 @@ function publishContent(string $html,string $path,array $rows,array $settings,bo
         $r['body']=$row['body'];
         $r['terms']=$meta['terms']??[];
         $r['fields']=array_replace($r['fields']??[],$meta['fields']??[]);
+        $originalCover=$meta['original_cover']??'';
+        if(preg_match('/^[a-z0-9_-]+$/iD',$originalCover)&&is_file(SITE.'/assets/images/design21/'.$originalCover.'.webp')){
+            $r['photos'][0]=$originalCover;
+            $r['fields']['original_cover']=$originalCover;
+        }
         $r['videos']=[];
         $cover=$media[$row['cover_id']]??null;
         if($cover && str_starts_with($cover['mime'],'image/')) $r['photos'][0]='/media/'.$cover['filename'];
@@ -49,7 +55,13 @@ function publishContent(string $html,string $path,array $rows,array $settings,bo
             if($media[$id]['mime']==='video/mp4') $r['videos'][]=$source;
             elseif(!in_array($source,$r['photos'],true)) $r['photos'][]=$source;
         }
-        if(!$r['photos'] && isset(LIST_PATHS[$kind])) $r['photos'][]='hero-can-ho';
+        if(!$r['photos'] && isset(LIST_PATHS[$kind])) {
+            foreach($meta['gallery']??[] as $id)if(str_starts_with($media[$id]['mime']??'','image/')){
+                $r['photos'][]='/media/'.$media[$id]['filename'];
+                break;
+            }
+            if(!$r['photos'])$r['photos'][]='hero-can-ho';
+        }
         if($kind==='product'){
             $r['id']??=$code;
             $room=current(preg_grep('/^room/',$r['terms']))?:'';
@@ -85,7 +97,14 @@ function publishContent(string $html,string $path,array $rows,array $settings,bo
         $html=preg_replace_callback('~<title>.*?</title>~s',fn()=>'<title>'.h($r['title']).' — Hoàng Gia Phát</title>',$html);
         $html=preg_replace_callback('~<main\b.*?</main>~s',fn()=>detailMarkup($r),$html);
     }
-    return [syncMarkup($html,$path,$published,$removed,$new,$changed,$order,$current,$featured),$current];
+    $html=syncInfo($html,$path,$changed);
+    $html=syncServiceLinks($html,$published,$removed,$new);
+    $html=syncMarkup($html,$path,$published,$removed,$new,$changed,$order,$current,$featured);
+    if($current && is_file(__DIR__.'/editor.php')){
+        require_once __DIR__.'/editor.php';
+        if(function_exists('editorRender'))$html=editorRender($html,$published[$current['code']]);
+    }
+    return [$html,$current];
 }
 function unavailableContent():array {
     http_response_code(404);
@@ -106,15 +125,30 @@ function galleryMarkup(array $r):string {
 function detailMarkup(array $r):string {
     $code=$r['code'];$title=h($r['title']);$kind=$r['kind'];
     $actions='<a class="pill primary" href="tu-van/?context='.$code.'">Nhận tư vấn</a>';
+    $back='<nav class="breadcrumb"><a class="pill" href="'.LIST_PATHS[$kind].'/">← '.KINDS[$kind].'</a></nav>';
+    $intro='<div class="page-intro"><p class="eyebrow">'.h($r['fields']['editor']['category']??KINDS[$kind]).'</p><h1 tabindex="-1">'.$title.'</h1></div>';
+    $photo='<img src="'.h(photoUrl($r['photos'][0])).'" alt="'.$title.'" fetchpriority="high">';
+    $frame='<main id="main" class="page-main wrap" data-view="'.$kind.'">'.$back;
+    if($kind==='article'){
+        $toc=$copy='';
+        foreach(articleSections($r['body']) as $i=>$section){
+            $n=$i+1;
+            $heading=h($section['heading']);
+            $toc.='<a href="'.h($r['url']).'#muc-'.$n.'"><span>'.sprintf('%02d',$n).'</span>'.$heading.'</a>';
+            $copy.='<section id="muc-'.$n.'" class="article-section" tabindex="-1"><h2>'.$heading.'</h2><p>'.h($section['text']).'</p></section>';
+        }
+        return $frame.$intro.'<figure class="journal-hero">'.$photo.'</figure><div class="article-reading-layout"><nav class="article-toc" aria-label="Mục lục bài viết"><p>Trong bài viết</p>'.$toc.'</nav><article class="prose article-copy">'.$copy.'<div class="actions">'.$actions.'</div></article></div>'.galleryMarkup($r).'</main>';
+    }
     if($kind==='product') $actions.='<button class="pill" data-save="'.$code.'">Lưu mẫu</button><button class="text-link" data-share="'.$code.'">Chia sẻ ↗</button>';
     $copy='';
     foreach(preg_split('/\R+/u',$r['body'],-1,PREG_SPLIT_NO_EMPTY) as $j=>$line){
         $tag=$kind==='article' && $j%2===0?'h2':'p';
         $copy.='<'.$tag.'>'.h($line).'</'.$tag.'>';
     }
-    return '<main id="main" class="page-main wrap" data-view="'.$kind.'"><nav class="breadcrumb"><a href="'.LIST_PATHS[$kind].'/">← Quay lại danh sách</a></nav>
-    <div class="detail-layout"><div><button class="detail-photo" data-album="'.$code.'" data-photo="0"><img src="'.h(photoUrl($r['photos'][0])).'" alt="'.$title.'"><span class="photo-hint">Xem ảnh ↗</span></button></div>
-    <div class="prose product-copy"><div class="page-intro"><p class="eyebrow">'.h($r['label']??KINDS[$kind]).'</p><h1 tabindex="-1">'.$title.'</h1></div>'.$copy.'<div class="actions">'.$actions.'</div></div></div>'.galleryMarkup($r).
+    if($kind==='product')$actions.='<a class="pill" href="nhu-cau/?sample='.$code.'">Thêm vào nhu cầu</a>';
+    if($kind==='service')$actions.='<a class="pill" href="nhu-cau/?service='.$code.'">Chọn dịch vụ</a>';
+    return $frame.($kind==='product'?'':$intro).'<div class="detail-layout"><div class="product-media"><button class="detail-photo" data-album="'.$code.'" data-photo="0">'.$photo.'<span class="photo-hint">Xem ảnh ↗</span></button></div>
+    <div class="prose product-copy">'.($kind==='product'?$intro:'').$copy.'<div class="actions">'.$actions.'</div></div></div>'.galleryMarkup($r).
     ($kind==='product'?'<section class="related recent-section" data-recent-section hidden><h2>Mẫu vừa xem</h2><button type="button" class="text-link" data-clear-recent>Xóa lịch sử</button><div class="editorial-grid grid-product" data-recent-grid></div></section>':'').'</main>';
 }
 
@@ -188,11 +222,13 @@ function syncMarkup(string $html,string $path,array $all,array $removed,array $n
             $card->setAttribute('data-terms',implode(' ',$r['terms']));
             if(isset($r['label']) && ($label=$x->query('.//*[@class="card-meta"]',$card)->item(0))) $label->textContent=$r['label'];
         }
-        if(!empty($r['photos'][0]) && str_starts_with($r['photos'][0],'/media/')){
+        if($detail && $r['kind']==='product')syncProductFacts($x,$r,$all);
+        if(!empty($r['photos'][0]) && (str_starts_with($r['photos'][0],'/media/') || !empty($r['fields']['original_cover']))){
             $images=iterator_to_array($x->query('//article[@data-code="'.$code.'"]//img | //a[@href="'.$r['url'].'"]//img'));
             if($detail)$images[]=$x->query('//main//img')->item(0);
             foreach($images as $img)if($img){
-                $img->setAttribute('src',$r['photos'][0]);$img->removeAttribute('srcset');
+                if($img->getAttribute('src')===photoUrl($r['photos'][0]))continue;
+                $img->setAttribute('src',photoUrl($r['photos'][0]));$img->removeAttribute('srcset');
                 $img->setAttribute('alt',$r['title']);
             }
         }

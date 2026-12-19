@@ -14,7 +14,12 @@ if (!$rows) {emptyBox('Chưa có dữ liệu phù hợp.');return;}
 <?php if ($page==='content'): ?>
 <td><a href="<?=h(editLink($r))?>"><?=h($r['title'])?></a><small><?=h($r['code'])?> · Bản <?=$r['revision']?></small></td>
 <td><?=badge($r['status'])?></td><td data-label="Thứ tự"><?=$r['sort_order']?></td>
-<td><?php rowActions($r); ?></td>
+<td><?php rowActions($r); if (isset(PREFIXES[$r['kind']]) && $r['status']!=='trash'): ?>
+<form class="quick" method="post" action="<?=h(editLink($r))?>"><?=csrf()?>
+<input type="hidden" name="revision" value="<?=(int)$r['revision']?>">
+<input type="hidden" name="action" value="edit">
+<button class="link" name="duplicate" value="1">Nhân bản thành nháp</button>
+</form><?php endif ?></td>
 <?php elseif ($page==='contacts'): ?>
 <td class="customer"><a href="<?=h(contactLink($r))?>">#<?=$r['id']?> · <?=h($r['name'])?>
 <small><?=CATEGORIES[$r['category']]?> · <?=h($r['created_at'])?></small>

@@ -241,3 +241,29 @@ aside a:has(.new-count){gap:7px;padding-inline:7px;font-size:13px}
 .contact-summary>div:last-child{grid-column:1/-1}
 .contact-summary strong{font-size:26px}
 }
+
+/* Customer profiles and follow-up reminders */
+.crm-reminder{font-size:13px;color:#84391f;font-weight:600}
+.crm-reminder a{background:#fae8d9;padding:6px 12px;border-radius:12px}
+.workspace header:has(.crm-reminder:not([hidden])){flex-wrap:wrap;gap:6px}
+.crm-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.crm-stats dt{font-size:12px;color:var(--muted)}
+.crm-stats dd{font-weight:600;margin:3px 0}
+.crm-detail .interest img{max-width:40%}
+.crm-detail .entry .badge{flex-shrink:0}
+.crm-log article{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.crm-log article a{margin-top:8px}
+.crm-detail .call{margin-right:12px}
+.crm-level{margin:4px}
+.crm-high{background:#f6e4c8;color:#72440d}
+.crm-urgent{background:#f8dfd9;color:#8a2518}
+.crm-date{flex:1 1 150px;margin:0;font-size:12px;gap:4px}
+.crm-date input{font-size:14px}
+.search:has(.crm-date){align-items:end}
+#crm-follow input[type=file]{padding:9px;font-size:13px}
+@media(max-width:700px){
+.crm-reminder{order:3;flex-basis:100%}
+.crm-reminder a{width:100%;font-size:12px}
+.crm-detail .related-contacts .entry{flex-wrap:wrap}
+.crm-date{flex-basis:135px}
+}

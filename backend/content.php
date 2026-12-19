@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/sync.php';
 const KINDS=['product'=>'Mẫu nội thất','service'=>'Dịch vụ','project'=>'Dự án',
     'reference'=>'Tư liệu công trình','article'=>'Bài viết','faq'=>'Câu hỏi thường gặp'];
 
@@ -12,11 +13,12 @@ function customerPage(string $html):string {
         '<p class="meta">Thông tin này chỉ ở trong bộ nhớ trang, không được lưu khi tải lại.</p>'=>'<label for="contact-time">Giờ liên hệ mong muốn (tùy chọn)</label><input type="text" id="contact-time" name="preferred" autocomplete="off" maxlength="100" placeholder="Ví dụ 14–16 giờ thứ Bảy">',
         'Tôi hiểu nội dung chỉ được chuẩn bị trên thiết bị, chưa được gửi tới Hoàng Gia Phát.'=>'Tôi đồng ý gửi thông tin liên hệ và nhu cầu đã chọn để được tư vấn.',
         'Kiểm tra nội dung →'=>'Gửi yêu cầu tư vấn',
+        '</div><section data-contact-confirm hidden>'=>'<details class="contact-plan"><summary>Đính kèm ảnh mặt bằng (tùy chọn)</summary><label for="contact-plan">Một ảnh JPG, PNG hoặc WebP, tối đa 4 MB</label><input type="file" id="contact-plan" accept="image/jpeg,image/png,image/webp"><p class="meta">Chỉ gửi phần mặt bằng cần tư vấn. Hãy che thông tin riêng tư trước khi gửi.</p></details></div><section data-contact-confirm hidden>',
         'Bạn có thể gọi điện hoặc tự mở ứng dụng email để trao đổi.'=>'Bạn cũng có thể trao đổi trực tiếp qua điện thoại hoặc Zalo.',
         '<button class="pill" data-contact-restart>Soạn lại'=>'<a class="pill" href="https://zalo.me/0977931899">Zalo</a><button class="pill" data-contact-restart>Gửi yêu cầu khác',
         'Họ tên, điện thoại và nội dung tư vấn chỉ ở trong bộ nhớ của trang. Không gửi lên máy chủ, không lưu vào bộ nhớ trình duyệt, đường dẫn hay nhật ký. Tải lại trang sẽ xóa nội dung này.'=>'Khi xác nhận gửi, thông tin liên hệ và nhu cầu được lưu trong cơ sở dữ liệu cục bộ để quản trị viên và nhân viên tư vấn xử lý. Chỉ dùng thông tin giả để thử nghiệm.',
     ]);
-    $changes=query("SELECT code,title,body,kind FROM new_content WHERE revision>1 AND status='published'")->fetchAll(PDO::FETCH_UNIQUE);
+    $changes=array_filter(query("SELECT code,title,body,kind,status,metadata FROM new_content WHERE revision>1 AND status='published'")->fetchAll(PDO::FETCH_UNIQUE),'isReleased');
     return renderChanges($html,$changes);
 }
 
@@ -32,11 +34,13 @@ function articleSections(string $body):array {
 function renderChanges(string $html,array $changes):string {
     if (!$changes) return $html;
     $original=json_decode(file_get_contents(SITE.'/assets/data/design21.json'),true,512,JSON_THROW_ON_ERROR);
+    $html=syncTerms($html,$changes,array_column($original,null,'code'));
     $map=[];
     foreach ($original as $record) {
         $code=$record['code'];
         $row=$changes[$code]??null;
         if (!$row) continue;
+        if(in_array($record['kind'],['category','item','wood'],true))continue;
         $map[h($record['title'])]=h($row['title']);
         if ($record['kind']==='article') {
             $first=h($record['fields']['sections'][0]['heading']);

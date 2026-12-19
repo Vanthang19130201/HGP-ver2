@@ -206,3 +206,102 @@ if(upload){
     }
   });
 }
+
+/* CRM controls never replace the editor or navigate on a timer. */
+(()=>{
+  const badge=document.querySelector('aside .new-count');
+  if(!badge)return;
+  const form=document.querySelector('#crm-follow');
+  if(form){
+    const fields=form.elements;
+    function syncLoss(){
+      const lost=fields.status.value==='lost';
+      form.querySelector('[data-loss]').hidden=!lost;
+      fields.loss_reason.required=lost;
+      fields.loss_detail.required=lost && fields.loss_reason.value==='other';
+    }
+    form.addEventListener('change',syncLoss);
+    syncLoss();
+  }
+  const filters=document.querySelector('#search');
+  if(filters?.elements.date_from){
+    const dates=[];
+    for(const name of ['date_from','date_to']){
+      const original=filters.elements[name];
+      const label=document.createElement('label');
+      label.className='crm-date';
+      label.textContent=original.getAttribute('aria-label');
+      const date=document.createElement('input');
+      date.type='date';date.name=name;date.value=original.value;
+      label.append(date);
+      original.replaceWith(label);
+      dates.push(date);
+    }
+    const range=()=>dates[1].setCustomValidity(dates[0].value && dates[1].value && dates[0].value>dates[1].value?'Ngày kết thúc phải từ ngày bắt đầu trở đi.':'');
+    filters.addEventListener('input',range);
+    range();
+  }
+  const summary=document.createElement('div');
+  summary.className='crm-reminder';
+  summary.setAttribute('role','status');
+  summary.hidden=true;
+  document.querySelector('.workspace header')?.append(summary);
+  const cells=new Map();
+  for(const link of document.querySelectorAll('td.customer>a:first-child')){
+    const id=new URL(link.href).searchParams.get('id');
+    if(id)cells.set(id,link.closest('tr').cells[1]);
+  }
+  const endpoint=new URL('/admin/',location.origin);
+  endpoint.searchParams.set('page','contacts');
+  endpoint.searchParams.set('crm','pulse');
+  if(cells.size)endpoint.searchParams.set('rows',[...cells.keys()].join(','));
+  let active=false,stopped=false,lastInput=Date.now(),lastSync=0;
+  function remind(late,soon,next){
+    const text=[late?late+' quá hạn':'',soon?soon+' hẹn trong 30 phút · '+next:''].filter(Boolean).join(' · ');
+    if(summary.textContent===text)return;
+    summary.replaceChildren();
+    summary.hidden=!text;
+    if(!text)return;
+    const a=document.createElement('a');
+    a.href='/admin/?page=contacts&category=appointments';
+    a.target='_blank';a.rel='noopener';a.textContent=text;
+    summary.append(a);
+  }
+  async function refresh(){
+    if(stopped || active || document.hidden || Date.now()-lastInput>120000)return;
+    active=true;lastSync=Date.now();
+    try{
+      const response=await fetch(endpoint,{cache:'no-store',headers:{Accept:'application/json'},signal:AbortSignal.timeout(12000)});
+      if(!response.ok || !response.headers.get('content-type')?.includes('application/json')){
+        if(response.redirected || response.status===403 || response.ok){
+          stopped=true;
+          summary.textContent='Hãy kiểm tra lại phiên đăng nhập trước khi lưu.';
+          summary.hidden=false;
+        }
+        return;
+      }
+      const data=await response.json();
+      badge.textContent=String(data.fresh);
+      badge.setAttribute('aria-label',data.fresh+' yêu cầu mới');
+      remind(Number(data.late),Number(data.upcoming),data.next_time);
+      for(const [id,cell] of cells){
+        const level=data.priority?.[id];
+        const label={high:'Ưu tiên cao',urgent:'Khẩn'}[level];
+        const el=cell.querySelector('.crm-level')||document.createElement('span');
+        if(!label){el.remove();continue;}
+        el.className='badge crm-level crm-'+level;
+        el.textContent=label;
+        if(!el.isConnected)cell.append(el);
+      }
+    }catch{/* A temporary failure leaves the last counts and all inputs intact. */}
+    finally{active=false;}
+  }
+  function resume(){
+    lastInput=Date.now();
+    if(lastInput-lastSync>=30000)refresh();
+  }
+  for(const type of ['pointerdown','keydown','focus'])window.addEventListener(type,resume);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume();});
+  setInterval(refresh,30000);
+  refresh();
+})();
