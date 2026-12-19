@@ -99,6 +99,15 @@ try {
     query('INSERT INTO new_contacts(request_key,name,phone,message,brief,category,context_code) VALUES (?,?,?,?,?,?,?)',[$key,...$values]);
     if($plan!==null)query('INSERT INTO new_contact_files(contact_id,image) VALUES(?,?)',[db()->lastInsertId(),$plan]);
     db()->commit();
+    // A retry of an already saved form takes the duplicate-key branch below.
+    if (defined('HGP_HOSTED') && HGP_HOSTED) {
+        try {
+            require_once __DIR__.'/notifications.php';
+            queueContactNotice();
+        } catch (Throwable) {
+            error_log('HGP: contact saved but notification could not be queued.');
+        }
+    }
 } catch (PDOException $e) {
     if(db()->inTransaction())db()->rollBack();
     if (($e->errorInfo[1]??0)!==1062) throw $e;

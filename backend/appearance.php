@@ -87,7 +87,7 @@ function applyAppearance(string $html,array $settings):string {
         $url='/media/'.rawurlencode($file);
         if($key==='logo')$html=str_replace('src="assets/images/hgp-mark.svg"','src="'.$url.'"',$html);
         if($key==='favicon')$html=preg_replace('~<link rel="icon" [^>]+>~','<link rel="icon" href="'.$url.'">',$html);
-        if($key==='social')$html=str_replace('</head>','<meta property="og:image" content="http://'.h($_SERVER['HTTP_HOST']??'127.0.0.1:8182').$url.'"></head>',$html);
+        if($key==='social')$html=str_replace('</head>','<meta property="og:image" content="'.h(siteOrigin()).$url.'"></head>',$html);
         if($key==='menu_image')$html=preg_replace('~(id="mega-services".*?<img )[^>]+>~s','$1src="'.$url.'" alt="Dịch vụ nội thất">',$html,1);
     }
     return $html;

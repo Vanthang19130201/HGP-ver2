@@ -29,7 +29,7 @@ if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <a href="/admin/?page=<?=$key?>" <?=$page===$key?'aria-current="page"':''?>><?=icon($key).$pages[$key]?><?php if ($key==='contacts'): ?><span class="new-count" aria-label="<?=$newCount?> yêu cầu mới"><?=$newCount?></span><?php endif ?></a>
 <?php endforeach; endforeach ?>
 </nav><footer><strong><?=h($user['display_name']?:ROLES[$user['role']])?></strong>
-<small><?=ROLES[$user['role']]?> · Máy cục bộ</small>
+<small><?=ROLES[$user['role']]?> · <?=defined('HGP_HOSTED')?'Website':'Máy cục bộ'?></small>
 <form action="/admin/" method="post"><?=csrf()?><button class="link" name="action" value="logout"><?=icon('exit')?>Đăng xuất</button></form></footer>
 </aside>
 <main class="workspace">

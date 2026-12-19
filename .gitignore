@@ -1,4 +1,6 @@
 ﻿.browser-check/
+/private/
+/hosting/config.php
 __pycache__/
 figma-local/tools/node_modules/
 

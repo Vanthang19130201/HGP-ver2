@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 // Signed editorial snapshots, independent of the customer and account database.
-function snapshotRoot():string {return ROOT_DIR.'/backups/content/';}
+function snapshotRoot():string {return defined('HGP_HOSTED')?PRIVATE_DIR.'snapshots/':ROOT_DIR.'/backups/content/';}
 function snapshotCreate(bool $daily=false):string {
     $root=snapshotRoot();
     if(!is_dir($root)&&!mkdir($root,0700,true)&&!is_dir($root))throw new RuntimeException('Archive');
@@ -10,14 +10,14 @@ function snapshotCreate(bool $daily=false):string {
     $data=['date'=>date('c'),'content'=>query('SELECT * FROM new_content ORDER BY code')->fetchAll(),
       'settings'=>query("SELECT setting_key,setting_value FROM new_settings WHERE setting_key NOT LIKE 'library_%'")->fetchAll(PDO::FETCH_KEY_PAIR)];
     $payload=json_encode($data,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
-    $wrapper=json_encode(['payload'=>$payload,'mac'=>hash_hmac('sha256',$payload,file_get_contents(PRIVATE_DIR.'.env.db'))],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+    $wrapper=json_encode(['payload'=>$payload,'mac'=>hash_hmac('sha256',$payload,applicationKey())],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
     if(file_put_contents($root.$id.'.tmp',$wrapper,LOCK_EX)!==strlen($wrapper)||!rename($root.$id.'.tmp',$root.$id.'.json'))throw new RuntimeException('Archive');
     return $id;
 }
 function snapshotRead(string $id):array {
     if(!preg_match('/^\d{8}-\d{6}-[a-f0-9]{8}$/D',$id)||!is_file(snapshotRoot().$id.'.json'))throw new DomainException('Không tìm thấy bản sao.');
     $file=json_decode(file_get_contents(snapshotRoot().$id.'.json'),true,32,JSON_THROW_ON_ERROR);
-    if(!hash_equals(hash_hmac('sha256',$file['payload'],file_get_contents(PRIVATE_DIR.'.env.db')),$file['mac']))throw new DomainException('Bản sao không còn nguyên vẹn.');
+    if(!hash_equals(hash_hmac('sha256',$file['payload'],applicationKey()),$file['mac']))throw new DomainException('Bản sao không còn nguyên vẹn.');
     return json_decode($file['payload'],true,64,JSON_THROW_ON_ERROR);
 }
 function snapshotCopy(string $id,string $code,int $revision):void {

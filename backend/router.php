@@ -11,14 +11,17 @@ header('Referrer-Policy: same-origin');
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
 $host=$_SERVER['HTTP_HOST']??'';
-if (!in_array($_SERVER['REMOTE_ADDR'],['127.0.0.1','::1'],true)
+if(defined('HGP_HOSTED')){
+    if($host!==HGP_DOMAIN || !in_array($_SERVER['HTTPS']??'',['on','1'],true))fail(403);
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+} elseif (!in_array($_SERVER['REMOTE_ADDR'],['127.0.0.1','::1'],true)
     || !in_array($host,['127.0.0.1:8182','localhost:8182','[::1]:8182'],true)) fail(403);
 $path=rawurldecode(explode('?',$_SERVER['REQUEST_URI'],2)[0]);
 // Permit versioned assets such as frontend.min.css, never empty or dot segments.
 if (!preg_match('~^/(?:[a-zA-Z0-9_-]+/)*(?:[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*)?$~D',$path)) fail(404);
 $method=$_SERVER['REQUEST_METHOD'];
 if ($method==='POST') {
-    if (($_SERVER['HTTP_ORIGIN']??'http://'.$host)!=='http://'.$host) fail(403);
+    if (($_SERVER['HTTP_ORIGIN']??(defined('HGP_HOSTED')?'':siteOrigin()))!==siteOrigin()) fail(403);
     $limit=in_array($path,['/admin/','/admin'],true)?35*1024*1024:($path==='/api/contact'?4500000:150000);
     if (($_SERVER['CONTENT_LENGTH']??0)>$limit) fail(413);
 } elseif (!in_array($method,['GET','HEAD'],true)) fail(405);
@@ -52,6 +55,12 @@ if ($path==='/api/contact') {
     return;
 }
 if ($method==='POST') fail(405);
+$requestedPath=preg_replace('~/index\.html$~','/',$path);
+if($path==='/robots.txt'){
+    header('Content-Type: text/plain; charset=utf-8');
+    echo indexingEnabled()?"User-agent: *\nDisallow: /admin/\nDisallow: /api/\nSitemap: ".siteOrigin()."/sitemap.xml\n":"User-agent: *\nDisallow: /\n";
+    return;
+}
 servePublication($path);
 $media=str_starts_with($path,'/media/');
 if ($media) {
@@ -83,7 +92,15 @@ if ($ext==='html') {
     require_once __DIR__.'/storefront.php';
     $html=file_get_contents($file);
     if(http_response_code()===404) $html=preg_replace('~<base href="[^"]*">~','<base href="/">',$html);
-    echo storefront(preg_replace('~/index\.html$~','/',$path),$html,$dynamic);
+    $html=storefront(preg_replace('~/index\.html$~','/',$path),$html,$dynamic);
+    if(defined('HGP_HOSTED') && http_response_code()===200 && publicPage($requestedPath) && !isset($_GET['home_preview'])){
+        $html=str_replace('</head>','<link rel="canonical" href="'.h(siteOrigin().$requestedPath).'"></head>',$html);
+        if(indexingEnabled()){
+            header_remove('X-Robots-Tag');
+            $html=preg_replace('~<meta name="robots"[^>]*>~i','',$html);
+        }
+    }
+    echo $html;
     return;
 }
 $types=['css'=>'text/css','js'=>'text/javascript','json'=>'application/json','woff2'=>'font/woff2','jpeg'=>'image/jpeg',

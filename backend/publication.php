@@ -40,19 +40,25 @@ function publicationUrl(array $row,bool $base=false):string {
     $slug=json_decode($row['metadata'],true)['slug']??'';
     return !$base&&$slug!==''?"$section/$slug/":(baseRoutes()[$row['code']]??"$section/".$row['code'].'/');
 }
+function indexingEnabled():bool {
+    return defined('HGP_HOSTED') && (HGP_CONFIG['allow_indexing']??false)===true;
+}
+function publicPage(string $path):bool {
+    return !in_array(trim($path,'/'),['404.html','tu-van/gui','da-luu','tim-kiem','nhu-cau/hang-muc','nhu-cau/tai','nhu-cau/tom-tat'],true);
+}
 function servePublication(string &$path):void {
     if($path==='/sitemap.xml'){
         header('Content-Type: application/xml; charset=UTF-8');
         $routes=array_column(json_decode(file_get_contents(ROOT_DIR.'/docs/frontend-routes.json'),true),'url');
         $routes=array_fill_keys($routes,true);
-        unset($routes['404.html'],$routes['tu-van/gui/'],$routes['da-luu/'],$routes['tim-kiem/']);
+        $routes=array_filter($routes,'publicPage',ARRAY_FILTER_USE_KEY);
         foreach(query('SELECT code,kind,status,metadata FROM new_content') as $row){
             if(!isset(PUBLIC_SECTIONS[$row['kind']]))continue;
             unset($routes[publicationUrl($row,true)]);
             if(isReleased($row))$routes[publicationUrl($row)]=true;
         }
         echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-        foreach(array_keys($routes) as $url)echo '<url><loc>http://'.h($_SERVER['HTTP_HOST']).'/'.h(ltrim($url,'/')).'</loc></url>';
+        foreach(array_keys($routes) as $url)echo '<url><loc>'.h(siteOrigin()).'/'.h(ltrim($url,'/')).'</loc></url>';
         exit('</urlset>');
     }
     if(!preg_match('~^/([^/]+)/([a-z0-9-]+)/(?:index\.html)?$~D',$path,$m)

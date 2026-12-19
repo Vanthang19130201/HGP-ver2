@@ -2,14 +2,23 @@
 declare(strict_types=1);
 require_once __DIR__.'/publication.php';
 const ROOT_DIR=__DIR__.'/..';
-const PRIVATE_DIR=ROOT_DIR.'/.browser-check/';
+define('PRIVATE_DIR',defined('HGP_HOSTED')?HGP_PRIVATE:ROOT_DIR.'/.browser-check/');
 const SITE=ROOT_DIR.'/site';
 const MEDIA_DIR=PRIVATE_DIR.'hgp-media/';
 date_default_timezone_set('Asia/Ho_Chi_Minh');
+function siteOrigin():string {
+    return defined('HGP_HOSTED')?'https://'.HGP_DOMAIN:'http://'.($_SERVER['HTTP_HOST']??'127.0.0.1:8182');
+}
+function applicationKey():string {
+    return defined('HGP_HOSTED')?HGP_CONFIG['app_key']:file_get_contents(PRIVATE_DIR.'.env.db');
+}
 function db():PDO {
     static $db;
-    return $db ??= new PDO('mysql:host=127.0.0.1;port=33317;dbname=hgp_local;charset=utf8mb4',
-        'hgp_app',trim(file_get_contents(PRIVATE_DIR.'.env.db')),
+    if($db)return $db;
+    $c=defined('HGP_HOSTED')?HGP_CONFIG:['db_host'=>'127.0.0.1','db_port'=>33317,'db_name'=>'hgp_local',
+        'db_user'=>'hgp_app','db_password'=>trim(file_get_contents(PRIVATE_DIR.'.env.db'))];
+    return $db=new PDO("mysql:host={$c['db_host']};port={$c['db_port']};dbname={$c['db_name']};charset=utf8mb4",
+        $c['db_user'],$c['db_password'],
         [PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
 }
 function query(string $sql,array $args=[]):PDOStatement {
@@ -25,7 +34,8 @@ function fail(int $status,string $message='Yêu cầu không hợp lệ.'):never
     exit($message);
 }
 function startSession():void {
-    session_name('HGPLOCAL');
+    session_name(defined('HGP_HOSTED')?'__Host-HGP':'HGPLOCAL');
+    if(defined('HGP_HOSTED'))session_set_cookie_params(['secure'=>true,'path'=>'/','domain'=>'','httponly'=>true,'samesite'=>'Strict']);
     session_start(['cookie_httponly'=>true,'cookie_samesite'=>'Strict','use_strict_mode'=>true,'use_only_cookies'=>true]);
     if (time()-($_SESSION['last']??time())>1800) {
         $_SESSION=[];
@@ -36,7 +46,7 @@ function startSession():void {
     if ($_SERVER['REQUEST_METHOD']==='POST' && !hash_equals($_SESSION['csrf'],post('csrf'))) fail(403,'Phiên đã hết hạn. Hãy tải lại trang.');
 }
 function limitAttempts(string $scope,int $max):void {
-    $key=hash_hmac('sha256',$scope.$_SERVER['REMOTE_ADDR'].intdiv(time(),300),file_get_contents(PRIVATE_DIR.'.env.db'));
+    $key=hash_hmac('sha256',$scope.$_SERVER['REMOTE_ADDR'].intdiv(time(),300),applicationKey());
     query('DELETE FROM new_limits WHERE expires < ?',[time()]);
     query('INSERT INTO new_limits VALUES (?,1,?) ON DUPLICATE KEY UPDATE hits=hits+1',[$key,time()+300]);
     if(query('SELECT hits FROM new_limits WHERE bucket=?',[$key])->fetchColumn()>$max) fail(429,'Vui lòng thử lại sau 5 phút.');

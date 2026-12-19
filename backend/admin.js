@@ -150,7 +150,7 @@ function homepageEditor(form){
       else {field.querySelector('input,textarea').value=field.dataset.default;change();}
     }
   });
-  const prompts={home_publish:'Xuất bản các thay đổi trên trang chủ cục bộ?',home_reset:'Thay bản nháp bằng nội dung mặc định?',home_restore:'Thay bản nháp bằng phiên bản trước?'};
+  const prompts={home_publish:'Xuất bản các thay đổi trên trang chủ?',home_reset:'Thay bản nháp bằng nội dung mặc định?',home_restore:'Thay bản nháp bằng phiên bản trước?'};
   form.addEventListener('submit',e=>{
     const action=e.submitter?.value;
     if(!action || (prompts[action] && !confirm(prompts[action])))return e.preventDefault();

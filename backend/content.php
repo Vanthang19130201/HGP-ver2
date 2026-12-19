@@ -18,6 +18,11 @@ function customerPage(string $html):string {
         '<button class="pill" data-contact-restart>Soạn lại'=>'<a class="pill" href="https://zalo.me/0977931899">Zalo</a><button class="pill" data-contact-restart>Gửi yêu cầu khác',
         'Họ tên, điện thoại và nội dung tư vấn chỉ ở trong bộ nhớ của trang. Không gửi lên máy chủ, không lưu vào bộ nhớ trình duyệt, đường dẫn hay nhật ký. Tải lại trang sẽ xóa nội dung này.'=>'Khi xác nhận gửi, thông tin liên hệ và nhu cầu được lưu trong cơ sở dữ liệu cục bộ để quản trị viên và nhân viên tư vấn xử lý. Chỉ dùng thông tin giả để thử nghiệm.',
     ]);
+    if(defined('HGP_HOSTED'))$html=strtr($html,[
+        'data-local-contact'=>'data-local-contact data-hosted-contact',
+        'Bản thử nghiệm chỉ gửi đến trang quản trị trên máy này.'=>'Thông tin của bạn sẽ được gửi đến bộ phận tư vấn Hoàng Gia Phát.',
+        'cơ sở dữ liệu cục bộ để quản trị viên và nhân viên tư vấn xử lý. Chỉ dùng thông tin giả để thử nghiệm.'=>'hệ thống của Hoàng Gia Phát để nhân viên tiếp nhận và tư vấn.',
+    ]);
     $changes=array_filter(query("SELECT code,title,body,kind,status,metadata FROM new_content WHERE revision>1 AND status='published'")->fetchAll(PDO::FETCH_UNIQUE),'isReleased');
     return renderChanges($html,$changes);
 }

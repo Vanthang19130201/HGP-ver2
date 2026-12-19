@@ -80,7 +80,7 @@ $uid='field-'.h($id).'-'.h((string)$key); ?>
 <div class="home-actions"><small id="home-status" aria-live="polite">Bản <?=(int)$editor['revision']?></small>
 <button name="action" value="home_draft" class="secondary">Lưu nháp</button>
 <?php if ($editor['draft']): ?><a href="/?home_preview=1" target="_blank" rel="noopener">Xem trước ↗</a><?php endif ?>
-<button name="action" value="home_publish">Xuất bản cục bộ</button></div>
+<button name="action" value="home_publish">Xuất bản<?=defined('HGP_HOSTED')?'':' cục bộ'?></button></div>
 <details class="recovery"><summary>Đặt lại và khôi phục</summary><p>Các thao tác này thay thế bản nháp. Bạn cần xuất bản để thay đổi trang đang hiển thị.</p>
 <button class="secondary" formnovalidate name="action" value="home_reset">Đặt lại mặc định</button>
 <?php if ($editor['history']): ?>

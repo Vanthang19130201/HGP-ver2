@@ -11,7 +11,7 @@ function csrf():string {
 function finishSession():never {
     $_SESSION=[];
     session_destroy();
-    setcookie(session_name(),'',time()-3600,'/');
+    setcookie(session_name(),'',time()-3600,'/','',defined('HGP_HOSTED'),true);
     redirect('/admin/');
 }
 function adminParam(string $key,string $fallback=''):string {
@@ -103,7 +103,7 @@ if ($method==='POST' && $action!=='search' && !$export) {
         $_SESSION['notice']=match($action){
             'home_draft'=>'Đã lưu bản nháp. Bạn có thể mở bản xem trước.',
             'home_reset','home_restore'=>'Đã tạo bản nháp. Trang đang hiển thị vẫn giữ nguyên.',
-            'home_publish'=>'Đã xuất bản trang chủ trên máy cục bộ.',
+            'home_publish'=>defined('HGP_HOSTED')?'Đã xuất bản trang chủ.':'Đã xuất bản trang chủ trên máy cục bộ.',
             default=>'Đã lưu thay đổi.'
         };
         redirect($location);

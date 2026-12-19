@@ -238,9 +238,10 @@
       if(prepared){
         const panel=$('[data-contact-prepared]');
         $('main h1').textContent='Đã gửi yêu cầu tư vấn';
-        $('.eyebrow',panel).textContent='BẢN THỬ NGHIỆM';
+        const hosted=document.documentElement.hasAttribute('data-hosted-contact');
+        $('.eyebrow',panel).textContent=hosted?'ĐÃ TIẾP NHẬN':'BẢN THỬ NGHIỆM';
         $('h2',panel).textContent='Cảm ơn bạn đã chia sẻ nhu cầu.';
-        $('h2 + p',panel).textContent='Trang quản trị trên máy này đã nhận yêu cầu. Thông tin chưa được gửi đến hệ thống chính thức.';
+        $('h2 + p',panel).textContent=hosted?'Hoàng Gia Phát đã nhận yêu cầu và sẽ liên hệ với bạn.':'Trang quản trị trên máy này đã nhận yêu cầu. Thông tin chưa được gửi đến hệ thống chính thức.';
       }
     }
     if(update){const u=url(prepared?'tu-van/gui/':'tu-van/');if(by.has(contextCode))u.searchParams.set('context',contextCode);if(confirm)u.searchParams.set('step','confirm');history.pushState({},'',u);}
