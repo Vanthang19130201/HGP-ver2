@@ -218,3 +218,26 @@ td a{padding-top:4px}
 .upload-preview:empty{display:none}
 .upload-preview span{max-width:132px;overflow-wrap:anywhere;font-size:12px}
 .upload-preview img{height:82px;margin:0 0 6px}
+
+aside a:has(.new-count){gap:7px;padding-inline:7px;font-size:13px}
+.new-count{margin-left:auto;min-width:24px;background:#efd8bc;color:#472713;text-align:center;font-size:12px;font-weight:600;padding:3px 6px;border-radius:20px}
+.contact-summary{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:20px;margin-bottom:18px}
+.contact-summary>*{display:block;min-width:0}
+.contact-summary .contact-today{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 24px;padding-bottom:14px;border-bottom:1px solid #ebe1d8;font-size:14px}
+.contact-today a:hover{text-decoration:underline;text-underline-offset:4px}
+.contact-summary strong{display:block;font:32px Lora,serif;margin:6px 0}
+.sample-rank{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px}
+.badge.won{color:#265636;background:#e3f3e6}
+.badge.lost,.badge.overdue{background:#fce3d9;color:#8e351b}
+.badge.quoted{background:#eee5fa;color:#613a85}
+.badge.contacted{background:#e3edf7;color:#264766}
+.call,td a.call{display:inline-flex;justify-content:start;color:#774725;font-weight:600;padding:0;gap:7px}
+.interest{display:flex;align-items:center;gap:10px;margin:10px 0}
+.interest img{width:120px;height:90px;object-fit:cover;margin:0}
+.customer .interest{font-size:13px;font-weight:400;margin-bottom:0}
+.customer .interest img{width:60px;height:46px}
+@media(max-width:700px){
+.contact-summary{grid-template-columns:1fr 1fr;gap:14px}
+.contact-summary>div:last-child{grid-column:1/-1}
+.contact-summary strong{font-size:26px}
+}

@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__.'/admin-model.php';
 require_once __DIR__.'/admin-operations.php';
 require_once __DIR__.'/admin-home.php';
+require_once __DIR__.'/admin-contacts.php';
 function csrf():string {
     return '<input type="hidden" name="csrf" value="'.h($_SESSION['csrf']).'">';
 }
@@ -54,12 +55,13 @@ if ($method==='POST' && $action==='logout') {
     finishSession();
 }
 $kind=adminParam('kind','product');
-$category=adminParam('category','consult');
 $id=filter_var(adminParam('id','0'),FILTER_VALIDATE_INT);
+$category=adminParam('category',$id?'consult':'all');
 $code=adminParam('code');
 $new=adminParam('new')==='1';
 if ($new && ($code!=='' || $id)) fail(400);
-if (!isset(ADMIN_KINDS[$kind],CATEGORIES[$category]) || $id===false || $id<0 || ($code!=='' && !preg_match('/^[a-zA-Z0-9_-]+$/D',$code))) fail(400);
+if (!isset(ADMIN_KINDS[$kind],CONTACT_TABS[$category]) || $id===false || $id<0 || ($code!=='' && !preg_match('/^[a-zA-Z0-9_-]+$/D',$code))) fail(400);
+if ($page==='contacts' && $id && !isset(CATEGORIES[$category])) fail(400);
 $mutable=isset(PREFIXES[$kind]);
 if ($page==='content' && $new && !$mutable) fail(403);
 $searchPages=['home','content','contacts','media','accounts'];
@@ -119,6 +121,7 @@ $item=null;
 $staff=[];
 $filters=[];
 if (isset($pages['contacts'])) {
+    $newCount=(int)query("SELECT COUNT(*) FROM new_contacts WHERE $contactScope AND status='new'")->fetchColumn();
     $staff=query("SELECT id,COALESCE(NULLIF(display_name,''),username) FROM new_admins WHERE enabled=1 AND role IN ('sales','owner') ORDER BY id")->fetchAll(PDO::FETCH_KEY_PAIR);
 }
 if ($page==='home') {
@@ -128,7 +131,8 @@ if ($page==='home') {
             $counts=query("SELECT COUNT(*) total,COUNT(CASE WHEN status='new' THEN 1 END) fresh FROM new_contacts WHERE $contactScope AND category=?",[$key])->fetch();
             $metrics[]=[$label,$counts['total'],$counts['fresh'].' yêu cầu mới','contacts&category='.$key,'contacts'];
         }
-        $appointments=query("SELECT id,category,appointment_at FROM new_contacts WHERE $contactScope AND appointment_at>=NOW() AND status NOT IN ('done','closed') ORDER BY appointment_at LIMIT 5")->fetchAll();
+        $overview=contactOverview($contactScope);
+        $appointments=query("SELECT id,category,appointment_at FROM new_contacts WHERE $contactScope AND appointment_at>=NOW() AND ".CONTACT_OPEN." ORDER BY appointment_at LIMIT 5")->fetchAll();
         $recentContacts=query("SELECT id,category,status,created_at FROM new_contacts WHERE $contactScope AND CONCAT_WS(' ',name,phone,message,id) LIKE ? ESCAPE '!' ORDER BY id DESC LIMIT 6",[$like])->fetchAll();
     }
     if (isset($pages['content'])) {
@@ -150,17 +154,17 @@ if ($page==='home') {
         $item=query("SELECT c.*,t.title FROM new_contacts c LEFT JOIN new_content t ON c.context_code=t.code WHERE $contactScope AND c.id=? AND c.category=?",[$id,$category])->fetch();
         if (!$item) fail(404);
         $title=CATEGORIES[$category].' #'.$id;
+        $related=contactRelated($item,$contactScope);
+        $pictures=contactPictures([$item['context_code']]);
         $notes=query('SELECT body,created_at,admin_id FROM new_notes WHERE contact_id=? ORDER BY id DESC',[$id])->fetchAll();
     } else {
-        $filters=['status'=>['Trạng thái',STATUS],'assigned'=>['Phụ trách',[0=>'Chưa phân công']+$staff],'schedule'=>['Lịch hẹn',['today'=>'Hôm nay','next'=>'Sắp tới','past'=>'Đã qua']]];
+        $filters=['status'=>['Trạng thái',STATUS],'assigned'=>['Phụ trách',[0=>'Chưa phân công']+$staff],'schedule'=>['Lịch hẹn',['today'=>'Hôm nay','next'=>'Sắp tới','late'=>'Quá hạn','past'=>'Đã qua','none'=>'Chưa hẹn']],
+            'group'=>['Từng yêu cầu',['phone'=>'Nhóm theo số điện thoại']]];
         if ($salesOnly) unset($filters['assigned']);
-        $where=[$contactScope,"category=?","CONCAT_WS(' ',name,phone,message,brief,id) LIKE ? ESCAPE '!'"];
-        $args=[$category,$like];
-        if (isset(STATUS[post('status')])) {$where[]='status=?';$args[]=post('status');}
-        if (ctype_digit(post('assigned'))) {$where[]='COALESCE(assigned_to,0)=?';$args[]=post('assigned');}
-        $where[]=match(post('schedule')){'today'=>'DATE(appointment_at)=CURRENT_DATE','next'=>'appointment_at>=NOW()','past'=>'appointment_at<NOW()',default=>'1'};
+        [$where,$args]=contactWhere($contactScope,$category,$like);
         if ($export) adminContactsCsv($where,$args,$category,$staff);
-        $rows=query('SELECT id,created_at,status,assigned_to,appointment_at,name FROM new_contacts WHERE '.implode(' AND ',$where)." ORDER BY id DESC LIMIT 21 OFFSET $offset",$args)->fetchAll();
+        $rows=contactRows($where,$args,$category,post('group')==='phone',$offset);
+        $pictures=contactPictures(array_column($rows,'context_code'));
     }
 } elseif ($page==='content') {
     $baseLink.='&kind='.$kind;

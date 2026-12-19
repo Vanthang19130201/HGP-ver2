@@ -26,7 +26,7 @@
 if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <div class="eyebrow"><?=$group?></div>
 <?php foreach ($keys as $key): if (!isset($pages[$key])) continue; ?>
-<a href="/admin/?page=<?=$key?>" <?=$page===$key?'aria-current="page"':''?>><?=icon($key).$pages[$key]?></a>
+<a href="/admin/?page=<?=$key?>" <?=$page===$key?'aria-current="page"':''?>><?=icon($key).$pages[$key]?><?php if ($key==='contacts'): ?><span class="new-count" aria-label="<?=$newCount?> yêu cầu mới"><?=$newCount?></span><?php endif ?></a>
 <?php endforeach; endforeach ?>
 </nav><footer><strong><?=h($user['display_name']?:ROLES[$user['role']])?></strong>
 <small><?=ROLES[$user['role']]?> · Máy cục bộ</small>
@@ -54,8 +54,11 @@ if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <?php if ($mutable): ?><nav class="states" aria-label="Tình trạng">
 <?php foreach ([''=>'Tất cả']+STATES as $key=>$label): ?><a href="/admin/?page=content&amp;kind=<?=$kind?><?=$all?'&amp;all=1':''?>&amp;status=<?=$key?>" <?=$state===$key?'aria-current="page"':''?>><?=$label?></a><?php endforeach ?>
 </nav><?php endif ?>
-<?php elseif (!$item && $page==='contacts'): ?><nav class="tabs">
-<?php foreach (CATEGORIES as $key=>$label): ?><a href="/admin/?page=contacts&amp;category=<?=$key?>" <?=$category===$key?'aria-current="page"':''?>><?=$label?></a><?php endforeach ?></nav>
+<?php elseif (!$item && $page==='contacts'): ?><nav class="tabs" aria-label="Nhu cầu khách hàng">
+<?php foreach (CONTACT_TABS as $key=>$label): ?><a href="/admin/?page=contacts&amp;category=<?=$key?>" <?=$category===$key?'aria-current="page"':''?>><?=$label?></a><?php endforeach ?></nav>
+<?php if ($category==='care'): ?><small>Yêu cầu còn mở chưa có lịch xác nhận hoặc đã quá hẹn. Các lịch quá hạn được xếp trước.</small>
+<?php elseif ($category==='appointments'): ?><small>Chỉ hiển thị lịch đã xác nhận. Giờ khách mong muốn nằm trong chi tiết nhu cầu.</small><?php endif ?>
+<?php if (post('group')==='phone'): ?><small>Mỗi số hiện một yêu cầu đại diện. Mở chi tiết để xem các yêu cầu cùng số. CSV vẫn xuất từng yêu cầu phù hợp.</small><?php endif ?>
 <?php elseif ($page==='media'): ?><nav class="tabs"><a href="/admin/?page=media" <?=$hidden?'':'aria-current="page"'?>>Đang hiển thị</a><a href="/admin/?page=media&amp;hidden=1" <?=$hidden?'aria-current="page"':''?>>Đã ẩn</a></nav>
 <?php endif ?>
 <?php if (!$item && in_array($page,$searchPages,true)): ?>
@@ -69,6 +72,19 @@ if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <div class="metrics"><?php foreach ($metrics as [$label,$total,$caption,$link,$symbol]): ?>
 <a class="panel metric" href="/admin/?page=<?=h($link)?>"><span><?=icon($symbol)?><?=$label?></span><strong><?=$total?></strong><small><?=$caption?> ↗</small></a>
 <?php endforeach ?></div>
+<?php if (isset($overview)): ?>
+<section class="panel contact-summary" aria-label="Hiệu quả tư vấn">
+<header class="contact-today">
+<a href="/admin/?page=contacts"><b><?=$overview['received_today']?></b> yêu cầu hôm nay</a>
+<a href="/admin/?page=contacts&amp;category=appointments"><b><?=$overview['scheduled_today']?></b> lịch hẹn hôm nay</a>
+<span><b><?=$overview['consulting']?></b> đang tư vấn</span>
+</header>
+<div><b>Tỷ lệ chốt</b><strong><?=$overview['rate']?></strong><small><?=$overview['won']?> đã chốt / <?=$overview['total']?> yêu cầu</small></div>
+<a href="/admin/?page=contacts&amp;category=care"><b>Quá hạn</b><strong><?=$overview['overdue']?></strong><small><?=$overview['unscheduled']?> yêu cầu mở chưa hẹn ↗</small></a>
+<div><b>Mẫu được quan tâm</b>
+<?php if (!$overview['samples']): ?><small>Chưa có yêu cầu gắn với mẫu.</small><?php endif ?>
+<?php foreach ($overview['samples'] as $sample): ?><span class="sample-rank"><?=h($sample['title'])?><b><?=$sample['hits']?></b></span><?php endforeach ?></div>
+</section><?php endif ?>
 <div class="dashboard">
 <?php if (isset($recentContacts)): ?><section class="panel"><h2>Yêu cầu gần đây</h2>
 <?php if (!$recentContacts) emptyBox('Chưa có yêu cầu phù hợp.');

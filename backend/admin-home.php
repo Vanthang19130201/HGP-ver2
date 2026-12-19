@@ -42,7 +42,7 @@ function csvSafe(string $text):string {
     return preg_match('/^(?:[\t\r\n]|[\p{Z}\p{C}\s]*[=+\-@＝＋－＠])/u',$text)?"'".$text:$text;
 }
 function adminContactsCsv(array $where,array $args,string $category,array $staff):never {
-    $sql='SELECT id,created_at,name,phone,message,brief,context_code,status,assigned_to,appointment_at FROM new_contacts WHERE '.implode(' AND ',$where).' ORDER BY id DESC';
+    $sql='SELECT id,category,created_at,name,phone,message,brief,context_code,status,assigned_to,appointment_at FROM new_contacts WHERE '.implode(' AND ',$where).' ORDER BY id DESC';
     $rows=query($sql,$args);
     logAction('export',$category);
     header('Content-Type: text/csv; charset=utf-8');
@@ -50,9 +50,10 @@ function adminContactsCsv(array $where,array $args,string $category,array $staff
     header('Cache-Control: private, no-store');
     $out=fopen('php://output','wb');
     fwrite($out,"\xEF\xBB\xBF");
-    fputcsv($out,['Mã','Ngày nhận','Họ tên','Điện thoại','Nội dung','Nhu cầu','Mã quan tâm','Trạng thái','Phụ trách','Lịch hẹn'],',','"','',"\r\n");
+    fputcsv($out,['Mã','Loại','Ngày nhận','Họ tên','Điện thoại','Nội dung','Nhu cầu','Mã quan tâm','Trạng thái','Phụ trách','Lịch hẹn xác nhận'],',','"','',"\r\n");
     foreach ($rows as $row) {
-        $row['status']=STATUS[$row['status']]??$row['status'];
+        $row['category']=CATEGORIES[$row['category']];
+        $row['status']=STATUS[$row['status']]??LEGACY_STATUS[$row['status']]??$row['status'];
         $row['assigned_to']=$staff[$row['assigned_to']]??'';
         $row['phone']="'".$row['phone'];
         fputcsv($out,array_map(fn($v)=>csvSafe((string)$v),$row),',','"','',"\r\n");

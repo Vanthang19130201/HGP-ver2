@@ -7,6 +7,16 @@ function requestBrief(array $titles):array {
     $v=json_decode(post('brief'),true,12);
     checkInput(is_array($v));
     $rows=[];
+    $preferred=post('preferred');
+    checkInput(mb_strlen($preferred)<=100 && !preg_match('/[\x00-\x1f]/',$preferred));
+    if($preferred!=='') $rows[]='Mong muốn liên hệ · '.$preferred;
+    if(post('context')!==''){
+        $rows[]='Quan tâm · '.$titles[post('context')];
+        $metadata=query('SELECT metadata FROM new_content WHERE code=?',[post('context')])->fetchColumn();
+        foreach(json_decode($metadata,true)['terms']??[] as $term){
+            if(str_starts_with($term,'wood') && isset($titles[$term]))$rows[]='Vật liệu mẫu · '.$titles[$term];
+        }
+    }
     $choices=['building'=>['house'=>'Nhà ở','town'=>'Nhà phố','flat'=>'Căn hộ','office'=>'Văn phòng','other'=>'Khác'],
         'scope'=>['each'=>'Từng hạng mục','all'=>'Trọn gói']];
     foreach ($choices as $key=>$allowed) {
@@ -56,18 +66,24 @@ if ($method!=='POST') fail(405);
 limitAttempts('contact',12);
 $name=post('name');
 $phone=preg_replace('/[\s.()-]/','',post('phone'));
+$phone=preg_replace('/^\+84/','0',$phone);
 $message=post('message');
 $context=post('context');
 checkInput(post('consent')==='yes' && mb_check_encoding($_POST,'UTF-8')
     && preg_match('/^[a-f0-9]{32}$/D',post('key'))===1
     && mb_strlen($name)>=2 && mb_strlen($name)<=100 && !preg_match('/[\x00-\x1f]/',$name)
-    && strlen(post('phone'))<=20 && preg_match('/^(0|\+84)[35789]\d{8}$/D',$phone)===1
+    && strlen(post('phone'))<=20 && preg_match('/^0[35789]\d{8}$/D',$phone)===1
     && mb_strlen($message)>=10 && mb_strlen($message)<=2000 && mb_strlen(post('note'))<=2000);
 $titles=query("SELECT code,title FROM new_content WHERE status='published'")->fetchAll(PDO::FETCH_KEY_PAIR);
 checkInput($context==='' || (isset($titles[$context]) && preg_match('/^((item|project|s|post)\d+|source-house)$/D',$context)===1));
 [$category,$summary]=requestBrief($titles);
 $key=hash('sha256',post('key'));
 $values=[$name,$phone,$message,$summary,$category,$context];
+// Suppress an immediate resubmission from another tab in the same session.
+// Keep only a keyed digest here. The unique database key also covers later retries.
+$digest=hash_hmac('sha256',json_encode($values,JSON_THROW_ON_ERROR),$_SESSION['csrf']);
+$recent=array_filter($_SESSION['recentRequests']??[],fn($v)=>$v['at']>time()-90);
+if(isset($recent[$digest])) $key=$recent[$digest]['key'];
 try {
     query('INSERT INTO new_contacts(request_key,name,phone,message,brief,category,context_code) VALUES (?,?,?,?,?,?,?)',[$key,...$values]);
 } catch (PDOException $e) {
@@ -75,4 +91,6 @@ try {
     $prior=query('SELECT name,phone,message,brief,category,context_code FROM new_contacts WHERE request_key=?',[$key])->fetch(PDO::FETCH_NUM);
     if ($prior!==$values) fail(409);
 }
+$recent[$digest]=['at'=>time(),'key'=>$key];
+$_SESSION['recentRequests']=$recent;
 echo '{"saved":true}';

@@ -41,8 +41,10 @@ async function run(engine){
   assert.equal(await page.locator('[name=password]').getAttribute('type'),'text');
   await page.click('[data-reveal]');
   const token=await page.locator('[name=csrf]').inputValue();
-  const invalid=await page.request.post(base,{form:{action:'login',username:'',password:'',csrf:token},headers:{Origin:new URL(base).origin}});
-  assert.equal(invalid.status(),401);
+  if(!process.argv.includes('--fixtures-only')){
+   const invalid=await page.request.post(base,{form:{action:'login',username:'',password:'',csrf:token},headers:{Origin:new URL(base).origin}});
+   assert.equal(invalid.status(),401);
+  }
   const denied=await page.request.post(base,{form:{csrf:'invalid'},headers:{Origin:new URL(base).origin}});
   assert.equal(denied.status(),403);
   const origin=await page.request.post(base,{form:{csrf:token},headers:{Origin:'null'}});

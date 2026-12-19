@@ -7,7 +7,7 @@ foreach (['pdo_mysql','fileinfo','mbstring','gd'] as $ext) {
 $expected=array_merge(array_keys(require __DIR__.'/schema.php'),['new_settings','new_media']);
 $tables=query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
 if (array_diff($expected,$tables) || query('SELECT DATABASE()')->fetchColumn()!=='hgp_local') throw new RuntimeException('Unexpected local schema');
-$login=file(PRIVATE_DIR.'.env.admin',FILE_IGNORE_NEW_LINES);
-$hash=query('SELECT password_hash FROM new_admins WHERE username=? AND enabled=1',[$login[0]])->fetchColumn();
-if (!$hash || !password_verify($login[1],$hash)) throw new RuntimeException('Local admin check failed');
-echo 'PHP ',PHP_VERSION,', ',query('SELECT VERSION()')->fetchColumn(),', ',count($expected),' tables, ',query('SELECT COUNT(*) FROM new_content')->fetchColumn()," content records, admin verified.\n";
+// An owner may have changed the initial password through the admin interface.
+if(!query("SELECT 1 FROM new_admins WHERE role='owner' AND enabled=1 LIMIT 1")->fetchColumn())
+    throw new RuntimeException('No active local owner');
+echo 'PHP ',PHP_VERSION,', ',query('SELECT VERSION()')->fetchColumn(),', ',count($expected),' tables, ',query('SELECT COUNT(*) FROM new_content')->fetchColumn()," content records, active owner present.\n";

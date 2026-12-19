@@ -84,6 +84,15 @@ body:not([data-page="home"]) .saved-count { background:var(--brown); color:var(-
 .download-preview { white-space:pre-wrap; overflow-wrap:anywhere; font:16px/1.9 var(--body-font); background:white; border:1px solid var(--line); padding:clamp(20px,4vw,48px); max-width:850px; }
 .consent { display:flex; align-items:start; gap:12px; margin:24px 0; cursor:pointer; }
 .consent input { width:20px; height:20px; accent-color:var(--brown); flex-shrink:0; margin-top:5px; }
+[data-local-contact] #contact-form .consent { margin-bottom:8px; }
+[data-local-contact] #contact-form [data-contact-confirm] p { margin:0 0 12px 32px; }
+[data-local-contact] #contact-form [data-contact-confirm] a.pill {
+    padding:0; border:0; min-height:32px; background:transparent; color:var(--brown);
+    font-size:14px; text-decoration:underline; text-underline-offset:4px;
+}
+@media(max-width:700px) {
+    [data-local-contact] #contact-form [data-contact-next] { width:100%; min-height:50px; }
+}
 .contact-preview { padding:24px; background:var(--panel); margin-top:24px; white-space:pre-wrap; }
 .faq-list { max-width:900px; }
 .faq-list details { border-bottom:1px solid var(--line); padding:22px 0; }

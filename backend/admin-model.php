@@ -4,7 +4,8 @@ const PREFIXES=['product'=>'item','service'=>'s','project'=>'project','article'=
 const ADMIN_KINDS=['product'=>'Mẫu nội thất','project'=>'Dự án','service'=>'Dịch vụ','article'=>'Bài viết','faq'=>'Hỏi đáp',
     'category'=>'Phòng','wood'=>'Vật liệu','item'=>'Hạng mục','page'=>'Trang thông tin','policy'=>'Chính sách','reference'=>'Tư liệu','company'=>'Doanh nghiệp'];
 const STATES=['published'=>'Đã xuất bản','draft'=>'Bản nháp','hidden'=>'Đã ẩn','trash'=>'Thùng rác'];
-const STATUS=['new'=>'Mới','working'=>'Đang tư vấn','contacted'=>'Đã liên hệ','done'=>'Hoàn tất','closed'=>'Đã đóng'];
+const STATUS=['new'=>'Mới nhận','contacted'=>'Đã liên hệ','working'=>'Đang tư vấn','quoted'=>'Đã báo giá','won'=>'Đã chốt','lost'=>'Không thành công'];
+const LEGACY_STATUS=['done'=>'Hoàn tất','closed'=>'Đã đóng'];
 const CATEGORIES=['consult'=>'Tư vấn','estimate'=>'Dự toán'];
 const ROLES=['owner'=>'Chủ quản','editor'=>'Biên tập viên','sales'=>'Nhân viên tư vấn'];
 const ACTIONS=['login'=>'Đăng nhập','logout'=>'Đăng xuất','edit'=>'Sửa nội dung','create'=>'Tạo nội dung',
@@ -18,7 +19,7 @@ const SETTINGS_LABELS=['brand'=>'Tên thương hiệu','phone'=>'Hotline','email
     'seo_title'=>'Tiêu đề SEO','seo_description'=>'Mô tả SEO'];
 function allowedPages(string $role):array {
     $pages=['home'=>'Tổng quan'];
-    if (in_array($role,['owner','sales'],true)) $pages['contacts']='Yêu cầu';
+    if (in_array($role,['owner','sales'],true)) $pages['contacts']='Nhu cầu khách hàng';
     if (in_array($role,['owner','editor'],true)) $pages+=['homepage'=>'Trang chủ','content'=>'Nội dung','media'=>'Thư viện'];
     if ($role==='owner') $pages+=['settings'=>'Cấu hình','accounts'=>'Tài khoản','activity'=>'Nhật ký'];
     return $pages+['password'=>'Đổi mật khẩu'];
@@ -120,7 +121,7 @@ function adminContent(string $kind,string $code,string $action):array {
 function adminContact(int $id,string $category,int $admin):array {
     $current=query('SELECT * FROM new_contacts WHERE id=? AND category=? FOR UPDATE',[$id,$category])->fetch();
     ensureAdmin($current && hash_equals(contactStamp($current),post('previous')),'Yêu cầu đã thay đổi. Vui lòng tải lại.');
-    $status=listed('status',STATUS);
+    $status=listed('status',STATUS+array_intersect_key(LEGACY_STATUS,[$current['status']=>true]));
     $note=adminText('note',3000);
     $assigned=post('assigned_to')===''?null:adminNumber('assigned_to',1);
     $role=query('SELECT role FROM new_admins WHERE id=? AND enabled=1',[$admin])->fetchColumn();
@@ -134,6 +135,11 @@ function adminContact(int $id,string $category,int $admin):array {
         $date=$time->format('Y-m-d H:i:s');
     }
     query('UPDATE new_contacts SET status=?,assigned_to=?,appointment_at=? WHERE id=?',[$status,$assigned,$date?:null,$id]);
+    if ($status!==$current['status']) {
+        $labels=STATUS+LEGACY_STATUS;
+        $event='Đổi trạng thái · '.($labels[$current['status']]??'Chưa rõ').' → '.$labels[$status];
+        query('INSERT INTO new_notes(contact_id,admin_id,body) VALUES (?,?,?)',[$id,$admin,$event]);
+    }
     if ($note!=='') query('INSERT INTO new_notes(contact_id,admin_id,body) VALUES (?,?,?)',[$id,$admin,$note]);
     return [(string)$id,'/admin/?page=contacts&category='.$category.'&id='.$id];
 }

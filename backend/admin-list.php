@@ -1,7 +1,7 @@
 <?php
 $columns=match($page){
     'content'=>['Tiêu đề','Tình trạng','Thứ tự','Thao tác'],
-    'contacts'=>['Yêu cầu','Trạng thái','Phụ trách','Lịch hẹn'],
+    'contacts'=>['Khách hàng','Trạng thái','Phụ trách','Lịch hẹn xác nhận'],
     'accounts'=>['Tài khoản','Vai trò','Trạng thái'],
     'activity'=>['Thời gian','Tài khoản','Thao tác','Đối tượng']
 };
@@ -16,9 +16,13 @@ if (!$rows) {emptyBox('Chưa có dữ liệu phù hợp.');return;}
 <td><?=badge($r['status'])?></td><td data-label="Thứ tự"><?=$r['sort_order']?></td>
 <td><?php rowActions($r); ?></td>
 <?php elseif ($page==='contacts'): ?>
-<td><a href="<?=h($baseLink)?>&amp;id=<?=$r['id']?>">#<?=$r['id']?> · <?=h($r['name'])?></a><small><?=h($r['created_at'])?></small></td>
+<td class="customer"><a href="<?=h(contactLink($r))?>">#<?=$r['id']?> · <?=h($r['name'])?>
+<small><?=CATEGORIES[$r['category']]?> · <?=h($r['created_at'])?></small>
+<?=contactPicture($pictures[$r['context_code']]??null)?>
+<?php if ($r['requests']>1): ?><small><?=$r['requests']?> yêu cầu cùng số trong kết quả ↗</small><?php endif ?></a>
+<?=contactCall($r['phone'])?></td>
 <td><?=badge($r['status'])?></td><td data-label="Phụ trách"><?=h($staff[$r['assigned_to']]??($r['assigned_to']?'Đã khóa':'Chưa phân công'))?></td>
-<td data-label="Lịch hẹn"><?=h($r['appointment_at']??'Chưa hẹn')?></td>
+<td data-label="Lịch hẹn"><?=h($r['appointment_at']??'Chưa hẹn')?><?php if ($r['overdue']): ?> <span class="badge overdue">Quá hạn</span><?php endif ?></td>
 <?php elseif ($page==='accounts'): ?>
 <td><a href="/admin/?page=accounts&amp;id=<?=$r['id']?>"><?=h($r['display_name']?:$r['username'])?></a><small><?=h($r['username'])?></small></td>
 <td><?=ROLES[$r['role']]?></td><td><?=$r['enabled']?'Hoạt động':'Đã khóa'?></td>

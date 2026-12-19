@@ -70,7 +70,7 @@
   function remember() {
     if($('#brief-note'))note=$('#brief-note').value;
     if($('#estimate-note'))note=$('#estimate-note').value;
-    if($('#contact-form')) contact={name:$('#contact-name').value,phone:$('#contact-phone').value,message:$('#contact-message').value};
+    if($('#contact-form')) contact={name:$('#contact-name').value,phone:$('#contact-phone').value,message:$('#contact-message').value,preferred:$('#contact-time')?.value||''};
   }
   function activeNav() {
     const current=location.pathname.replace(/index\.html$/,'').replace(/\/$/,'');
@@ -196,16 +196,17 @@
       if(result.status===422)warning='Kiểm tra thông tin và các lựa chọn trong bản tóm tắt.';
       if(!result.ok || (await result.json()).saved!==true)throw Error();
       sentKey=requestKey;
-      if(form.isConnected && contactStep==='confirm' && payload===contactPayload())renderContact('prepared');
+      if(form.isConnected && contactStep==='edit' && payload===contactPayload())renderContact('prepared');
     } catch {
       if(form.isConnected)error(form,warning,$('[name="consent"]',form));
     } finally {
       sending=false;fields.disabled=false;next.disabled=false;
-      if(contactStep==='confirm')next.textContent='Xác nhận gửi';
+      next.textContent='Gửi yêu cầu tư vấn';
     }
   }
   function renderContact(step,update=true) {
     if(!$('#contact-form'))return;
+    if(localContact && step==='confirm')step='edit';
     if(localContact && step==='prepared' && (!sentKey || sentKey!==requestKey || contactPayload()!==lastPayload))step='edit';
     contactStep=step;
     const prepared=step==='prepared',confirm=step==='confirm';
@@ -216,16 +217,16 @@
     $('main h1').textContent=prepared?'Nội dung tư vấn đã sẵn sàng':confirm?'Kiểm tra yêu cầu tư vấn':'Cùng trao đổi về không gian của bạn';
     if(localContact){
       $('[name="consent"]').checked=false;
-      if(confirm){
-        $('[data-contact-next]').textContent='Xác nhận gửi';
-        $('.contact-preview').textContent=contactText();
-      }
+      $('[data-contact-next]').textContent='Gửi yêu cầu tư vấn';
+      $('[data-contact-confirm]').hidden=false;
+      $('[data-contact-confirm] h2').hidden=true;
+      $('.contact-preview').hidden=true;
       if(prepared){
         const panel=$('[data-contact-prepared]');
-        $('main h1').textContent='Đã ghi nhận yêu cầu';
+        $('main h1').textContent='Đã gửi yêu cầu tư vấn';
         $('.eyebrow',panel).textContent='BẢN THỬ NGHIỆM';
-        $('h2',panel).textContent='Yêu cầu đã được lưu trên máy chủ cục bộ';
-        $('h2 + p',panel).textContent='Dữ liệu thử nghiệm không được chuyển đến doanh nghiệp.';
+        $('h2',panel).textContent='Cảm ơn bạn đã chia sẻ nhu cầu.';
+        $('h2 + p',panel).textContent='Trang quản trị trên máy này đã nhận yêu cầu. Thông tin chưa được gửi đến hệ thống chính thức.';
       }
     }
     if(update){const u=url(prepared?'tu-van/gui/':'tu-van/');if(by.has(contextCode))u.searchParams.set('context',contextCode);if(confirm)u.searchParams.set('step','confirm');history.pushState({},'',u);}
@@ -324,6 +325,7 @@
       $('.consult-context').open=matchMedia('(min-width:701px)').matches;
       $('[data-contact-fields]').disabled=false;
       $('#contact-name').value=contact.name;$('#contact-phone').value=contact.phone;$('#contact-message').value=contact.message;
+      if($('#contact-time'))$('#contact-time').value=contact.preferred||'';
       const hasDraft=contact.name&&contact.phone&&contact.message;
       const requested=location.pathname.replace(/\/$/,'').endsWith('/gui')?'prepared':new URL(location.href).searchParams.get('step')==='confirm'?'confirm':'edit';
       renderContact(hasDraft?requested:'edit',false);
@@ -407,12 +409,12 @@
         if(contact.name.trim().length<2)return error(form,'Nhập họ tên từ 2 ký tự.',$('#contact-name'));
         if(!/^(?:0[35789]\d{8}|\+84[35789]\d{8})$/.test(contact.phone.replace(/[\s.()-]/g,'')))return error(form,'Nhập số điện thoại di động Việt Nam hợp lệ.',$('#contact-phone'));
         if(contact.message.trim().length<10)return error(form,'Mô tả nhu cầu từ 10 ký tự.',$('#contact-message'));
-        renderContact('confirm');
-      }else if(contactStep==='confirm'){
         if(localContact){
           if(!$('[name="consent"]').checked)return error(form,'Bạn cần đồng ý trước khi gửi.',$('[name="consent"]'));
           return sendContact(form);
         }
+        renderContact('confirm');
+      }else if(contactStep==='confirm'){
         if(!$('[name="consent"]').checked)return error(form,'Xác nhận bạn hiểu đây là nội dung chuẩn bị trên thiết bị.',$('[name="consent"]'));
         renderContact('prepared');
       }

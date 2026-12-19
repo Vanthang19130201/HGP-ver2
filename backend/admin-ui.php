@@ -2,6 +2,7 @@
 declare(strict_types=1);
 function icon(string $name):string {
     $path=match($name){
+        'phone'=>'M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z',
         'homepage'=>'M3 10L12 3l9 7v11H3z M9 21v-8h6v8',
         'home'=>'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
         'contacts'=>'M3 4h18v13H9l-6 4z M7 9h10 M7 13h6',
@@ -27,7 +28,7 @@ function formValue(string $key,mixed $fallback=''):string {
     return h($error && isset($_POST[$key])?post($key):(string)$fallback);
 }
 function badge(string $state):string {
-    return '<span class="badge '.h($state).'">'.h(STATES[$state]??STATUS[$state]??$state).'</span>';
+    return '<span class="badge '.h($state).'">'.h(STATES[$state]??STATUS[$state]??LEGACY_STATUS[$state]??$state).'</span>';
 }
 function passwordFields(bool $required=true):void { ?>
 <div class="pair">

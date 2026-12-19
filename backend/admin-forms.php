@@ -48,20 +48,22 @@ if (array_diff($linked,array_column($media,'id'))): ?>
 <a href="/admin/?page=media" target="_blank" rel="noopener">Mở thư viện ↗</a></section><?php endif ?></div></form>
 <?php elseif ($page==='contacts'): ?>
 <div class="editor"><div><section class="panel"><small><?=h($item['created_at'])?></small>
-<h2><?=h($item['name'])?></h2><p><?=h($item['phone'])?></p>
+<h2><?=h($item['name'])?></h2><?=contactCall($item['phone'])?>
 <p class="copy"><?=h($item['message'])?></p>
-<?php if ($item['title']): ?><b>Quan tâm · <?=h($item['title'])?></b><?php endif ?>
-<p class="copy"><?=h($item['brief'])?></p></section>
+<?php if ($item['title']): ?><b>Nội dung quan tâm</b><?=contactPicture($pictures[$item['context_code']]??null)?><?php endif ?>
+<?php if ($item['brief']!==''): ?><h3>Nhu cầu khách gửi</h3><p class="copy"><?=h($item['brief'])?></p><?php endif ?></section>
+<?php if ($related): ?><section class="panel related-contacts"><h2>Yêu cầu khác cùng số điện thoại</h2>
+<?php foreach ($related as $other): ?><a class="entry" href="<?=h(contactLink($other))?>"><span>#<?=$other['id']?> · <?=CATEGORIES[$other['category']]?><small><?=h($other['created_at'])?></small></span><?=badge($other['status'])?></a><?php endforeach ?></section><?php endif ?>
 <section class="panel"><h2>Lịch sử chăm sóc</h2>
-<?php if (!$notes) emptyBox('Chưa có ghi chú.');
+<?php if (!$notes) emptyBox('Chưa có cập nhật.');
 foreach ($notes as $note): ?><article><small><?=h($note['created_at'])?> · Tài khoản #<?=$note['admin_id']?></small>
 <p class="copy"><?=h($note['body'])?></p></article><?php endforeach ?></section></div>
 <form method="post" class="panel"><?=csrf()?>
 <input type="hidden" name="previous" value="<?=contactStamp($item)?>">
-<label>Trạng thái<select name="status"><?php options(STATUS,$item['status']); ?></select></label>
+<label>Trạng thái<select name="status"><?php options(STATUS+array_intersect_key(LEGACY_STATUS,[$item['status']=>true]),$item['status']); ?></select></label>
 <?php if ($salesOnly): ?><input type="hidden" name="assigned_to" value="<?=(int)$user['id']?>">
 <?php else: ?><label>Người phụ trách<select name="assigned_to"><?php options([''=>'Chưa phân công']+$staff,$item['assigned_to']); ?></select></label><?php endif ?>
-<label>Lịch hẹn<input type="datetime-local" name="appointment_at" value="<?=h(str_replace(' ','T',substr($item['appointment_at']??'',0,16)))?>"></label>
+<label>Lịch hẹn đã xác nhận<input type="datetime-local" name="appointment_at" value="<?=h(str_replace(' ','T',substr($item['appointment_at']??'',0,16)))?>"></label>
 <label>Ghi chú chăm sóc<textarea rows="5" name="note" maxlength="3000"><?=formValue('note')?></textarea></label>
 <button name="action" value="follow">Lưu cập nhật</button></form></div>
 <?php elseif ($page==='media'): ?>

@@ -6,10 +6,14 @@ const KINDS=['product'=>'Mẫu nội thất','service'=>'Dịch vụ','project'=
 function customerPage(string $html):string {
     $html=strtr($html,[
         '<html '=>'<html data-local-contact ' , 
-        'Chuẩn bị nội dung tư vấn trên thiết bị. Website chưa gửi hoặc tiếp nhận yêu cầu.'=>'Kiểm tra thông tin và xác nhận trước khi gửi yêu cầu thử nghiệm.',
-        'Biểu mẫu chỉ hoạt động trên thiết bị và chưa gửi thông tin đến Hoàng Gia Phát.'=>'Bản thử nghiệm chỉ ghi vào máy chủ cục bộ. Vui lòng dùng dữ liệu giả.',
-        'Thông tin này chỉ ở trong bộ nhớ trang, không được lưu khi tải lại.'=>'Thông tin chỉ được lưu vào cơ sở dữ liệu cục bộ sau khi bạn xác nhận gửi.',
-        'Tôi hiểu nội dung chỉ được chuẩn bị trên thiết bị, chưa được gửi tới Hoàng Gia Phát.'=>'Tôi đồng ý gửi thông tin liên hệ, nội dung và bản tóm tắt nhu cầu bên trên để lưu trên máy chủ cục bộ.',
+        'Chuẩn bị nội dung tư vấn trên thiết bị. Website chưa gửi hoặc tiếp nhận yêu cầu.'=>'Chia sẻ nhu cầu và chọn thời gian thuận tiện để được tư vấn.',
+        'hoặc chuẩn bị nội dung bên dưới.'=>'hoặc gửi yêu cầu bên dưới.',
+        'Biểu mẫu chỉ hoạt động trên thiết bị và chưa gửi thông tin đến Hoàng Gia Phát.'=>'Bản thử nghiệm chỉ gửi đến trang quản trị trên máy này.',
+        '<p class="meta">Thông tin này chỉ ở trong bộ nhớ trang, không được lưu khi tải lại.</p>'=>'<label for="contact-time">Giờ liên hệ mong muốn (tùy chọn)</label><input type="text" id="contact-time" name="preferred" autocomplete="off" maxlength="100" placeholder="Ví dụ 14–16 giờ thứ Bảy">',
+        'Tôi hiểu nội dung chỉ được chuẩn bị trên thiết bị, chưa được gửi tới Hoàng Gia Phát.'=>'Tôi đồng ý gửi thông tin liên hệ và nhu cầu đã chọn để được tư vấn.',
+        'Kiểm tra nội dung →'=>'Gửi yêu cầu tư vấn',
+        'Bạn có thể gọi điện hoặc tự mở ứng dụng email để trao đổi.'=>'Bạn cũng có thể trao đổi trực tiếp qua điện thoại hoặc Zalo.',
+        '<button class="pill" data-contact-restart>Soạn lại'=>'<a class="pill" href="https://zalo.me/0977931899">Zalo</a><button class="pill" data-contact-restart>Gửi yêu cầu khác',
         'Họ tên, điện thoại và nội dung tư vấn chỉ ở trong bộ nhớ của trang. Không gửi lên máy chủ, không lưu vào bộ nhớ trình duyệt, đường dẫn hay nhật ký. Tải lại trang sẽ xóa nội dung này.'=>'Khi xác nhận gửi, thông tin liên hệ và nhu cầu được lưu trong cơ sở dữ liệu cục bộ để quản trị viên và nhân viên tư vấn xử lý. Chỉ dùng thông tin giả để thử nghiệm.',
     ]);
     $changes=query("SELECT code,title,body,kind FROM new_content WHERE revision>1 AND status='published'")->fetchAll(PDO::FETCH_UNIQUE);
