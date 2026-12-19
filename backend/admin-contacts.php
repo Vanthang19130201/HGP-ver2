@@ -85,7 +85,7 @@ function contactPictures(array $codes):array {
     foreach ($records as $row) {
         $meta=json_decode($row['metadata'],true);
         $file=$row['filename'];
-        $photo=$meta['photos'][0]??'';
+        $photo=$meta['original_cover']??$meta['photos'][0]??'';
         $url='';
         if ($file) $url='/media/'.rawurlencode($file);
         elseif (preg_match('/^[a-zA-Z0-9_-]+$/D',$photo) && is_file(SITE.'/assets/images/design21/'.$photo.'.webp')) {

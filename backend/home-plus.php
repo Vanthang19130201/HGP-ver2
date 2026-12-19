@@ -10,8 +10,8 @@ const HOME_LISTS=[
 
 function homeChoices():array {
     $choices=[];
-    foreach(query("SELECT kind,code,title FROM new_content WHERE status='published' AND kind IN ('product','project','article') ORDER BY sort_order,code") as $row)
-        $choices[$row['kind']][$row['code']]=$row['title'];
+    foreach(query("SELECT kind,code,title,status,metadata FROM new_content WHERE status='published' AND kind IN ('product','project','article') ORDER BY sort_order,code") as $row)
+        if(isReleased($row))$choices[$row['kind']][$row['code']]=$row['title'];
     return $choices;
 }
 
