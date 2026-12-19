@@ -3,6 +3,7 @@ $retry=$error!=='' && $action==='follow';
 $selectedStatus=$retry?post('status'):$item['status'];
 $assignee=$item['assigned_to']?($staff[$item['assigned_to']]??crmStaffName($item['assigned_to'])):'Chưa phân công';
 ?>
+<?php if($user['role']==='owner')binButton($item); ?>
 <div class="editor crm-detail"><div>
 <section class="panel"><small><?=h($item['created_at'])?> · <?=h($assignee)?></small>
 <h2><?=h($item['name'])?></h2><?=contactCall($item['phone'])?>

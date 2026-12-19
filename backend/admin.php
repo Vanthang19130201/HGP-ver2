@@ -50,6 +50,12 @@ $pages=allowedPages($user['role']);
 $salesOnly=$user['role']==='sales';
 $contactScope=$salesOnly?'assigned_to='.(int)$user['id']:'1=1';
 $page=adminParam('page','home');
+$bin=$page==='contacts' && adminParam('bin')==='1';
+if($bin && $user['role']!=='owner')fail(403);
+$reportScope=$contactScope;
+$contactScope.=' AND '.contactVisibility();
+if($page==='contacts' && $user['role']==='owner')
+    $binCount=(int)query('SELECT COUNT(*) FROM new_contacts WHERE '.contactVisibility(true))->fetchColumn();
 if (!isset($pages[$page])) fail(403);
 if($user['role']==='owner' && $method==='GET' && PHP_SAPI!=='cli' && !isset($_GET['crm'])){
     try{snapshotCreate(true);}catch(Throwable){$error='Không thể tạo bản sao nội dung hằng ngày. Kiểm tra thư mục backups.';}
@@ -67,6 +73,9 @@ $new=adminParam('new')==='1';
 if ($new && ($code!=='' || $id)) fail(400);
 if (!isset(ADMIN_KINDS[$kind],CONTACT_TABS[$category]) || $id===false || $id<0 || ($code!=='' && !preg_match('/^[a-zA-Z0-9_-]+$/D',$code))) fail(400);
 if ($page==='contacts' && $id && !isset(CATEGORIES[$category])) fail(400);
+if($bin && ($id||$category!=='all'))fail(400);
+if(in_array($action,['bin_contact','restore_contact'],true) && ($user['role']!=='owner'||$page!=='contacts'||$id||$bin!==($action==='restore_contact')))fail(403);
+if($bin && $method==='POST' && !in_array($action,['search','restore_contact'],true))fail(405);
 $mutable=isset(PREFIXES[$kind]);
 if ($page==='content' && $new && !$mutable) fail(403);
 $searchPages=['home','content','contacts','media','accounts'];
@@ -75,7 +84,7 @@ $export=$method==='POST' && $page==='contacts' && !$id && $action==='export';
 if ($method==='POST' && $action!=='search' && !$export) {
     $allowed=match($page){
         'homepage'=>['home_draft','home_publish','home_restore','home_reset'],
-        'contacts'=>['follow','quote'],'content'=>['edit','hidden','published','draft','trash','restore'],
+        'contacts'=>['follow','quote','bin_contact','restore_contact'],'content'=>['edit','hidden','published','draft','trash','restore'],
         'media'=>['media','upload'],'accounts'=>['account'],'settings'=>['settings','snapshot','restore_record'],'password'=>['password','revoke','enroll','enable','disable','recovery_code'],default=>[]
     };
     if (!in_array($action,$allowed,true)) fail(405);
@@ -92,7 +101,11 @@ if ($method==='POST' && $action!=='search' && !$export) {
         [$target,$location]=match($page){
             'homepage'=>adminHomeSave($action),
             'content'=>adminContent($kind,$code,$action),
-            'contacts'=>$action==='quote'?crmCreateQuote($id,$category,$user['id'],$contactScope):adminContact($id,$category,$user['id']),
+            'contacts'=>match($action){
+                'bin_contact','restore_contact'=>moveContact($user['id'],$action==='restore_contact'),
+                'quote'=>crmCreateQuote($id,$category,$user['id'],$contactScope),
+                default=>adminContact($id,$category,$user['id'])
+            },
             'accounts'=>adminAccount($id,$user['id']),
             'password'=>$action==='password'?adminChangePassword($user['id']):securityAction($user['id'],$action),
             'settings'=>$action==='settings'?adminSettings():snapshotAction(),
@@ -102,6 +115,8 @@ if ($method==='POST' && $action!=='search' && !$export) {
         db()->commit();
         if ($action==='password' || ($action==='account' && $id===$user['id'])) finishSession();
         $_SESSION['notice']=match($action){
+            'bin_contact'=>'Đã chuyển yêu cầu vào thùng rác. Lịch sử tư vấn vẫn được giữ.',
+            'restore_contact'=>'Đã khôi phục yêu cầu về trạng thái trước đó.',
             'home_draft'=>'Đã lưu bản nháp. Bạn có thể mở bản xem trước.',
             'home_reset','home_restore'=>'Đã tạo bản nháp. Trang đang hiển thị vẫn giữ nguyên.',
             'home_publish'=>defined('HGP_HOSTED')?'Đã xuất bản trang chủ.':'Đã xuất bản trang chủ trên máy cục bộ.',
@@ -137,6 +152,11 @@ if ($page==='home') {
             $metrics[]=[$label,$counts['total'],$counts['fresh'].' yêu cầu mới','contacts&category='.$key,'contacts'];
         }
         $overview=contactOverview($contactScope);
+        // Historical conversion counts include customers moved to the bin.
+        $history=query("SELECT COUNT(*) total,COUNT(CASE WHEN status='won' THEN 1 END) won FROM new_contacts WHERE $reportScope")->fetch();
+        $overview['won']=$history['won'];
+        $overview['total']=$history['total'];
+        $overview['rate']=$history['total']?number_format(100*$history['won']/$history['total'],1,',','').' %':'—';
         $appointments=query("SELECT id,category,appointment_at FROM new_contacts WHERE $contactScope AND appointment_at>=NOW() AND ".CONTACT_OPEN." ORDER BY appointment_at LIMIT 5")->fetchAll();
         $recentContacts=query("SELECT id,category,status,created_at FROM new_contacts WHERE $contactScope AND CONCAT_WS(' ',name,phone,message,id) LIKE ? ESCAPE '!' ORDER BY id DESC LIMIT 6",[$like])->fetchAll();
     }
@@ -162,6 +182,11 @@ if ($page==='home') {
         return;
     }
     $baseLink.='&category='.$category;
+    if($bin){
+        $baseLink.='&bin=1';
+        $contactScope=contactVisibility(true);
+        $title='Thùng rác khách hàng';
+    }
     if ($id) {
         $item=query("SELECT c.*,t.title FROM new_contacts c LEFT JOIN new_content t ON c.context_code=t.code WHERE $contactScope AND c.id=? AND c.category=?",[$id,$category])->fetch();
         if (!$item) fail(404);
@@ -187,9 +212,13 @@ if ($page==='home') {
         $crm=crmState($id);
         $profile=crmProfile([$item,...$related]);
     } else {
+        if(!$bin){
+            $pipeline=query("SELECT status,COUNT(*) FROM new_contacts WHERE $contactScope GROUP BY status")->fetchAll(PDO::FETCH_KEY_PAIR);
+        }
         $filters=['status'=>['Trạng thái',STATUS],'assigned'=>['Phụ trách',[0=>'Chưa phân công']+$staff],'schedule'=>['Lịch hẹn',['today'=>'Hôm nay','next'=>'Sắp tới','late'=>'Quá hạn','past'=>'Đã qua','none'=>'Chưa hẹn']],
             'group'=>['Từng yêu cầu',['phone'=>'Nhóm theo số điện thoại']]];
         if ($salesOnly) unset($filters['assigned']);
+        if($bin)unset($filters['group']);
         $filters+=['priority'=>['Mức ưu tiên',CRM_PRIORITY],'loss_reason'=>['Lý do không chốt',CRM_LOSS],
             'date_field'=>['Ngày nhận',['appointment'=>'Ngày hẹn']]];
         foreach (['date_from'=>'Từ ngày','date_to'=>'Đến ngày'] as $key=>$label) {
@@ -204,7 +233,7 @@ if ($page==='home') {
             http_response_code(422);
         }
         if ($export) adminContactsCsv($where,$args,$category,$staff);
-        $rows=contactRows($where,$args,$category,post('group')==='phone',$offset);
+        $rows=contactRows($where,$args,$category,!$bin&&post('group')==='phone',$offset);
         $pictures=contactPictures(array_column($rows,'context_code'));
     }
 } elseif ($page==='content') {
@@ -229,6 +258,7 @@ if ($page==='home') {
         } else $where[]="status<>'trash'";
         $where[]="CONCAT_WS(' ',title,code,body) LIKE ? ESCAPE '!'";
         $rows=query('SELECT code,title,kind,revision,status,sort_order,updated_at FROM new_content WHERE '.implode(' AND ',$where)." ORDER BY sort_order,updated_at DESC,code LIMIT 21 OFFSET $offset",[...$args,$like])->fetchAll();
+        $covers=contactPictures(array_column($rows,'code'));
     }
 } elseif ($page==='accounts') {
     if ($id || $new) {

@@ -26,7 +26,7 @@ if ($method==='POST') {
     if (($_SERVER['CONTENT_LENGTH']??0)>$limit) fail(413);
 } elseif (!in_array($method,['GET','HEAD'],true)) fail(405);
 require_once __DIR__.'/content.php';
-if(preg_match('~^/admin/(editor|library|homeplus|crm|settings)\.(css|js)$~D',$path,$asset)){
+if(preg_match('~^/admin/(editor|library|homeplus|crm|settings|studio)\.(css|js)$~D',$path,$asset)){
     $file=__DIR__.'/'.$asset[1].'.'.$asset[2];
     if(!is_file($file))fail(404);
     header('Content-Type: '.($asset[2]==='css'?'text/css':'text/javascript').'; charset=utf-8');

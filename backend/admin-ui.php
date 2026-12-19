@@ -2,6 +2,13 @@
 declare(strict_types=1);
 function icon(string $name):string {
     $path=match($name){
+        'filters'=>'M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z',
+        'external'=>'M14 4h6v6 M20 4L10 14 M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5',
+        'download'=>'M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5',
+        'inbox'=>'M3 13l4-9h10l4 9v7H3z M3 13h5l2 3h4l2-3h5',
+        'tick'=>'M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9 M8 12l3 3 5-6',
+        'bin'=>'M3 6h18 M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7 M14 10v7',
+        'restore'=>'M3 5v6h6 M3 11a9 9 0 1 1 2 7',
         'phone'=>'M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z',
         'homepage'=>'M3 10L12 3l9 7v11H3z M9 21v-8h6v8',
         'home'=>'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',

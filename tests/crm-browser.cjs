@@ -35,6 +35,7 @@ async function run(engine){
    await page.waitForSelector('.crm-reminder a');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    assert.equal(await page.locator('.crm-date input[type=date]').count(),2);
+   await page.click('.contact-filters summary');
    await page.fill('[name=date_from]','2025-03-04');
    await page.fill('[name=date_to]','2025-03-02');
    assert.ok(await page.locator('[name=date_to]').evaluate(el=>!el.validity.valid));

@@ -101,7 +101,8 @@ async function run(engine){
   }
   await go('?page=contacts');
   await page.fill('[name=q]','qa-private-marker');
-  await page.selectOption('[name=schedule]','today');
+  await page.click('.contact-filters summary');
+   await page.selectOption('[name=schedule]','today');
   await Promise.all([
     page.waitForNavigation({waitUntil:'load'}),
     page.click('#search button.secondary')

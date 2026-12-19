@@ -50,6 +50,17 @@ async function run(engine){
    await page.locator('.interest img').first().scrollIntoViewIfNeeded();
    await page.waitForFunction(()=>document.querySelector('.interest img')?.naturalWidth>0);
    if(engine===chromium)await page.screenshot({path:dir+'/list-'+width+'.png'});
+   const toggle=page.locator('.contact-filters summary');
+   const fields=page.locator('.filter-fields');
+   await toggle.click();
+   const panel=await fields.boundingBox();
+   const search=await page.locator('#search').boundingBox();
+   const csv=await page.locator('#search [name=export]').boundingBox();
+   assert.ok(panel.width>=search.width-1 && panel.y>=csv.y+csv.height,
+     `${engine.name()} ${width}px: filters must span the row below CSV`);
+   assert.ok(await fields.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'filter overflow');
+   await toggle.click();
+   assert.ok(await fields.isHidden());
    await go('contacts&category=consult&id=0&seed=1');
    assert.equal(await page.locator('select[name=status] option').count(),6);
    assert.equal(await page.locator('.related-contacts a').count(),1);
@@ -62,7 +73,8 @@ async function run(engine){
    assert.equal(await page.locator('td.customer').count(),count);
   }
   await go('contacts');
-  await page.selectOption('[name=group]','phone');
+  await page.click('.contact-filters summary');
+   await page.selectOption('[name=group]','phone');
   await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.click('#search .secondary')]);
   assert.equal(await page.locator('td.customer').count(),3);
   assert.ok((await page.locator('tbody').innerText()).includes('2 yêu cầu cùng số'));

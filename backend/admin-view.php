@@ -3,12 +3,12 @@
 <html lang="vi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=h($title)?> · Hoàng Gia Phát</title>
-<link rel="stylesheet" href="/admin/style.css"><script defer src="/admin/admin.js"></script>
+<link rel="stylesheet" href="/admin/style.css"><link rel="stylesheet" href="/admin/studio.css"><script defer src="/admin/admin.js"></script>
 </head><body>
 <?php if (!$user): ?>
 <main class="login">
 <section class="login-photo"><div class="brand"><img src="/assets/images/hgp-mark.svg" width="42" height="36" alt=""> Hoàng Gia Phát</div>
-<div><div class="eyebrow">Nội thất Hoàng Gia Phát</div><h2>Không gian<br>làm việc</h2></div></section>
+<div><div class="eyebrow">Nội thất Hoàng Gia Phát</div><h2>Góc làm việc<br>của bạn</h2></div></section>
 <?php if(isset($_GET['recover'])): ?>
 <form method="post" action="/admin/?recover=1">
 <h1>Đặt lại mật khẩu</h1>
@@ -23,7 +23,7 @@
 </form></main>
 <?php else: ?>
 <form method="post" action="/admin/">
-<div class="eyebrow">Hoàng Gia Phát · Quản trị</div><h1>Đăng nhập</h1>
+<div class="eyebrow">Quản trị website</div><h1>Đăng nhập</h1>
 <?=csrf()?><input type="hidden" name="action" value="login">
 <label>Tên đăng nhập<input name="username" autocomplete="username" required maxlength="64"></label>
 <label>Mật khẩu<span class="reveal"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="link" data-reveal hidden>Hiện</button></span></label>
@@ -36,9 +36,15 @@
 <a href="/">← Về website</a></form></main>
 <?php endif ?>
 <?php else: ?>
+<?php
+$profileName=$user['display_name']?:ROLES[$user['role']];
+$groupLabel=match($page){'contacts','home'=>'Công việc','password','accounts','activity'=>'Hệ thống',default=>'Website'};
+$leadPage=!$item && !$bin;
+$kicker=['home'=>'Nội thất Hoàng Gia Phát','contacts'=>'Chăm sóc khách hàng','content'=>'Biên tập website','homepage'=>'Bố cục & hình ảnh','media'=>'Hình ảnh & video','settings'=>'Thương hiệu & vận hành','accounts'=>'Thành viên & phân quyền','password'=>'Bảo mật cá nhân','activity'=>'Lịch sử quản trị'];
+?>
 <div class="layout">
 <aside id="sidebar">
-<div class="brand"><img src="/assets/images/hgp-mark.svg" width="42" height="36" alt=""> Hoàng Gia Phát</div>
+<div class="brand"><img src="/assets/images/hgp-mark.svg" width="42" height="36" alt=""><span>Hoàng Gia Phát<small>Nội thất</small></span></div>
 <nav aria-label="Quản trị">
 <?php foreach (['Công việc'=>['home','contacts'],'Website'=>['homepage','content','media','settings'],'Hệ thống'=>['accounts','activity','password']] as $group=>$keys):
 if (!array_intersect($keys,array_keys($pages))) continue; ?>
@@ -46,21 +52,38 @@ if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <?php foreach ($keys as $key): if (!isset($pages[$key])) continue; ?>
 <a href="/admin/?page=<?=$key?>" <?=$page===$key?'aria-current="page"':''?>><?=icon($key).$pages[$key]?><?php if ($key==='contacts'): ?><span class="new-count" aria-label="<?=$newCount?> yêu cầu mới"><?=$newCount?></span><?php endif ?></a>
 <?php endforeach; endforeach ?>
-</nav><footer><strong><?=h($user['display_name']?:ROLES[$user['role']])?></strong>
-<small><?=ROLES[$user['role']]?> · <?=defined('HGP_HOSTED')?'Website':'Máy cục bộ'?></small>
-<form action="/admin/" method="post"><?=csrf()?><button class="link" name="action" value="logout"><?=icon('exit')?>Đăng xuất</button></form></footer>
+</nav><footer>
+<a class="my-account" href="/admin/?page=password"><i class="monogram"><?=h(mb_strtoupper(mb_substr($profileName,0,1)))?></i><span><strong><?=h($profileName)?></strong><small><?=ROLES[$user['role']]?></small></span></a>
+<form action="/admin/" method="post"><?=csrf()?><button class="link" name="action" value="logout" aria-label="Đăng xuất" title="Đăng xuất"><?=icon('exit')?></button></form></footer>
 </aside>
-<main class="workspace">
+<main class="workspace" data-section="<?=h($page)?>">
 <header><button type="button" id="menu" aria-controls="sidebar" aria-expanded="false" hidden><?=icon('menu')?>Menu</button>
-<span class="date"><?=date('d / m / Y')?></span><a href="/">Xem website ↗</a></header>
-<section class="heading"><div><div class="eyebrow"><?=($page==='home'?'Hoàng Gia Phát':'Quản trị · '.$pages[$page])?></div><h1><?=h($title)?></h1></div>
-<?php if ($item): ?><a class="secondary" href="<?=h($baseLink)?>">← Danh sách</a>
+<span class="crumb"><?=icon($page)?> <?=h($groupLabel)?> <span> / </span> <b><?=h($pages[$page])?></b></span>
+<span class="date"><?=icon('calendar')?><?=date('d/m/Y')?></span><a href="/">Xem website <?=icon('external')?></a></header>
+<section class="heading <?=$leadPage?'cover-heading':''?>"><div>
+<?php if($leadPage): ?><div class="eyebrow"><?=h($kicker[$page]??$groupLabel)?></div><?php endif ?>
+<h1><?=h($title)?></h1></div>
+<?php if($page==='contacts' && !$item && $user['role']==='owner'): ?>
+<a class="bin-link secondary" href="/admin/?page=contacts<?=$bin?'':'&amp;bin=1'?>"><?=$bin?'← Về danh sách':icon('bin').'Thùng rác <b>'.$binCount.'</b>'?></a>
+<?php elseif ($item): ?><a class="secondary" href="<?=h($baseLink)?>">← Danh sách</a>
 <?php elseif ($page==='content' && $mutable): ?><a class="primary" href="/admin/?page=content&amp;kind=<?=$kind?>&amp;new=1"><?=icon('plus')?>Thêm <?=mb_strtolower(ADMIN_KINDS[$kind])?></a>
 <?php elseif ($page==='accounts'): ?><a class="primary" href="/admin/?page=accounts&amp;new=1"><?=icon('plus')?>Thêm tài khoản</a>
 <?php elseif ($page==='home' && isset($pages['content'])): ?><a class="primary" href="/admin/?page=content&amp;new=1"><?=icon('plus')?>Thêm mẫu</a><?php endif ?>
 </section>
+<?php if(isset($pipeline)): ?>
+<div class="pipeline" aria-label="Lọc theo trạng thái">
+<?php foreach(['new'=>'inbox','working'=>'contacts','quoted'=>'content','won'=>'tick'] as $stage=>$symbol): ?>
+<form method="post" action="/admin/?page=contacts">
+<?=csrf()?><input type="hidden" name="action" value="search">
+<button name="status" value="<?=$stage?>" aria-pressed="<?=post('status')===$stage?'true':'false'?>">
+<i><?=icon($symbol)?></i><span><?=STATUS[$stage]?><b><?=$pipeline[$stage]??0?></b></span></button>
+</form>
+<?php endforeach ?>
+</div>
+<?php endif ?>
 <?php if ($notice): ?><p role="status"><?=h($notice)?></p><?php endif ?>
 <?php if ($error): ?><p role="alert"><?=h($error)?></p><?php endif ?>
+<?php $sheet=!$item && in_array($page,['contacts','content','accounts','activity'],true); if($sheet): ?><div class="records"><?php endif ?>
 <?php if (!$item && $page==='content'): ?>
 <nav class="tabs" aria-label="Loại nội dung">
 <?php foreach (array_intersect_key(ADMIN_KINDS,PREFIXES) as $key=>$label): ?>
@@ -72,6 +95,7 @@ if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <?php if ($mutable): ?><nav class="states" aria-label="Tình trạng">
 <?php foreach ([''=>'Tất cả']+STATES as $key=>$label): ?><a href="/admin/?page=content&amp;kind=<?=$kind?><?=$all?'&amp;all=1':''?>&amp;status=<?=$key?>" <?=$state===$key?'aria-current="page"':''?>><?=$label?></a><?php endforeach ?>
 </nav><?php endif ?>
+<?php elseif ($bin): ?><p class="bin-info">Khôi phục để xem lại đầy đủ thông tin, lịch sử tư vấn và báo giá. Các yêu cầu ở đây không bị xóa vĩnh viễn.</p>
 <?php elseif (!$item && $page==='contacts'): ?><nav class="tabs" aria-label="Nhu cầu khách hàng">
 <?php foreach (CONTACT_TABS as $key=>$label): ?><a href="/admin/?page=contacts&amp;category=<?=$key?>" <?=$category===$key?'aria-current="page"':''?>><?=$label?></a><?php endforeach ?></nav>
 <?php if ($category==='care'): ?><small>Yêu cầu còn mở chưa có lịch xác nhận hoặc đã quá hẹn. Các lịch quá hạn được xếp trước.</small>
@@ -82,14 +106,22 @@ if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <?php if (!$item && in_array($page,$searchPages,true)): ?>
 <form class="search" method="post" id="search"><?=csrf()?><input type="hidden" name="action" value="search">
 <label class="query"><?=icon('search')?><input type="search" name="q" aria-label="Tìm kiếm" maxlength="100" value="<?=h($search)?>" placeholder="<?=$page==='contacts'?'Tên, điện thoại, nội dung…':'Tìm kiếm…'?>"></label>
+<?php if($page==='contacts'):
+$activeFilters=count(array_filter(array_keys($filters),static fn($key)=>post($key)!==''));
+?>
+<details class="contact-filters" <?=$activeFilters?'open':''?>>
+<summary><?=icon('filters')?> Bộ lọc<?=$activeFilters?' · '.$activeFilters:''?></summary>
+<div class="filter-fields">
+<?php endif ?>
 <?php foreach ($filters as $key=>[$label,$values]): ?><select aria-label="<?=$label?>" name="<?=$key?>"><?php options([''=>$label]+$values,post($key)); ?></select><?php endforeach ?>
-<button class="secondary">Tìm kiếm</button><?php if ($page==='contacts'): ?><button name="export" value="csv">Xuất CSV</button><?php endif ?>
+<?php if($page==='contacts'): ?></div></details><?php endif ?>
+<button class="secondary">Tìm kiếm</button><?php if ($page==='contacts'&&!$bin): ?><button name="export" value="csv"><?=icon('download')?>Xuất CSV</button><?php endif ?>
 <?php if ($action==='search'): ?><a href="<?=h($baseLink)?>">Xóa lọc</a><?php endif ?></form>
 <?php endif ?>
 <?php if ($page==='contacts' && !$item && $category==='appointments')require __DIR__.'/crm-overview.php'; ?>
 <?php if ($page==='home'): ?>
 <div class="metrics"><?php foreach ($metrics as [$label,$total,$caption,$link,$symbol]): ?>
-<a class="panel metric" href="/admin/?page=<?=h($link)?>"><span><?=icon($symbol)?><?=$label?></span><strong><?=$total?></strong><small><?=$caption?> ↗</small></a>
+<a class="panel metric" href="/admin/?page=<?=h($link)?>"><span><i><?=icon($symbol)?></i><?=$label?></span><strong><?=$total?></strong><small><?=$caption?> ↗</small></a>
 <?php endforeach ?></div>
 <?php if (isset($overview)): ?>
 <section class="panel contact-summary" aria-label="Hiệu quả tư vấn">
@@ -125,4 +157,5 @@ else: require __DIR__.'/admin-list.php'; endif ?>
 if ($n<1 || ($n>$number && count($rows)<=20)) continue;
 if ($action==='search'): ?><button class="secondary" form="search" name="n" value="<?=$n?>"><?=$text?></button>
 <?php else: ?><a href="<?=h($baseLink)?>&amp;n=<?=$n?>"><?=$text?></a><?php endif; endforeach ?></nav><?php endif ?>
+<?php if($sheet): ?></div><?php endif ?>
 </main></div><?php endif ?></body></html>

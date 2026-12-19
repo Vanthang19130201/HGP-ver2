@@ -291,3 +291,142 @@ aside a:has(.new-count){gap:7px;padding-inline:7px;font-size:13px}
  body>.print-order{display:block;border:0;margin:0;color:#222;background:white}
  .print-order .copy{white-space:pre-wrap}
 }
+
+/* Admin workspace — warm paper, fine rules and compact editorial lists */
+@media screen {
+:root{--paper:#f8f6f1;--line:#e7e1d9;--muted:#726457;--cream:#f3ece2}
+.layout aside{background:#30221b;padding:24px 16px 18px}
+aside .brand{padding:0 6px 22px;border-bottom:1px solid #ffffff20;letter-spacing:-.4px;gap:12px}
+aside .brand img{width:45px;height:40px}
+aside .eyebrow{font-size:10.5px;letter-spacing:.17em;color:#c9a884;margin:23px 14px 9px}
+aside nav a{color:#f2e9de;font-weight:500;gap:11px;padding:10px 12px;border-radius:7px}
+aside nav a svg{color:#d5b697}
+aside nav a:hover{background:#48362b;color:white}
+aside nav [aria-current],aside nav [aria-current]:hover{background:#fbf6ec;color:var(--ink);font-weight:600}
+aside nav [aria-current] svg{color:#8c5c33}
+aside footer{padding-top:15px}
+aside .new-count{margin-left:auto;font-variant-numeric:tabular-nums}
+.workspace{padding-inline:clamp(22px,3vw,50px)}
+.workspace>header{min-height:65px;gap:16px}
+.workspace>header .date{display:flex;align-items:center;gap:9px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.workspace>header>a{margin-left:auto;color:#744929}
+.workspace>header [role=status]{margin:4px 0;padding:7px 11px;font-size:12px}
+.heading{margin:28px 0 23px}
+.heading .eyebrow{font-size:11px;letter-spacing:.15em;margin-bottom:6px}
+.heading h1{font-size:clamp(30px,2.8vw,42px);letter-spacing:-.03em}
+.panel,.empty{border-radius:12px}
+button,input,textarea,select,.primary,.secondary{border-radius:8px}
+a,button,select,input,textarea{transition:background-color .18s,border-color .18s,color .18s}
+input:focus,textarea:focus,select:focus{border-color:#967454}
+.tabs{border-bottom:1px solid #dbd2c7;gap:6px 15px;padding-bottom:0}
+.tabs a{border-radius:0;border-bottom:2px solid transparent;color:var(--muted);padding:11px 4px;margin-bottom:-1px}
+.tabs a:hover,.tabs a[aria-current]{background:transparent;border-color:var(--accent);color:var(--ink);text-decoration:none}
+.foundation{gap:10px;color:var(--muted);font-size:13px;margin-bottom:8px}
+.states{gap:5px;margin:17px 0}
+.states a{background:transparent;font-size:13px;padding:7px 14px;border-radius:24px;min-height:40px;color:#6f5e51}
+.states a:hover{background:#efe7db;text-decoration:none}
+.states [aria-current]{background:var(--ink);color:white}
+.search{gap:10px;margin:16px 0 20px}
+.search .secondary{background:white;border-color:#beaa95}
+.search .secondary:hover{background:#ece2d5;color:var(--ink)}
+.search:has([name=schedule]){background:#f0eae1;border:1px solid #e7ddcf;border-radius:12px;padding:15px}
+.search:has([name=schedule]) select{font-size:13px}
+.table{padding:0;overflow:hidden}
+.table th{background:#f2eee7;color:#625244;font-weight:600;padding:13px 16px}
+.table td{padding:12px 16px}
+.table tr:hover td{background:#fdfaf5}
+.table td small{font-size:12px;font-weight:400}
+.table td .content-name{display:flex;justify-content:flex-start;align-items:center;gap:14px;padding:0;line-height:1.45}
+.content-name img{flex:none;width:72px;height:57px;object-fit:cover;border-radius:6px;margin:0}
+.content-name small{margin-top:5px}
+.badge{font-weight:600;padding:5px 11px;line-height:1.5}
+.badge.published,.badge.won{color:#32604a;background:#e6f2ea}
+.badge.draft{color:#835a27;background:#fcf0db}
+.badge.quoted{color:#385779;background:#eaf0f8}
+.badge.hidden,.badge.lost{color:#6e6561;background:#f1eeeb}
+.row-tools,.row-tools .quick{display:flex;align-items:center;gap:0 6px;flex-wrap:wrap}
+.row-tools .quick{margin:0}
+.row-tools .link{font-size:12.5px;padding:0 4px;min-height:34px}
+.row-tools .link:hover{background:#f1e8dc;text-decoration:none}
+.row-tools [value=trash],.contact-move [value=bin_contact]{color:#993e2b}
+.bin-link b{background:var(--cream);padding:2px 7px;border-radius:20px;color:var(--ink);font-size:12px}
+.contact-move{margin:5px 0 0}
+.workspace>.contact-move{text-align:right;margin:-12px 0 12px}
+.contact-move button{padding:0 8px;gap:7px;min-height:44px;font-size:13px}
+.contact-move [value=restore_contact]{color:#285b40;background:#e8f2eb}
+.contact-move [value=bin_contact]:hover{background:#f9e9e4;text-decoration:none}
+.bin-info{padding:14px 18px;border-left:3px solid #996034;background:#f2eade}
+.bin-dialog{background:var(--paper);border:none;color:var(--ink);border-radius:14px;padding:clamp(20px,3vw,32px);width:min(440px,92vw)}
+.bin-dialog::backdrop{background:#26180fc2}
+.bin-dialog p{color:var(--muted);margin:12px 0 24px}
+.bin-dialog form>div{display:flex;gap:10px;justify-content:end;flex-wrap:wrap}
+.bin-dialog [value=confirm]{background:#893925}
+.metric{border-top:3px solid #c4a785}
+.metric:first-child{background:#412d21;border-color:#412d21}
+.metric strong{font-variant-numeric:tabular-nums}
+.metric:hover{border-color:#9f7148}
+@media(min-width:901px){
+.layout{grid-template-columns:264px minmax(0,1fr)}
+[data-section=content] th:first-child{width:37%}
+[data-section=content] th:nth-child(2){width:18%}
+[data-section=content] th:nth-child(3){width:12%}
+}
+@media(max-width:1150px){
+.table td,.table th{padding:12px 9px}
+.content-name img{width:50px;height:49px}
+.tabs{gap:4px 10px}
+}
+@media(max-width:700px){
+.workspace{padding-inline:16px}
+.workspace>header .date{display:none}
+.workspace>header{gap:6px;min-height:58px}
+.heading{margin:20px 0 16px}
+.heading h1{font-size:29px}
+.tabs{gap:0 12px;padding-bottom:6px}
+.tabs a{padding:9px 1px;font-size:13px}
+.states{gap:2px;margin:12px 0}
+.states a{padding:6px 9px;min-height:42px}
+.table tr{padding:14px 15px}
+.table td{padding:4px 0}
+.table td .content-name{gap:12px;font-size:15px}
+.content-name img{width:64px;height:54px}
+.row-tools .link{min-height:44px}
+.search:has([name=schedule]){padding:10px;gap:8px}
+.search:has([name=schedule]) select{flex-basis:115px;font-size:14px}
+.bin-dialog form>div button{flex:1 0 auto}
+}
+}
+@media print{.contact-move,.bin-dialog{display:none!important}}
+
+@media screen {
+.search:has(.contact-filters){display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto;background:none;border:0;padding:0;align-items:center}
+.contact-filters summary,.table .row-tools summary{list-style:none;display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:46px;cursor:pointer;background:white;border:1px solid #d7cbbb;padding:8px 14px;border-radius:8px;font-weight:600}
+.contact-filters summary::-webkit-details-marker,.row-tools summary::-webkit-details-marker{display:none}
+.contact-filters[open]{display:contents}
+/* Let the fields participate directly in the search grid when expanded. */
+.contact-filters[open]::details-content{display:contents}
+.contact-filters[open] summary,.row-tools[open] summary{background:var(--cream)}
+.filter-fields{grid-column:1/-1;order:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));align-items:end;background:#f2eee7;border-radius:10px;gap:12px;padding:16px}
+.search .filter-fields select,.filter-fields label,.filter-fields input{width:100%;min-width:0;margin:0}
+.search:has(.contact-filters) a{grid-column:1/-1;order:3;justify-self:start}
+.table .row-tools{display:block}
+.table .row-tools summary{font-size:13px;min-height:44px;gap:16px;padding:7px 12px}
+.table .row-tools summary span{font-size:18px;line-height:1;transform:translateY(-3px)}
+.row-tools[open] summary span{transform:rotate(180deg)}
+.row-tools>div{padding-top:6px}
+.row-tools .link{min-height:44px}
+[data-section=content] th:first-child{width:42%}
+[data-section=content] th:nth-child(2){width:20%}
+[data-section=content] th:nth-child(3){width:15%}
+.table .contact-move [value=bin_contact]{background:#faf2ef;padding:0 12px}
+.table .contact-move [value=bin_contact] span{display:none}
+.table .contact-move [value=bin_contact]:hover{background:#fadbd2}
+@media(max-width:700px){
+.search:has(.contact-filters){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.search:has(.contact-filters) .query{grid-column:1/-1}
+.contact-filters summary,.search:has(.contact-filters) button{font-size:13px;padding:7px 3px;width:100%;gap:4px;min-height:46px}
+.filter-fields{padding:10px;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.table td .contact-move{display:inline-block;margin:0 0 0 10px}
+.table .row-tools summary{width:100%;justify-content:space-between;background:var(--paper);border:none}
+}
+}

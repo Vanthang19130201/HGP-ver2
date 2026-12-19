@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/crm-records.php';
+require_once __DIR__.'/contact-bin.php';
 require_once __DIR__.'/crm-documents.php';
 require_once __DIR__.'/crm-business.php';
 

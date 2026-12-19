@@ -1,6 +1,6 @@
 <?php if($page==='home'):
 $period=adminParam('period','month');
-$performance=crmPerformance($contactScope,$period);
+$performance=crmPerformance($reportScope??$contactScope,$period);
 ?>
 <section class="panel crm-business" id="performance">
 <h2>Hiệu quả chăm sóc</h2>

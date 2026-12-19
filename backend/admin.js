@@ -37,6 +37,26 @@ document.querySelectorAll('[data-reveal]').forEach(button=>{
 });
 document.addEventListener('submit',e=>{
   const b=e.submitter;
+  if(b?.value==='bin_contact'){
+    e.preventDefault();
+    const form=e.target;
+    const modal=document.createElement('dialog');
+    modal.className='bin-dialog';
+    modal.setAttribute('aria-labelledby','bin-question');
+    modal.innerHTML='<form method="dialog"><h2 id="bin-question">Chuyển yêu cầu vào thùng rác?</h2><p></p><div><button class="secondary" value="cancel" autofocus>Hủy</button><button value="confirm">Chuyển vào thùng rác</button></div></form>';
+    modal.querySelector('p').textContent='Yêu cầu #'+form.elements.contact_id.value+' sẽ được ẩn khỏi danh sách và lịch chăm sóc. Bạn có thể khôi phục bất cứ lúc nào.';
+    document.body.append(modal);
+    modal.addEventListener('close',()=>{
+      const accepted=modal.returnValue==='confirm';
+      modal.remove();
+      if(!accepted){b.focus();return;}
+      const action=document.createElement('input');
+      action.type='hidden';action.name='action';action.value='bin_contact';
+      form.append(action);b.disabled=true;form.submit();
+    },{once:true});
+    modal.showModal();
+    return;
+  }
   if(b?.value==='trash' && !confirm('Chuyển nội dung vào thùng rác? Bạn có thể khôi phục về bản nháp.'))e.preventDefault();
   if(b?.name==='hidden' && b.value==='1' && !confirm('Ẩn tệp này trên website và trong thư viện chọn ảnh?'))e.preventDefault();
 });
@@ -237,6 +257,7 @@ if(upload){
       original.replaceWith(label);
       dates.push(date);
     }
+    filters.addEventListener('invalid',()=>{filters.querySelector('.contact-filters').open=true;},true);
     const range=()=>dates[1].setCustomValidity(dates[0].value && dates[1].value && dates[0].value>dates[1].value?'Ngày kết thúc phải từ ngày bắt đầu trở đi.':'');
     filters.addEventListener('input',range);
     range();

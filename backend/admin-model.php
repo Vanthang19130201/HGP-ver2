@@ -8,7 +8,7 @@ const STATUS=['new'=>'Mới nhận','contacted'=>'Đã liên hệ','working'=>'�
 const LEGACY_STATUS=['done'=>'Hoàn tất','closed'=>'Đã đóng'];
 const CATEGORIES=['consult'=>'Tư vấn','estimate'=>'Dự toán'];
 const ROLES=['owner'=>'Chủ quản','editor'=>'Biên tập viên','sales'=>'Nhân viên tư vấn'];
-const ACTIONS=['login'=>'Đăng nhập','logout'=>'Đăng xuất','edit'=>'Sửa nội dung','create'=>'Tạo nội dung',
+const ACTIONS=['bin_contact'=>'Chuyển yêu cầu vào thùng rác','restore_contact'=>'Khôi phục yêu cầu','login'=>'Đăng nhập','logout'=>'Đăng xuất','edit'=>'Sửa nội dung','create'=>'Tạo nội dung',
     'recover'=>'Khôi phục mật khẩu','lost_device'=>'Khôi phục khi mất thiết bị','revoke'=>'Thu hồi phiên',
     'enroll'=>'Kết nối ứng dụng','enable'=>'Bật xác thực','disable'=>'Tắt xác thực','recovery_code'=>'Tạo mã khôi phục',
     'home_draft'=>'Lưu nháp trang chủ','home_publish'=>'Xuất bản trang chủ','home_restore'=>'Khôi phục trang chủ',
@@ -157,6 +157,8 @@ function adminContact(int $id,string $category,int $admin):array {
     require_once __DIR__.'/crm-documents.php';
     $current=query('SELECT * FROM new_contacts WHERE id=? AND category=? FOR UPDATE',[$id,$category])->fetch();
     ensureAdmin($current && hash_equals(contactStamp($current),post('previous')),'Yêu cầu đã thay đổi. Vui lòng tải lại.');
+    require_once __DIR__.'/contact-bin.php';
+    ensureAdmin((bool)query('SELECT id FROM new_contacts WHERE id=? AND '.contactVisibility(),[$id])->fetchColumn(),'Yêu cầu đã chuyển vào thùng rác.');
     $status=listed('status',STATUS+array_intersect_key(LEGACY_STATUS,[$current['status']=>true]));
     $note=adminText('note',3000);
     $assigned=post('assigned_to')===''?null:adminNumber('assigned_to',1);
