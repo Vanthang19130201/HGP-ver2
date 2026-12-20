@@ -231,6 +231,26 @@ if(upload){
 (()=>{
   const badge=document.querySelector('aside .new-count');
   if(!badge)return;
+  const alertLink=document.querySelector('.request-alert a');
+  let dashboardCount=badge.textContent;
+  async function updateDashboard(count){
+    if(!document.querySelector('.workspace[data-section="home"] .metrics') || dashboardCount===count)return;
+    const response=await fetch('/admin/?page=home',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
+    if(!response.ok)return;
+    const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+    if(doc.querySelector('aside .new-count')?.textContent!==count)return;
+    // Keep search results and keyboard focus intact during background updates.
+    const sections=['.metrics','.contact-summary'];
+    if(!document.querySelector('input[name="q"]')?.defaultValue)sections.push('.dashboard');
+    let deferred=false;
+    for(const selector of sections){
+      const current=document.querySelector(selector),next=doc.querySelector(selector);
+      if(!current||!next)continue;
+      if(current.contains(document.activeElement)){deferred=true;continue;}
+      current.replaceWith(next);
+    }
+    if(!deferred)dashboardCount=count;
+  }
   const form=document.querySelector('#crm-follow');
   if(form){
     const fields=form.elements;
@@ -304,6 +324,12 @@ if(upload){
       const data=await response.json();
       badge.textContent=String(data.fresh);
       badge.setAttribute('aria-label',data.fresh+' yêu cầu mới');
+      if(alertLink){
+        const label=data.fresh+' mới';
+        if(alertLink.textContent!==label)alertLink.textContent=label;
+        alertLink.hidden=!Number(data.fresh);
+        alertLink.setAttribute('aria-label',data.fresh+' yêu cầu mới, mở trong thẻ mới');
+      }
       remind(Number(data.late),Number(data.upcoming),data.next_time);
       for(const [id,cell] of cells){
         const level=data.priority?.[id];
@@ -314,6 +340,7 @@ if(upload){
         el.textContent=label;
         if(!el.isConnected)cell.append(el);
       }
+      await updateDashboard(String(data.fresh));
     }catch{/* A temporary failure leaves the last counts and all inputs intact. */}
     finally{active=false;}
   }

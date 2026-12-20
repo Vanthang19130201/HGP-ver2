@@ -1,0 +1,9 @@
+admin_check 0
+admin_home_check 0
+operations_check 0
+notifications 0
+sync_check 0
+library_check 0
+crm-check 0
+crm-browser 0
+admin_full 0

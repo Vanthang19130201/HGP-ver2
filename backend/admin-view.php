@@ -3,7 +3,7 @@
 <html lang="vi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=h($title)?> · Hoàng Gia Phát</title>
-<link rel="stylesheet" href="/admin/style.css"><link rel="stylesheet" href="/admin/studio.css"><script defer src="/admin/admin.js"></script>
+<link rel="stylesheet" href="/admin/style.css"><link rel="stylesheet" href="/admin/studio.css?v=qa20"><script defer src="/admin/admin.js?v=qa20"></script>
 </head><body>
 <?php if (!$user): ?>
 <main class="login">
@@ -59,7 +59,11 @@ if (!array_intersect($keys,array_keys($pages))) continue; ?>
 <main class="workspace" data-section="<?=h($page)?>">
 <header><button type="button" id="menu" aria-controls="sidebar" aria-expanded="false" hidden><?=icon('menu')?>Menu</button>
 <span class="crumb"><?=icon($page)?> <?=h($groupLabel)?> <span> / </span> <b><?=h($pages[$page])?></b></span>
-<span class="date"><?=icon('calendar')?><?=date('d/m/Y')?></span><a href="/">Xem website <?=icon('external')?></a></header>
+<span class="date"><?=icon('calendar')?><?=date('d/m/Y')?></span>
+<?php if(isset($pages['contacts'])): ?>
+<span class="request-alert" role="status" aria-atomic="true"><a href="/admin/?page=contacts" target="_blank" rel="noopener" title="Mở yêu cầu khách hàng trong thẻ mới" <?=$newCount?'':'hidden'?>><?=$newCount?> mới</a></span>
+<?php endif ?>
+<a href="/">Xem website <?=icon('external')?></a></header>
 <section class="heading <?=$leadPage?'cover-heading':''?>"><div>
 <?php if($leadPage): ?><div class="eyebrow"><?=h($kicker[$page]??$groupLabel)?></div><?php endif ?>
 <h1><?=h($title)?></h1></div>

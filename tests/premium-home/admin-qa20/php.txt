@@ -1,0 +1,16 @@
+admin_check 0
+admin_bin 0
+admin_contacts 0
+admin_home_check 0
+crm-check 0
+crm_business 0
+account_security 0
+editor_check 0
+library_check 0
+sync_check 0
+notifications 0
+operations_check 0
+hosted_roundtrip 0
+hosting_routes 0
+hosting_entry 0
+hgp_publish 0

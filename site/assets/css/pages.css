@@ -269,6 +269,7 @@ body[data-page="catalog"] [data-result-count] { margin:16px 0 20px; }
 #mobile-actions .primary { background:var(--brown); color:var(--paper); border-color:var(--brown); }
 #back-to-top { position:fixed; z-index:44; right:16px; bottom:24px; border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:var(--radius); font-size:22px; }
 body.mobile-actions-visible #back-to-top { bottom:92px; }
+#back-to-top.obscures-action { visibility:hidden; }
 body.mobile-actions-visible .save-feedback { bottom:calc(88px + env(safe-area-inset-bottom,0px)); }
 body:has(#back-to-top:not([hidden])) .save-feedback { right:72px; max-width:calc(100% - 88px); }
 body:has(input:focus,textarea:focus) .save-feedback { visibility:hidden; pointer-events:none; }

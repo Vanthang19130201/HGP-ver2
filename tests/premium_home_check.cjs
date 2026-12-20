@@ -41,6 +41,26 @@ const out=process.env.HGP_QA_DIR||'tests/premium-home',checks=[],errors=[];
     const positions=await p.evaluate(()=>{const scene=document.querySelector('.hotspot-scene').getBoundingClientRect();return [...document.querySelectorAll('[data-hotspot]')].every(n=>{const r=n.getBoundingClientRect();const x=parseFloat(n.style.getPropertyValue('--x'))/100,y=parseFloat(n.style.getPropertyValue('--y'))/100;return Math.abs(r.left+r.width/2-scene.left-scene.width*x)<2&&Math.abs(r.top+r.height/2-scene.top-scene.height*y)<2&&r.width>=44&&r.height>=44})});ok('hotspot coordinates and 44px targets stay accurate '+width,positions);
    }
   }
+  for(const [width,height] of [[1366,650],[1280,540],[844,390],[390,700]]){
+   await p.setViewportSize({width,height});await go('');
+   const layout=await p.evaluate(()=>{
+    const rect=s=>document.querySelector(s).getBoundingClientRect();
+    const [a,b]=Array.from(document.querySelectorAll('#project-grid img'),img=>img.getBoundingClientRect());
+    const controls=rect('.hero-bottom'),copy=rect('.hero-copy');
+    return {
+     visible:controls.bottom<=innerHeight+1&&copy.bottom<=controls.top+1&&copy.top>=rect('.site-header').bottom,
+     aligned:Math.abs(a.top-b.top)<1&&Math.abs(a.width-b.width)<1&&Math.abs(a.height-b.height)<1,
+     bold:getComputedStyle(document.querySelector('.brand-wordmark strong')).fontWeight==='700',
+     rounded:[...document.querySelectorAll('.consult-choices a')].every(a=>parseFloat(getComputedStyle(a).borderRadius)>0)
+    };
+   });
+   for(const [name,result] of Object.entries(layout))ok('home '+name+' '+width+'x'+height,result);
+   await p.locator('#article-grid').scrollIntoViewIfNeeded();
+   await p.waitForFunction(()=>[...document.querySelectorAll('#article-grid img')].every(img=>img.complete&&img.naturalWidth>0));
+   ok('journal shows full photos '+width,await p.locator('#article-grid img').evaluateAll(imgs=>{
+    return imgs.length===3&&imgs.every(img=>Math.abs(img.height-img.width*img.naturalHeight/img.naturalWidth)<2);
+   }));
+  }
   await p.setViewportSize({width:844,height:390});await go('');await p.locator('.menu-toggle').tap();await p.locator('.drawer-category').nth(1).locator('summary').tap();await p.locator('.drawer-category-links a[href*="noi-that-theo-yeu-cau"]').scrollIntoViewIfNeeded();ok('short-height drawer services remain reachable',await p.locator('.drawer-category-links a[href*="noi-that-theo-yeu-cau"]').isVisible());await p.keyboard.press('Escape');
   const noJS=await b.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});await noJS.goto('http://localhost:8080/');ok('no-JS hotspot fallback and material links remain real',await noJS.locator('.hotspot-fallback a:visible').count()===3&&await noJS.locator('[data-material-panel]:visible').count()===3);ok('no-JS has no dead hotspot markers',await noJS.locator('[data-hotspot]:visible').count()===0);await noJS.close();
  }finally{await b.close()}

@@ -9,6 +9,12 @@ $report=$hosted?($ops['ops:backup']??'Chưa ghi nhận'): (is_file(ROOT_DIR.'/ba
 <p><?=h($hosted?HGP_DOMAIN:'Bản kiểm tra trên máy · không gửi email')?></p>
 <label>Email nhận thông báo<input type="email" name="notice_recipient" maxlength="200" autocomplete="off" value="<?=formValue('notice_recipient',$ops['ops:recipient']??'')?>"></label>
 <small>Để trống để dùng địa chỉ trong cấu hình máy chủ. Email chỉ thông báo số yêu cầu mới.</small>
+<?php if($hosted):
+require_once __DIR__.'/notifications.php';
+try{$configured=noticeEnabled();}catch(RuntimeException){$configured=false;}
+?>
+<p>Thông báo qua email · <?=!$configured?'Thiếu hoặc sai địa chỉ gửi / nhận':(empty($ops['ops:mail'])?'Đã cấu hình địa chỉ, chưa ghi nhận lần chạy':'Đã cấu hình địa chỉ')?></p>
+<?php endif ?>
 <p>Chờ gửi · <?=(int)($ops['ops:pending']??0)?> yêu cầu</p>
 <p>Kiểm tra thư · <?=h($ops['ops:mail']??'Chưa chạy')?></p>
 <p>Sao lưu · <?=h($report)?></p>

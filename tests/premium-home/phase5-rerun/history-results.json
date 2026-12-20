@@ -1,0 +1,155 @@
+{
+  "checks": [
+    {
+      "engine": "Chrome",
+      "width": 390,
+      "run": 1,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 390,
+      "run": 2,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 390,
+      "run": 3,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 390,
+      "run": 4,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 390,
+      "run": 5,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1280,
+      "run": 1,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1280,
+      "run": 2,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1280,
+      "run": 3,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1280,
+      "run": 4,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "width": 1280,
+      "run": 5,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "Chrome",
+      "name": "fresh browser download event and UTF-8 contents",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 390,
+      "run": 1,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 390,
+      "run": 2,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 390,
+      "run": 3,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 390,
+      "run": 4,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 390,
+      "run": 5,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1280,
+      "run": 1,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1280,
+      "run": 2,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1280,
+      "run": 3,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1280,
+      "run": 4,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "width": 1280,
+      "run": 5,
+      "journey": "catalog tap → product → consultation → Back → Forward",
+      "passed": true
+    },
+    {
+      "engine": "WebKit",
+      "name": "fresh browser download event and UTF-8 contents",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

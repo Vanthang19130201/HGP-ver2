@@ -387,7 +387,17 @@
     const past=cta&&cta.getBoundingClientRect().bottom<$('.site-header').getBoundingClientRect().bottom;
     const visible=!!(mobile&&exploration.has(document.body.dataset.page)&&past&&!blocked&&footer.top>innerHeight+16);
     $('#mobile-actions').hidden=!visible;document.body.classList.toggle('mobile-actions-visible',visible);
-    $('#back-to-top').hidden=!!(scrollY<innerHeight*1.6||blocked||footer.top<innerHeight);
+    const topButton=$('#back-to-top');
+    topButton.hidden=!!(scrollY<innerHeight*1.6||blocked||footer.top<innerHeight);
+    if(!topButton.hidden){
+      // Keep disclosure arrows and other actions reachable beneath the floating button.
+      const box=topButton.getBoundingClientRect();
+      const covered=$$('main summary,main button,main .consult-choices a,main .work-item').some(control=>{
+        const r=control.getBoundingClientRect();
+        return r.width&&r.height&&r.right>box.left&&r.left<box.right&&r.bottom>box.top&&r.top<box.bottom;
+      });
+      topButton.classList.toggle('obscures-action',covered&&document.activeElement!==topButton);
+    }
   }
   function scheduleFloating(){if(!floatingFrame){floatingFrame=true;requestAnimationFrame(updateFloatingActions);}}
   addEventListener('scroll',scheduleFloating,{passive:true});addEventListener('resize',scheduleFloating);window.visualViewport?.addEventListener('resize',scheduleFloating);

@@ -33,6 +33,10 @@ aside footer .link:hover{background:#f7e9df;color:#8c3d1a}
 .workspace>header .crm-reminder{font-size:12px;margin:0;padding:0;max-width:100%}
 .workspace>header:has(.crm-reminder:not([hidden])){padding-block:10px;gap:12px}
 .workspace>header .crm-reminder a{min-height:34px}
+.workspace>header .request-alert[role=status]{background:transparent;padding:0;margin-block:0}
+.request-alert:has(a[hidden]){display:none}
+.request-alert a:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 10px;border-radius:24px;background:#80401d;color:#fff;font-size:13px;white-space:nowrap;font-weight:600}
+@media(max-width:900px){.workspace>header .request-alert{margin-left:auto}.workspace>header .request-alert:has(a:not([hidden]))+a{margin-left:0}}
 .heading{margin:12px 0 24px}
 .heading h1{font-size:clamp(29px,2.5vw,40px);font-weight:500;letter-spacing:-.035em}
 .heading.cover-heading{--cover:url('/assets/images/design21/hero-can-ho.webp');isolation:isolate;position:relative;overflow:hidden;background:#39271e;color:white;border-radius:18px;margin:0 0 22px;padding:30px 34px;min-height:142px}
