@@ -159,6 +159,12 @@
       $('main').replaceWith(main);document.title=parsed.title;document.body.dataset.page=parsed.body.dataset.page;
       if(push)history.pushState({hgpScroll:0},'',target);
       window.HGP?.mount();mount();
+      // Reveal only the new content. Never delay navigation or fade the persistent header.
+      if(main.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+        main.animate([{opacity:0.45},{opacity:1}],{
+          duration:210, easing:'cubic-bezier(.22,.61,.36,1)'
+        });
+      }
       requestAnimationFrame(()=>{if(token!==navigation)return;scrollTo({top:restored,behavior:'instant'});const focus=focusCode&&by.has(focusCode)?$(`main [data-code="${focusCode}"] .card-image`):$('h1');focus?.focus({preventScroll:true});updateFloatingActions();});
     } catch { if(token===navigation){
       if(!push)return location.assign(target);
